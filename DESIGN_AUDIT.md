@@ -41,3 +41,6 @@ All 12 contact sheets inspected. 48 captures had no page errors or overflow. Fin
 
 ## Pass 3, Arabic RTL, 24 states, desktop and mobile, reviewed 01:41 EET
 All 12 sheets inspected. Fixed: reset-sent email address bidi (now isolated LTR), Arabic home headline full stop now inside the red span, English exercise instructions use dir=auto so their punctuation stays right. Capture artifact, not an app defect: the Error state showed raw nav keys because the capture switched to Arabic after going offline, so the lazy locale file could not load; to be verified in a journey by going offline after Arabic has loaded. Mobile dock clearance verified by scroll-to-bottom measurement on 8 pages (all clear; Plan CTA sits above the dock).
+
+## Pass 4, English, 24 states, desktop and mobile, reviewed 01:44 EET
+All 12 sheets inspected after pass 2 and 3 fixes. Geometry now matches within a few pixels across top offsets, headings, card padding, delete dialog, reset/check-email headings and the Muscles mobile summary. Remaining accepted differences: real catalog data and GIFs, functional extras (favourites link, search on mobile, insights, set options), the Error state shows a media text card instead of the reference's GIF placeholder tile, and the Last time panel only appears with matching history.
