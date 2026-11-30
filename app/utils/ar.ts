@@ -42,7 +42,7 @@ export const AR: Record<string, string> = {
   'Push': 'دفع', 'Pull': 'سحب', 'Legs': 'أرجل', 'Upper': 'علوي', 'Lower': 'سفلي', 'Arms': 'دراعات', 'Chest + back': 'صدر + ظهر', 'Shoulders + arms': 'أكتاف + دراعات', 'Upper power': 'علوي قوة', 'Lower power': 'سفلي قوة',
   'Workout A': 'تمرين A', 'Workout B': 'تمرين B',
   'Chest': 'الصدر', 'Back': 'الظهر', 'Shoulders': 'الأكتاف', 'Biceps': 'الباي', 'Triceps': 'التراي', 'Abs': 'البطن', 'Quads': 'الفخذ الأمامي', 'Hamstrings': 'الفخذ الخلفي',
-  'Glutes': 'المؤخرة', 'Calves': 'السمانة', 'Forearms': 'الساعد', 'Front delts': 'الكتف الأمامي', 'Side delts': 'الكتف الجانبي', 'Rear delts': 'الكتف الخلفي', 'Traps': 'الترابيس',
+  'Glutes': 'المؤخرة', 'Calves': 'السمانة', 'Forearms': 'الساعد', 'Train in your own way': 'تمرّن بطريقتك', 'Front delts': 'الكتف الأمامي', 'Side delts': 'الكتف الجانبي', 'Rear delts': 'الكتف الخلفي', 'Traps': 'الترابيس',
   'All': 'الكل', 'Home': 'الرئيسية', 'Muscles': 'العضلات', 'Plan': 'الخطة', 'Progress': 'التطور', 'Settings': 'الإعدادات',
   'Start workout': 'ابدأ التمرين', 'Search exercises…': 'دوّر على تمرين…', 'Email ': 'البريد الإلكتروني', 'Remove ': 'احذف '
 }
