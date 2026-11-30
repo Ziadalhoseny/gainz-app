@@ -15,6 +15,13 @@ export const useAuth = defineStore('auth', {
     google() { return this.run(() => signInWithPopup(this.fb().auth, new GoogleAuthProvider())) },
     reset(email: string) { return this.run(() => sendPasswordResetEmail(this.fb().auth, email)) },
     out() { return signOut(this.fb().auth) },
-    remove() { return this.run(() => deleteUser(this.fb().auth.currentUser)) }
+    async remove() {
+      this.error = ''
+      const okCloud = await deleteCloudData()
+      if (!okCloud) { this.error = 'delete/cloud-failed'; return false }
+      const ok = await this.run(() => deleteUser(this.fb().auth.currentUser))
+      if (ok && import.meta.client) { for (const k of ['gainz.plan', 'gainz_log_v1', 'gainz_favs_v1', 'gainz_profile', 'gainz_prefs']) localStorage.removeItem(k) }
+      return ok
+    }
   }
 })
