@@ -6,11 +6,12 @@ async function go() {
   note.value = ''
   const ok = mode.value === 'in' ? await a.signIn(email.value, pw.value) : mode.value === 'up' ? await a.signUp(email.value, pw.value) : await a.reset(email.value)
   if (ok && mode.value === 'reset') mode.value = 'sent'
-  else if (ok) await navigateTo('/')
+  else if (ok) await navigateTo(mode.value === 'up' ? '/onboarding' : '/')
 }
+async function google() { if (await a.google()) await navigateTo('/') }
 </script>
 <template>
-  <div class="min-h-screen hero-grad md:flex md:items-center md:justify-center md:gap-24 md:p-8 p-5">
+  <div class="auth-screen min-h-screen hero-grad md:flex md:items-center md:justify-center md:gap-24 md:p-8 p-5">
     <!-- brand block (sign in / create) -->
     <div v-if="mode === 'in' || mode === 'up'" class="md:max-w-sm">
       <div dir="ltr" class=""><BrandMark/></div>
@@ -25,11 +26,11 @@ async function go() {
       <p v-if="a.error" class="text-sm text-[#ff6b6a] mt-2">{{ $tr(msg[a.error] || 'Something went wrong. Try again.') }}</p>
       <button class="btn-dark w-full mt-4 border border-[#CDCBCA]/60 !py-3.5">{{ $tr(mode === 'in' ? 'Sign in' : 'Create account') }}</button>
       <div class="text-center text-xs text-[#CDCBCA]/70 my-2.5">{{ $tr('or') }}</div>
-      <button type="button" class="btn-dark w-full !py-3.5" @click="a.google()">{{ $tr('Continue with Google') }}</button>
+      <button type="button" class="google-button w-full !py-3.5" @click="google">{{ $tr('Continue with Google') }}</button>
       <div class="text-center text-xs text-[#CDCBCA]/80 mt-4">{{ $tr(mode === 'in' ? 'New here?' : 'Have an account?') }} <button type="button" class="font-bold text-white" @click="mode = mode === 'in' ? 'up' : 'in'">{{ $tr(mode === 'in' ? 'Create account' : 'Sign in') }}</button></div>
     </form>
     <!-- reset -->
-    <form v-else-if="mode === 'reset'" class="md:rounded-2xl md:border md:border-[#2a2222] md:bg-[#131111] md:p-8 md:w-[440px]" @submit.prevent="go">
+    <form v-else-if="mode === 'reset'" class="reset-screen md:rounded-2xl md:border md:border-[#2a2222] md:bg-[#131111] md:p-8 md:w-[440px]" @submit.prevent="go">
       <div dir="ltr" class=""><BrandMark/></div>
       <h1 class="text-[28px] md:text-[22px] font-extrabold mt-6 md:mt-5">{{ $tr('Reset your password') }}</h1>
       <p class="text-sm text-[#CDCBCA]/80 mt-2">{{ $tr('Enter your email and we will send you a link to set a new password.') }}</p>
@@ -39,7 +40,7 @@ async function go() {
       <button type="button" class="block mx-auto mt-4 text-xs text-[#CDCBCA]/80" @click="mode = 'in'">{{ $tr('‹ Back to sign in') }}</button>
     </form>
     <!-- sent -->
-    <div v-else class="md:rounded-2xl md:border md:border-[#2a2222] md:bg-[#131111] md:p-8 md:w-[440px] md:text-center">
+    <div v-else class="sent-screen md:rounded-2xl md:border md:border-[#2a2222] md:bg-[#131111] md:p-8 md:w-[440px] md:text-center">
       <div dir="ltr" class="md:flex md:justify-center"><BrandMark/></div>
       <div class="w-14 h-14 rounded-full border-2 border-[#D41514] grid place-items-center text-[#D41514] text-2xl mt-8 md:mt-5 md:mx-auto shadow-[0_0_14px_rgba(212,21,20,.5)]">✓</div>
       <h1 class="text-[30px] md:text-[22px] font-extrabold mt-4">{{ $tr('Check your email') }}</h1>
@@ -49,3 +50,12 @@ async function go() {
     </div>
   </div>
 </template>
+
+<style scoped>
+.google-button{background:#23262d;border-radius:9px;font-weight:600}
+@media(min-width:768px){.auth-screen>form{padding-top:32px;padding-bottom:36px}.auth-screen>form h2{font-size:28px}.auth-screen input{padding-top:16px;padding-bottom:16px}.auth-screen>form>div.text-center.text-xs{margin:20px 0}}
+@media(max-width:767px){.auth-screen{padding-top:68px;padding-inline:24px}.auth-screen h1{font-size:38px;line-height:1.12;margin-top:48px}.auth-screen>form{margin-top:42px}.auth-screen>form input{padding-top:17px;padding-bottom:17px}.auth-screen>form>label{margin-top:22px}.auth-screen>form>div.text-center.text-xs.my-2\.5{display:none}.google-button{margin-top:14px}.auth-screen>form>button.block{margin-top:28px}}
+@media(max-width:767px){.auth-screen:has(.sent-screen){padding-top:104px}.sent-screen>div:nth-child(2){width:82px;height:82px;margin-top:56px;font-size:36px}.sent-screen h1{margin-top:28px}.sent-screen>button{margin-top:36px}.sent-screen>div:last-child{margin-top:28px}}
+@media(max-width:767px){.auth-screen:has(.reset-screen){padding-top:104px}.reset-screen h1{font-size:34px;margin-top:46px}.reset-screen label{margin-top:32px!important}}
+@media(min-width:768px){.reset-screen,.sent-screen{min-height:430px;padding:36px!important}.sent-screen h1{font-size:28px}.sent-screen>div:nth-child(2){height:70px;width:70px}}
+</style>

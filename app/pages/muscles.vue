@@ -33,24 +33,24 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
     <div><h1 class="text-3xl md:text-4xl font-extrabold">{{ t("muscles.title") }}</h1><p class="text-sm text-[#CDCBCA]/80">{{ q ? $tr('Search by name and filter by equipment') : errView ? $tr('Something went wrong') : t("muscles.hint") }}</p></div>
     <input v-if="!q && !errView" v-model="search" :placeholder="$tr('Search exercises…')" class="mt-3 md:mt-0 w-full md:w-60 bg-[#21242c] rounded-lg px-4 py-2.5 text-sm">
   </div>
-  <div v-if="q" class="mt-4">
+  <div v-if="q" class="search-view mt-4">
     <div class="card bg-[#111] p-4">
       <div class="relative"><input v-model="search" autofocus :placeholder="$tr('Search exercises…')" class="w-full bg-[#21242c] rounded-lg px-4 py-3 font-medium"><button class="absolute end-4 top-1/2 -translate-y-1/2 text-[#CDCBCA]" :aria-label="$tr('Clear')" @click="search = ''">×</button></div>
       <div class="text-sm text-[#CDCBCA]/80 mt-4">{{ $tr('Muscle') }}</div>
-      <div class="flex gap-2 mt-2 overflow-x-auto md:flex-wrap"><button v-for="g in ['All', ...Object.keys(GROUPS)]" :key="g" class="rounded-full px-4 py-1.5 text-sm border whitespace-nowrap" :class="grp === g ? 'bg-[#D41514] border-[#D41514] font-bold' : 'border-[#444]'" @click="grp = g">{{ $tr(g) }}</button></div>
+      <div class="flex gap-2 mt-2 overflow-x-auto md:flex-wrap"><button v-for="g in ['All', ...Object.keys(GROUPS)]" :key="g" class="rounded-full px-4 py-1.5 text-sm border whitespace-nowrap" :class="grp === g ? 'bg-[#D41514] border-[#D41514] font-bold' : 'border-[#444] bg-[#111]'" @click="grp = g">{{ $tr(g) }}</button></div>
       <div class="text-sm text-[#CDCBCA]/80 mt-4">{{ $tr('Equipment') }}</div>
-      <div class="flex gap-2 mt-2 overflow-x-auto md:flex-wrap"><button v-for="g in ['All', ...EQS]" :key="g" class="rounded-full px-4 py-1.5 text-sm border whitespace-nowrap" :class="eq === g ? 'bg-[#D41514] border-[#D41514] font-bold' : 'border-[#444]'" @click="eq = g">{{ $tr(g) }}</button></div>
+      <div class="flex gap-2 mt-2 overflow-x-auto md:flex-wrap"><button v-for="g in ['All', ...EQS]" :key="g" class="rounded-full px-4 py-1.5 text-sm border whitespace-nowrap" :class="eq === g ? 'bg-[#D41514] border-[#D41514] font-bold' : 'border-[#444] bg-[#111]'" @click="eq = g">{{ $tr(g) }}</button></div>
     </div>
     <div class="flex justify-between text-sm text-[#CDCBCA]/80 mt-4"><span>{{ store.loading && !sres.length ? $tr('Loading…') : sres.length + ' ' + $tr('results for') + ' "' + q + '"' }}</span><span>{{ $tr('Sort: A to Z') }}</span></div>
     <p v-if="!store.loading && !sres.length" class="text-center text-[#CDCBCA] mt-8">{{ $tr('No exercises found') }}</p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
       <NuxtLink v-for="e in sres" :key="e.exerciseId" :to="`/exercise/${e.exerciseId}`" class="card bg-black p-3 flex md:block items-center gap-3">
-        <div class="w-16 h-12 md:w-full md:h-auto md:aspect-[16/9] shrink-0 rounded-lg bg-white overflow-hidden relative"><img :src="e.gifUrl" loading="lazy" :alt="e.name" class="w-full h-full object-contain"></div>
-        <div class="flex-1 md:mt-2 md:flex md:items-end md:justify-between"><div><div class="font-bold capitalize">{{ e.name }}</div><div class="text-xs text-[#CDCBCA] capitalize">{{ $tr(e.equipments?.[0] ?? '') }}</div></div><FavHeart :fav="{ id: e.exerciseId, name: e.name, gifUrl: e.gifUrl, muscle: e.targetMuscles?.[0] }"/></div>
+        <div class="w-16 h-12 md:w-full md:h-auto md:aspect-[3/1] shrink-0 rounded-lg bg-white overflow-hidden relative"><img :src="e.gifUrl" loading="lazy" :alt="e.name" class="w-full h-full object-contain"></div>
+        <div class="flex-1 md:mt-2 flex items-center md:items-end justify-between gap-2"><div><div class="font-bold capitalize">{{ e.name }}</div><div class="text-xs text-[#CDCBCA] capitalize">{{ $tr(e.equipments?.[0] ?? e.equipment ?? '') }}</div></div><FavHeart :fav="{ id: e.exerciseId, name: e.name, gifUrl: e.gifUrl, muscle: e.targetMuscles?.[0] }"/></div>
       </NuxtLink>
     </div>
   </div>
-  <div v-else-if="errView" class="mt-4">
+  <div v-else-if="errView" class="error-view mt-4">
     <div class="card bg-[#121212] !border-[#D41514] px-4 py-3 flex items-center gap-3">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CDCBCA" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 22 20H2z"/><path d="M12 10v4M12 17v.5"/></svg>
       <div class="flex-1"><b class="block text-sm">{{ !online ? $tr('You are offline') : $tr('Something went wrong') }}</b><div class="text-xs text-[#CDCBCA]/80">{{ !online ? $tr('Check your connection. Your logged sets are saved on this device.') : $tr('We could not reach the exercise library. Try again in a moment.') }}</div></div>
@@ -111,3 +111,8 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
     </div>
   </div>
 </template>
+
+<style scoped>
+@media(min-width:768px){.error-view>div:first-child{min-height:88px}.error-view>div:last-child>.card{min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center}.error-view>div:last-child>.card p{max-width:330px}.error-view>div:last-child>.card>div:first-child{margin-inline:auto}}
+@media(max-width:767px){.search-view>div.card{background:none;border:0;padding:0}.search-view>div.grid>a{min-height:72px}}
+</style>

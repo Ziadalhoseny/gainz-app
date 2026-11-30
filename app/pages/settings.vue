@@ -2,7 +2,7 @@
 import { accountStorage } from '~/utils/accountStorage'
 
 const a = useAuth(); const { locale, setLocale } = useI18n()
-const prof = reactive({ name: 'Ahmed', goal: 'Build muscle', height: 178 as number | null, weight: 75 as number | null, age: null as number | null })
+const prof = reactive({ name: '', goal: 'Build muscle', height: 178 as number | null, weight: 75 as number | null, age: null as number | null })
 const prefs = reactive({ rest: 90, reminders: true, gifs: true })
 const goals = ['Build muscle', 'Lose fat', 'Stay fit', 'Get stronger']; const rests = [60, 90, 120, 180]
 const delOpen = ref(false); const confirm = ref(''); const saved = ref(false); const resetSent = ref(false); const editName = ref(false)
@@ -23,9 +23,9 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
     <button class="max-md:!hidden md:block btn-dark border border-[#CDCBCA]/60 !px-6" @click="save">{{ saved ? $tr('Saved') : $tr('Save changes') }}</button>
   </div>
   <div class="md:grid md:grid-cols-2 md:gap-4 mt-4 md:items-start">
-    <div class="md:card md:bg-[#111] md:p-4">
+    <div class="settings-profile md:card md:bg-[#111] md:p-4">
       <div class="card bg-[#111] p-4 md:border-0 md:bg-transparent md:p-0">
-        <div class="flex items-center gap-4"><div class="w-[60px] h-[60px] md:w-[54px] md:h-[54px] rounded-full bg-[#D41514]"/><div><div class="font-bold text-lg">{{ prof.name || 'Ahmed' }}</div><div class="text-sm text-[#CDCBCA]/80">{{ email || 'ahmed@email.com' }}</div></div></div>
+        <div class="flex items-center gap-4"><div class="w-[60px] h-[60px] md:w-[54px] md:h-[54px] rounded-full bg-[#D41514]"/><div><div class="font-bold text-lg">{{ prof.name || a.user?.name || $tr('Name') }}</div><div class="text-sm text-[#CDCBCA]/80">{{ email }}</div></div></div>
         <div class="max-md:!hidden md:grid grid-cols-3 gap-3 mt-4">
           <label class="rounded-xl bg-[#21242c] py-3 text-center"><span class="block text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}</span><input v-model.number="prof.height" type="number" class="w-16 bg-transparent text-center font-bold text-lg"> <span class="font-bold">{{ $tr('cm') }}</span></label>
           <label class="rounded-xl bg-[#21242c] py-3 text-center"><span class="block text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}</span><input v-model.number="prof.weight" type="number" class="w-14 bg-transparent text-center font-bold text-lg"> <span class="font-bold">{{ $tr('kg') }}</span></label>
@@ -34,7 +34,7 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
         <div class="border-t border-[#2a2a2a] mt-3 md:!hidden"/>
         <div class="mt-2 md:mt-3">
           <div class="row"><b>{{ $tr('Name') }}</b><span v-if="!editName" class="sub" @click="editName = true">{{ prof.name }} ›</span><input v-else v-model="prof.name" class="bg-[#21242c] rounded px-2 py-1 text-end text-sm" @keyup.enter="editName = false" @blur="editName = false"></div>
-          <div class="row"><b>{{ $tr('Email') }}</b><span class="sub">{{ email || 'ahmed@email.com' }}</span></div>
+          <div class="row"><b>{{ $tr('Email') }}</b><span class="sub">{{ email }}</span></div>
           <div class="row" @click="cycleGoal"><b>{{ $tr('Goal') }}</b><span class="sub">{{ $tr(prof.goal) }} ›</span></div>
           <div class="row" @click="pw"><b>{{ $tr('Password') }}</b><span class="sub">{{ resetSent ? $tr('Reset link sent') : '•••••••• ›' }}</span></div>
           <NuxtLink to="/export" class="row max-md:!hidden"><b>{{ $tr('Export my data') }}</b><span class="sub">{{ $tr('Back up your workouts') }} ›</span></NuxtLink>
@@ -49,7 +49,7 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
       <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-2 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}</div><b>{{ prof.weight }} {{ $tr('kg') }}</b></div>
       <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-2 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Age') }}</div><b>{{ prof.age || '—' }}</b></div>
     </div>
-    <div class="md:card md:bg-[#111] md:p-4 mt-4 md:mt-0">
+    <div class="settings-prefs md:card md:bg-[#111] md:p-4 mt-4 md:mt-0">
       <h2 class="font-bold text-lg mb-2">{{ $tr('Preferences') }}</h2>
       <div class="pill md:pill-flat" @click="cycleRest"><b><span class="md:hidden">{{ $tr('Rest timer') }}</span><span class="max-md:!hidden">{{ $tr('Default rest timer') }}</span></b><span class="sub">{{ prefs.rest }} {{ $tr('sec') }} ›</span></div>
       <div class="pill md:pill-flat"><b>{{ $tr('Language') }}</b><span class="flex gap-2"><button class="rounded-full px-3 py-0.5 text-sm border" :class="locale === 'en' ? 'bg-[#D41514] border-[#D41514]' : 'border-[#444]'" @click="setLocale('en')">EN</button><button class="rounded-full px-3 py-0.5 text-sm border" :class="locale === 'ar' ? 'bg-[#D41514] border-[#D41514]' : 'border-[#444]'" @click="setLocale('ar')">ع</button></span></div>
@@ -64,7 +64,7 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
     </div>
   </div>
   <div v-if="delOpen" class="fixed inset-0 z-50 bg-black/70 grid place-items-center p-4" @click.self="closeDel">
-    <div class="w-full max-w-[420px] rounded-2xl bg-[#131111] border border-[#D41514]/60 p-5 shadow-[0_0_40px_rgba(212,21,20,.35)]">
+    <div class="w-full delete-dialog max-w-[460px] rounded-2xl bg-[#131111] border border-[#D41514]/60 p-5 shadow-[0_0_40px_rgba(212,21,20,.35)]">
       <div class="w-9 h-9 rounded-full border-2 border-[#D41514] grid place-items-center text-[#D41514] font-bold">!</div>
       <h2 class="text-xl font-extrabold mt-3">{{ $tr('Delete your account?') }}</h2>
       <p class="text-sm text-[#CDCBCA]/80 mt-2">{{ $tr('This permanently deletes your account, workout plans and progress history. This cannot be undone.') }}</p>
@@ -80,8 +80,9 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
 @media(min-width:768px){.row{padding:14px 0;border-bottom:1px solid #2a2a2a}}
 .sub{color:#CDCBCA;opacity:.8;font-size:14px}
 .pill{display:flex;justify-content:space-between;align-items:center;background:#111;border:1px solid #2a2a2a;border-radius:999px;padding:6px 16px;margin-top:7px;cursor:pointer;font-size:15px}
-@media(min-width:768px){.pill{background:transparent;border:0;border-bottom:1px solid #2a2a2a;border-radius:0;padding:14px 0;margin:0}}
+@media(min-width:768px){.settings-profile,.settings-prefs{background:#111;border:1px solid #262626;border-radius:18px;padding:20px;min-height:620px}.settings-profile>div{border:0;background:transparent;padding:0}.pill{background:transparent;border:0;border-bottom:1px solid #2a2a2a;border-radius:0;padding:14px 0;margin:0}}
 .tog{width:52px;height:28px;border-radius:999px;background:#333;position:relative;display:inline-block;flex:none}
 .tog i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
 .tog.on{background:#D41514}.tog.on i{left:27px}
+@media(max-width:767px){.delete-dialog{padding:24px}.delete-dialog>div:first-child{width:44px;height:44px}.delete-dialog h2{font-size:24px}.delete-dialog>p{line-height:1.6}.delete-dialog input{padding-block:16px}.delete-dialog .btn-red,.delete-dialog .btn-dark{padding-block:16px}}
 </style>

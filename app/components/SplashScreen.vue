@@ -11,10 +11,10 @@ onMounted(() => {
 <template>
   <Transition leave-active-class="transition-opacity duration-300" leave-to-class="opacity-0">
     <div v-if="show" dir="ltr" class="splash-bg fixed inset-0 z-[100] flex flex-col items-center justify-center">
-      <img src="/img/logo_mark.png" alt="" class="w-[330px] md:w-[430px] -mb-2">
-      <div dir="ltr" class="text-[56px] md:text-[96px] font-extrabold leading-none text-[#CDCBCA]">Gain<span class="text-[#D41514]">Z</span></div>
+      <img src="/img/logo_mark.png" alt="" class="w-[330px] md:w-[410px] -mb-2">
+      <div dir="ltr" class="text-[56px] md:text-[84px] font-extrabold leading-none text-[#CDCBCA]">Gain<span class="text-[#D41514]">Z</span></div>
       <div class="mt-3 text-sm md:text-lg text-[#CDCBCA]/80">{{ $tr('Train in your own way') }}</div>
-      <div class="mt-8 h-[5px] w-[170px] rounded-full bg-[#2a2a2a] overflow-hidden"><div class="h-full bg-[#D41514] rounded-full" :style="{ width: pct + '%' }"/></div>
+      <div class="mt-8 h-[5px] w-[200px] md:w-[260px] rounded-full bg-[#2a2a2a] overflow-hidden"><div class="h-full bg-[#D41514] rounded-full" :style="{ width: pct + '%' }"/></div>
     </div>
   </Transition>
 </template>

@@ -4,11 +4,11 @@ import { accountStorage } from '~/utils/accountStorage'
 definePageMeta({ layout: false })
 const goals = ['Build muscle', 'Lose fat', 'Stay fit', 'Get stronger']
 const goal = ref('Build muscle'); const h = ref<number | null>(178); const w = ref<number | null>(75)
-function done() { if (import.meta.client) accountStorage.setItem('gainz_profile', JSON.stringify({ goal: goal.value, height: h.value, weight: w.value })); navigateTo('/') }
+function done() { if (import.meta.client) accountStorage.setItem('gainz_profile', JSON.stringify({ goal: goal.value, height: h.value, weight: w.value })); navigateTo('/plan') }
 </script>
 <template>
   <div class="min-h-screen hero-grad md:grid md:place-items-center md:p-4">
-    <div class="p-5 md:p-7 md:w-[620px] md:rounded-2xl md:bg-[#131111] md:border md:border-[#2a2222] md:shadow-[0_10px_40px_rgba(0,0,0,.5)]">
+    <div class="p-5 md:p-7 md:w-[560px] md:rounded-2xl md:bg-[#131111] md:border md:border-[#2a2222] md:shadow-[0_10px_40px_rgba(0,0,0,.5)]">
       <div class="text-xs text-[#CDCBCA]/80 hidden md:block">{{ $tr('Step 1 of 3') }}</div>
       <div class="h-1 rounded-full bg-[#23252d] mt-2 md:mt-1.5 overflow-hidden"><div class="h-full w-1/3 bg-[#D41514] rounded-full"/></div>
       <div dir="ltr" class="mt-5"><BrandMark/></div>
@@ -28,3 +28,8 @@ function done() { if (import.meta.client) accountStorage.setItem('gainz_profile'
     </div>
   </div>
 </template>
+
+<style scoped>
+@media(min-width:768px){h1{font-size:30px!important}.min-h-screen>div{padding:40px}}
+@media(max-width:767px){.min-h-screen>div{padding:52px 24px}h1{font-size:34px!important;max-width:340px}form{margin-top:28px}}
+</style>

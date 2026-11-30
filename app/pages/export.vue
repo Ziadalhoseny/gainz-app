@@ -33,7 +33,7 @@ function exportFile() {
       <b>{{ $tr('What is included') }}</b>
       <div v-for="r in rows" :key="r.k" class="flex justify-between text-sm py-2.5 border-b border-[#2a2a2a] last:border-0"><span class="text-[#CDCBCA]">{{ $tr(r.k) }}</span><b>{{ r.v }}</b></div>
     </div>
-    <div class="card bg-[#111] p-4 mt-4 md:mt-0">
+    <div class="export-format card bg-[#111] p-4 mt-4 md:mt-0">
       <b>{{ $tr('Format') }}</b>
       <div class="flex gap-2 mt-3"><button class="rounded-full px-4 py-1.5 text-sm" :class="fmt === 'json' ? 'bg-[#D41514] font-bold' : 'border border-[#444]'" @click="fmt = 'json'">JSON</button><button class="rounded-full px-4 py-1.5 text-sm" :class="fmt === 'csv' ? 'bg-[#D41514] font-bold' : 'border border-[#444]'" @click="fmt = 'csv'">CSV</button></div>
       <p class="text-sm text-[#CDCBCA]/80 mt-3">{{ $tr('Your file is saved to this device. Use it as a backup or to move to a new phone.') }}</p>
@@ -42,3 +42,8 @@ function exportFile() {
     </div>
   </div>
 </template>
+
+<style scoped>
+@media(min-width:768px){.card{padding:24px}.card .py-2\.5{padding-block:14px}}
+@media(max-width:767px){.export-format{background:none;border:0;padding:0}.export-format>b,.export-format>div{display:block;background:#111;border:1px solid #262626;padding:16px}.export-format>b{border-radius:16px 16px 0 0;border-bottom:0;padding-bottom:0}.export-format>div{border-radius:0 0 16px 16px;margin-top:0;border-top:0;display:flex}.export-format>p{margin-inline:4px}}
+</style>

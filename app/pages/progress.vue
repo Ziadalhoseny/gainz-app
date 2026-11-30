@@ -2,7 +2,7 @@
 const ses = useSession(); onMounted(() => ses.load())
 const names = computed(() => [...new Map(ses.history.map(h => [h.exerciseId, h.name]))])
 const selId = ref(''); const cur = computed(() => names.value.find(n => n[0] === selId.value) ?? names.value[0])
-const entries = computed(() => cur.value ? ses.history.filter(h => h.exerciseId === cur.value![0]).slice().reverse() : [])
+const entries = computed(() => cur.value ? ses.history.filter(h => h.exerciseId === cur.value![0]).slice().sort((a,b) => new Date(b.date).getTime()-new Date(a.date).getTime()) : [])
 const wk = computed(() => { const now = Date.now(); const out = Array(6).fill(0); for (const h of entries.value) { const w = Math.floor((now - new Date(h.date).getTime()) / (7 * 864e5)); if (w >= 0 && w < 6) out[5 - w] = Math.max(out[5 - w], ...h.sets.map(x => x.kg)) } return out as number[] })
 const bar = (v: number) => { if (!v) return 2; const nz = wk.value.filter(x => x > 0); const hi = Math.max(...nz), lo = Math.min(...nz); return hi === lo ? 100 : 50 + 50 * (v - lo) / (hi - lo) }
 const best = computed(() => Math.max(0, ...entries.value.flatMap(h => h.sets.map(x => x.kg))))
@@ -14,7 +14,7 @@ const pts = (id: string) => ses.history.filter(h => h.exerciseId === id).map(h =
 <template>
   <h1 class="text-3xl md:text-4xl font-extrabold">{{ $t("progress.title") }}</h1>
   <p v-if="!names.length" class="text-sm text-[#CDCBCA]">{{ $tr('No data yet') }}</p>
-  <div v-if="!names.length" class="mt-4 md:grid md:grid-cols-[1.6fr_1fr] gap-4 items-start">
+  <div v-if="!names.length" class="empty-grid mt-4 md:grid md:grid-cols-[1.6fr_1fr] gap-4 items-stretch">
     <div class="card bg-[#121212] p-6 text-center">
       <div class="mx-auto w-[88px] h-[88px] rounded-full border-2 border-dashed border-[#D41514] text-[#D41514] text-4xl grid place-items-center">0</div>
       <b class="block text-2xl mt-4">{{ $tr('No workouts yet') }}</b>
@@ -31,7 +31,7 @@ const pts = (id: string) => ses.history.filter(h => h.exerciseId === id).map(h =
       <p class="text-sm text-[#CDCBCA]/80 -mt-1">{{ cur![1] }} · {{ $tr('last 6 weeks') }}</p>
       <div class="flex gap-2 mt-3 md:-mt-12 overflow-x-auto"><button v-for="[id, name] in names.slice(0, 3)" :key="id" class="rounded-full px-4 py-1.5 text-sm whitespace-nowrap" :class="cur![0] === id ? 'bg-[#D41514] font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]' : 'bg-black border border-[#222]'" @click="selId = id">{{ name }}</button></div>
     </div>
-    <div class="mt-4 md:grid md:grid-cols-[1.6fr_1fr] gap-4 items-start">
+    <div class="progress-grid mt-4 md:grid md:grid-cols-[2fr_1fr] gap-4 items-stretch">
       <div class="card bg-[#121212] p-5">
         <div class="flex justify-between items-start"><div><div class="text-xs text-[#CDCBCA]/80">{{ $tr('Best weight') }}</div><div class="text-4xl font-extrabold text-[#D41514] mt-1">{{ best }} {{ $tr('kg') }}</div></div><span v-if="gain > 0" class="rounded-full bg-[#D41514] px-3 py-1.5 text-xs font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]"><bdi dir="ltr">+{{ gain }}</bdi> {{ $tr('kg') }}</span></div>
         <div dir="ltr" class="grid grid-cols-6 gap-3 items-end h-40 md:h-52 mt-4"><div v-for="(v, i) in wk" :key="i" class="bg-[#D41514] rounded-t-md min-h-[4px]" :style="{ height: bar(v) + '%' }"/></div>
@@ -45,3 +45,9 @@ const pts = (id: string) => ses.history.filter(h => h.exerciseId === id).map(h =
     </div>
   </template>
 </template>
+
+<style scoped>
+@media(min-width:768px){.progress-grid>.card{min-height:415px}.progress-grid>div:first-child>div.h-40{height:250px}}
+@media(min-width:768px){.empty-grid{grid-template-columns:2fr 1fr}.empty-grid>.card{min-height:430px;display:flex;flex-direction:column;align-items:center;justify-content:center}.empty-grid>.card:last-child{position:relative}.empty-grid>.card:last-child>b{position:absolute;top:20px;left:20px}.empty-grid .btn-dark{width:auto;display:inline-block}.empty-grid>.card>p{max-width:370px}}
+@media(max-width:767px){.empty-grid>.card:first-child{padding:32px 20px}.empty-grid>.card:last-child{padding:28px 20px}}
+</style>

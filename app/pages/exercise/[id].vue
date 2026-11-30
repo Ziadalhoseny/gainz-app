@@ -33,8 +33,8 @@ function addToPlan() {
     </div>
     <div class="mt-4 md:grid md:grid-cols-[1.15fr_1fr] gap-4 items-start">
       <div>
-        <div class="rounded-2xl bg-white overflow-hidden flex items-center justify-center"><img :src="ex.gifUrl" :alt="ex.name" class="w-full max-h-[340px] object-contain"></div>
-        <div class="card bg-[#121212] p-4 mt-4">
+        <div class="exercise-gif rounded-2xl bg-white overflow-hidden flex items-center justify-center"><img :src="ex.gifUrl" :alt="ex.name" class="w-full max-h-[340px] object-contain"></div>
+        <div class="muscle-info card bg-[#121212] p-4 mt-4">
           <b>{{ $tr('Muscles worked') }}</b>
           <div class="text-xs text-[#CDCBCA]/80 mt-3">{{ $tr('Primary') }}</div>
           <div class="flex flex-wrap gap-2 mt-1"><span v-for="m in ex.targetMuscles || []" :key="m" class="rounded-full px-4 py-1.5 text-sm font-bold bg-[#D41514] capitalize">{{ $tr(cap(m)) }}</span></div>
@@ -42,7 +42,7 @@ function addToPlan() {
           <div class="flex flex-wrap gap-2 mt-1"><span v-for="m in ex.secondaryMuscles" :key="m" class="rounded-full px-4 py-1.5 text-sm border border-[#444] capitalize">{{ $tr(cap(m)) }}</span></div></template>
         </div>
       </div>
-      <div class="card bg-[#121212] p-4 mt-4 md:mt-0">
+      <div class="how-to card bg-[#121212] p-4 mt-4 md:mt-0">
         <b>{{ $tr('How to') }}</b>
         <ol class="mt-2 text-sm">
           <li v-for="(st, i) in ex.instructions" :key="i" class="flex gap-3 py-2.5 border-b border-[#2a2a2a] last:border-0"><b>{{ i + 1 }}</b><span>{{ st.replace(/^Step:\d+\s*/, '') }}</span></li>
@@ -58,3 +58,8 @@ function addToPlan() {
   </div>
   <p v-else class="mt-4 text-[#CDCBCA]">{{ $tr('Loading…') }}</p>
 </template>
+
+<style scoped>
+@media(min-width:768px){.exercise-gif{min-height:360px}.exercise-gif img{max-height:360px}}
+@media(max-width:767px){.exercise-gif{height:220px}.exercise-gif img{height:100%}.muscle-info,.how-to{background:none!important;border:0;padding:0;border-radius:0}.muscle-info>b{display:block}.muscle-info>div.flex+div.flex{margin-top:0}.muscle-info>div.text-xs{display:none}.muscle-info>div.flex{display:inline-flex;margin-inline-end:8px;margin-top:12px}.muscle-info>div.flex>span:not(.bg-\[\#D41514\]){background:#111}.how-to{margin-top:24px}.how-to li{padding:6px 0}}
+</style>
