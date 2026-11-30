@@ -18,4 +18,4 @@ onMounted(() => {
     </div>
   </Transition>
 </template>
-<style>.splash-bg{background:radial-gradient(75% 55% at 50% 38%,#8a1210 0%,#4a0b0b 40%,#190808 75%,#080808 100%)}@media(min-width:768px){.splash-bg{background:linear-gradient(180deg,#3b3a3a 0%,#4a4443 25%,#623534 50%,#8a1c1b 75%,#ce1514 100%)}}</style>
+<style>.splash-bg{padding-bottom:30px;background:radial-gradient(75% 55% at 50% 38%,#8a1210 0%,#4a0b0b 40%,#190808 75%,#080808 100%)}@media(min-width:768px){.splash-bg{background:linear-gradient(180deg,#3b3a3a 0%,#4a4443 25%,#623534 50%,#8a1c1b 75%,#ce1514 100%)}}</style>

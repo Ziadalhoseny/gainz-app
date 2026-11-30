@@ -75,7 +75,7 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
       <p class="text-sm mt-4">{{ $tr('Type') }} <b>DELETE</b> {{ $tr('to confirm') }}</p>
       <input v-model="confirm" class="w-full bg-[#21242c] rounded-lg px-4 py-2.5 mt-2 font-bold border border-[#D41514]/40" aria-label="confirm">
       <p v-if="a.error && a.error.startsWith('auth/requires') || a.error === 'delete/cloud-failed'" class="text-xs text-[#D41514] mt-2">{{ a.error === 'delete/cloud-failed' ? $tr('Could not delete your cloud data. Check your connection and try again.') : $tr('For safety, sign in again, then delete your account.') }}</p>
-      <div class="grid grid-cols-2 gap-3 mt-4"><button class="btn-dark border border-[#CDCBCA]/60" @click="closeDel">{{ $tr('Cancel') }}</button><button class="btn-red" :disabled="confirm !== 'DELETE'" :class="confirm !== 'DELETE' && 'opacity-40'" @click="a.remove()">{{ $tr('Delete') }}</button></div>
+      <div class="grid grid-cols-2 gap-3 mt-4"><button class="btn-dark border border-[#CDCBCA]/60" @click="closeDel">{{ $tr('Cancel') }}</button><button class="btn-red" :disabled="confirm !== 'DELETE'" :class="confirm !== 'DELETE' && 'opacity-40'" @click="a.remove()"><span class="md:hidden">{{ $tr('Delete') }}</span><span class="max-md:hidden">{{ $tr('Delete account') }}</span></button></div>
     </div>
   </div>
 </template>

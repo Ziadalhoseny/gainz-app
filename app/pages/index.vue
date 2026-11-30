@@ -41,5 +41,5 @@ const startUrl = computed(() => !plan.active ? '/plan' : picked.value[0] ? '/wor
 </template>
 
 <style scoped>
-@media(max-width:767px){section{border-radius:0;margin:-56px -16px 0;height:100svh;padding:24px;min-height:720px}section h1{margin-top:48px;font-size:64px}section>img{bottom:286px;height:40svh}section>div:last-of-type{bottom:150px}section>div:has(>.btn-dark){bottom:150px}}
+@media(max-width:767px){section{border-radius:0;margin:-56px -16px 0;height:100svh;padding:24px;min-height:720px}section h1{margin-top:48px;font-size:64px}section>img{bottom:270px;height:40svh}section>div:last-of-type{bottom:150px}section>div:has(>.btn-dark){bottom:150px}}
 </style>

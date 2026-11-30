@@ -4,6 +4,7 @@ import { accountStorage } from '~/utils/accountStorage'
 
 definePageMeta({ layout: false })
 const goals = ['Build muscle', 'Lose fat', 'Stay fit', 'Get stronger']
+onMounted(()=>{try{if(JSON.parse(accountStorage.getItem('gainz_profile')||'{}').onboarded)navigateTo('/')}catch{}})
 const goal = ref('Build muscle'); const h = ref<number | null>(null); const w = ref<number | null>(null)
 function done() { if (!saveProfile({goal:goal.value,height:h.value,weight:w.value,onboarded:true}))return;accountStorage.setItem('gainz_onboarded','1'); navigateTo('/plan') }
 function skip() {saveProfile({name:'',goal:'',height:null,weight:null,age:null,onboarded:true}); accountStorage.setItem('gainz_onboarded','1'); navigateTo('/') }

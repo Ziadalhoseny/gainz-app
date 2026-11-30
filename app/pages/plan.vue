@@ -19,7 +19,7 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
     <button v-for="p in ['day', 'week', 'month']" :key="p" class="rounded-full px-4 py-1.5 text-sm border border-[#333] capitalize" :class="plan.period === p ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]'" @click="plan.period = p as any">{{ $tr(p.charAt(0).toUpperCase() + p.slice(1)) }}</button>
   </div>
   <div class="plan-columns md:grid md:grid-cols-2 gap-4 mt-4">
-    <div class="card p-4 bg-black max-h-[420px] max-md:max-h-none plan-scroll overflow-y-auto max-md:!border-0 max-md:!p-0" :class="all ? 'is-all' : 'max-md:h-[18.8rem]'">
+    <div class="card p-4 bg-black max-h-[420px] max-md:max-h-none plan-scroll overflow-y-auto max-md:!border-0 max-md:!p-0" :class="all ? 'is-all' : 'max-md:h-[20.3rem]'">
       <div class="flex justify-between mb-3 max-md:hidden"><b>{{ $tr('Training system') }}</b><span class="text-xs text-[#CDCBCA]">{{ $tr('9 options · scroll') }}</span></div>
       <button v-for="p in PRESETS" :key="p.id" class="w-full text-start rounded-xl p-3 mb-2 border flex justify-between items-center" :class="plan.split === p.id ? 'border-[#D41514] bg-[#140505]' : 'border-[#262626] bg-black'" @click="plan.setSplit(p.id)">
         <span><b class="block">{{ $tr(p.name) }}</b><span class="text-xs text-[#CDCBCA]">{{ $tr(p.sub) }}</span></span>
@@ -55,7 +55,7 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
   .plan-scroll button { padding: 12px 12px; margin-bottom: 8px; border-radius: 11px; line-height: 1.2 }
   .plan-scroll button b { font-size: 14.5px }
   .plan-scroll button .text-xs { font-size: 11px }
-  .plan-scroll.is-all button { padding: 4px 12px; margin-bottom: 5px; border-radius: 9px }
+  .plan-scroll.is-all button { padding: 7px 12px; margin-bottom: 5px; border-radius: 9px }
   .plan-scroll.is-all button b { font-size: 13.5px; line-height: 1.15 }
   .plan-scroll.is-all button .text-xs { font-size: 10px }
   .plan-scroll.is-all button > span:last-child { transform: scale(.85) }
