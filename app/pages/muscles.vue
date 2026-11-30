@@ -2,7 +2,7 @@
 import { MUSCLES } from '~/utils/muscles'
 const { t } = useI18n()
 const store = useCatalog()
-const sel = ref('chest'); const search = ref('')
+const sel = ref((useRoute().query.m as string) || 'chest'); const search = ref('')
 const cur = computed(() => MUSCLES.find(m => m.key === sel.value)!)
 const key = computed(() => cur.value.api + '|' + search.value)
 const list = computed(() => store.byMuscle[key.value] || [])
@@ -20,7 +20,7 @@ const label = (k: string) => k.charAt(0).toUpperCase() + k.slice(1)
       <img src="/img/bodymap.png" alt="Front and back" class="w-full h-full object-contain select-none">
       <template v-for="m in MUSCLES" :key="m.key">
         <button v-for="(zn, i) in m.zones" :key="m.key + i" :aria-label="label(m.key)"
-          class="absolute rounded-[50%] transition" :class="sel === m.key ? 'bg-[#D41514]/45 ring-1 ring-[#D41514] mix-blend-hard-light' : 'hover:bg-[#D41514]/25'"
+          class="absolute rounded-[50%] transition" :class="sel === m.key ? 'bg-[#ff2a28]/60 blur-[7px] pointer-events-auto' : 'hover:bg-[#D41514]/25'"
           :style="{ left: zn.x + '%', top: zn.y + '%', width: zn.w + '%', height: zn.h + '%' }" @click="sel = m.key" />
       </template>
     </div>
