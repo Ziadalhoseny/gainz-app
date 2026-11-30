@@ -1,12 +1,12 @@
 <script setup lang="ts">const { t, locale } = useI18n()</script>
 <template>
   <section dir="ltr" class="hero-grad hero-card rounded-3xl relative overflow-hidden h-[calc(100svh-32px)] min-h-[600px] md:h-auto md:min-h-[590px] p-6 md:p-10">
-    <h1 v-if="locale !== 'ar'" class="md:hidden mt-12 max-w-[340px] text-[60px] font-extrabold leading-[1]"><span class="text-[#D41514]">{{ $tr('Train') }}</span> {{ $tr('in your') }} <span class="text-[#D41514]">{{ $tr('own') }}</span> {{ $tr('way.') }}</h1>
+    <h1 v-if="locale !== 'ar'" class="md:hidden mt-12 max-w-[340px] text-[60px] font-extrabold leading-[1]"><span class="text-[#D41514]">{{ $tr('Train') }}</span> {{ $tr('in your') }} <span class="text-[#D41514]">{{ $tr('own') }}</span> <span class="text-[#D41514]">{{ $tr('way.') }}</span></h1>
     <h1 v-if="locale === 'ar'" dir="rtl" class="md:hidden mt-12 max-w-[340px] text-[60px] font-extrabold leading-[1.1]">تمرّن <span class="text-[#D41514]">بطريقتك</span>.</h1>
     <div v-if="locale === 'ar'" dir="rtl" class="hidden md:block absolute left-12 top-[68px] text-[88px] font-extrabold leading-[1.2] text-[#D41514]">بطريقتك.</div>
     <div v-if="locale === 'ar'" dir="rtl" class="hidden md:block absolute right-12 top-[68px] text-[88px] font-extrabold leading-[1.2]">تمرّن</div>
     <div v-if="locale !== 'ar'" class="hidden md:block absolute start-12 top-[68px] text-[118px] font-extrabold leading-[.95]"><span class="text-[#D41514]">{{ $tr('Train') }}</span><br>{{ $tr('in') }}</div>
-    <div v-if="locale !== 'ar'" class="hidden md:block absolute end-12 top-[68px] text-end text-[118px] font-extrabold leading-[.95]">{{ $tr('your') }}<br><span class="text-[#D41514]">{{ $tr('own') }}</span><br>{{ $tr('way.') }}</div>
+    <div v-if="locale !== 'ar'" class="hidden md:block absolute end-12 top-[68px] text-end text-[118px] font-extrabold leading-[.95]">{{ $tr('your') }}<br><span class="text-[#D41514]">{{ $tr('own') }}</span><br><span class="text-[#D41514]">{{ $tr('way.') }}</span></div>
     <div class="hidden md:block absolute w-[594px] h-[594px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ff3a38]/85 pointer-events-none" style="left:58.6%;top:307px"/>
     <div class="hidden md:block absolute w-[738px] h-[738px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ff3a38]/55 pointer-events-none" style="left:58.6%;top:307px"/>
     <div class="md:hidden absolute w-[280px] h-[280px] left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ff4a48]/85 pointer-events-none"/>
