@@ -25,7 +25,7 @@ const bar = [
       <div class="mt-auto text-[14px] text-[#8a8a8a]">{{ $tr('Ahmed · Month plan') }}</div>
     </aside>
     <main class="flex-1 min-w-0 min-h-screen p-4 pb-32 md:px-10 md:py-7" :class="$route.path !== '/' ? 'hero-grad' : ''"><slot /></main>
-    <nav class="md:hidden fixed bottom-4 inset-x-[18px] h-[69px] z-10" aria-label="Main">
+    <nav class="md:hidden fixed bottom-4 inset-x-[18px] h-[69px] z-10" :aria-label="$tr('Main')">
       <div class="absolute inset-0 rounded-full border border-[#2c2c2c] shadow-[0_10px_28px_rgba(0,0,0,.55)]" style="background:linear-gradient(180deg,#1b1b1b,#0b0b0b)"/>
       <div class="absolute left-1/2 -translate-x-1/2 top-0 w-[66px] h-[40px] rounded-b-full" style="background:linear-gradient(180deg,#4a0b0b,#2a0505)"/>
       <div class="relative h-full grid grid-cols-[1fr_1fr_70px_1fr_1fr] items-center">

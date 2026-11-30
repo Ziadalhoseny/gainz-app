@@ -26,7 +26,7 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
       <div class="card bg-[#111] p-4 md:border-0 md:bg-transparent md:p-0">
         <div class="flex items-center gap-4"><div class="w-[60px] h-[60px] md:w-[54px] md:h-[54px] rounded-full bg-[#D41514]"/><div><div class="font-bold text-lg">{{ prof.name || 'Ahmed' }}</div><div class="text-sm text-[#CDCBCA]/80">{{ email || 'ahmed@email.com' }}</div></div></div>
         <div class="max-md:!hidden md:grid grid-cols-3 gap-3 mt-4">
-          <label class="rounded-xl bg-[#21242c] py-3 text-center"><span class="block text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}</span><input v-model.number="prof.height" type="number" class="w-16 bg-transparent text-center font-bold text-lg"> <span class="font-bold">cm</span></label>
+          <label class="rounded-xl bg-[#21242c] py-3 text-center"><span class="block text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}</span><input v-model.number="prof.height" type="number" class="w-16 bg-transparent text-center font-bold text-lg"> <span class="font-bold">{{ $tr('cm') }}</span></label>
           <label class="rounded-xl bg-[#21242c] py-3 text-center"><span class="block text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}</span><input v-model.number="prof.weight" type="number" class="w-14 bg-transparent text-center font-bold text-lg"> <span class="font-bold">{{ $tr('kg') }}</span></label>
           <label class="rounded-xl bg-[#21242c] py-3 text-center"><span class="block text-sm text-[#CDCBCA]/80">{{ $tr('Age') }}</span><input v-model.number="prof.age" type="number" placeholder="—" class="w-16 bg-transparent text-center font-bold text-lg"></label>
         </div>
@@ -44,7 +44,7 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
       </div>
     </div>
     <div class="grid grid-cols-3 gap-3 mt-3 md:!hidden">
-      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-3 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}</div><b>{{ prof.height }} cm</b></div>
+      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-3 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}</div><b>{{ prof.height }} {{ $tr('cm') }}</b></div>
       <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-3 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}</div><b>{{ prof.weight }} {{ $tr('kg') }}</b></div>
       <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-3 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Age') }}</div><b>{{ prof.age || '—' }}</b></div>
     </div>

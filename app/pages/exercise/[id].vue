@@ -12,7 +12,7 @@ function save() { saved.value = ses.finish(id, ex.value.name, ex.value.targetMus
   <p v-if="error" class="mt-4 text-[#D41514]">{{ $tr('Couldn\'t load this exercise.') }}</p>
   <div v-else-if="ex">
     <div class="flex items-start justify-between gap-3">
-      <div><NuxtLink to="/muscles" class="text-sm text-[#CDCBCA] capitalize">{{ $tr('‹') }} {{ ex.targetMuscles?.[0] }} · {{ ex.equipments?.[0] }}</NuxtLink>
+      <div><NuxtLink to="/muscles" class="text-sm text-[#CDCBCA] capitalize">{{ $tr('‹') }} {{ $tr(ex.targetMuscles?.[0] ?? '') }} · {{ $tr(ex.equipments?.[0] ?? '') }}</NuxtLink>
         <h1 class="text-3xl md:text-4xl font-extrabold capitalize leading-tight">{{ ex.name }}</h1></div>
       <div class="flex items-center gap-3"><FavHeart :fav="{ id, name: ex.name, gifUrl: ex.gifUrl, muscle: ex.targetMuscles?.[0] }"/>
         <button class="hidden md:block btn-dark border border-[#CDCBCA]/50" @click="save">{{ $tr('Finish exercise') }}</button></div>
@@ -20,7 +20,7 @@ function save() { saved.value = ses.finish(id, ex.value.name, ex.value.targetMus
     <div class="flex flex-col md:grid md:grid-cols-2 gap-4 mt-4">
       <div>
         <div class="rounded-2xl bg-white overflow-hidden flex items-center justify-center"><img :src="ex.gifUrl" :alt="ex.name" class="w-full max-h-[330px] object-contain"></div>
-        <div class="flex flex-wrap gap-2 mt-4"><span v-for="(m, i) in [...(ex.targetMuscles || []), ...(ex.secondaryMuscles || [])].slice(0, 4)" :key="m" class="rounded-full px-4 py-1.5 text-sm font-bold capitalize" :class="i === 0 ? 'bg-[#D41514]' : 'bg-[#111] border border-[#333] font-normal'">{{ m }}</span></div>
+        <div class="flex flex-wrap gap-2 mt-4"><span v-for="(m, i) in [...(ex.targetMuscles || []), ...(ex.secondaryMuscles || [])].slice(0, 4)" :key="m" class="rounded-full px-4 py-1.5 text-sm font-bold capitalize" :class="i === 0 ? 'bg-[#D41514]' : 'bg-[#111] border border-[#333] font-normal'">{{ $tr(m) }}</span></div>
         <div class="card bg-[#141010] p-4 mt-4"><div class="font-bold">{{ $tr('How to') }}</div>
           <ol class="mt-2 space-y-1.5 text-sm text-[#CDCBCA]"><li v-for="(st, i) in ex.instructions" :key="i" class="border-b border-[#2a2020] pb-1.5 last:border-0">{{ i + 1 }}. {{ st.replace(/^Step:\d+\s*/, '') }}</li></ol></div>
       </div>
@@ -31,9 +31,9 @@ function save() { saved.value = ses.finish(id, ex.value.name, ex.value.targetMus
           <div class="grid grid-cols-[28px_1fr_1fr_28px] gap-2 text-xs text-[#CDCBCA] mt-3 px-3 text-center"><span class="text-start">{{ $tr('Set') }}</span><span>{{ $tr('Reps') }}</span><span>{{ $tr('Kg') }}</span><span/></div>
           <div v-for="(r, i) in rows" :key="i" class="grid grid-cols-[28px_1fr_1fr_28px] items-center gap-2 mt-2 rounded-xl bg-black px-3 py-2.5">
             <span class="font-bold">{{ i + 1 }}</span>
-            <input v-model.number="r.reps" type="number" min="0" inputmode="numeric" class="mx-auto w-14 text-center bg-[#2a2d36] rounded-lg py-1.5 font-bold" aria-label="reps">
+            <input v-model.number="r.reps" type="number" min="0" inputmode="numeric" class="mx-auto w-14 text-center bg-[#2a2d36] rounded-lg py-1.5 font-bold" :aria-label="$tr('reps')">
             <input v-model.number="r.kg" type="number" min="0" step="0.5" inputmode="decimal" class="mx-auto w-16 text-center bg-[#2a2d36] rounded-lg py-1.5 font-bold" aria-label="kg">
-            <button class="justify-self-end w-6 h-6 rounded-full text-sm leading-none" :class="r.done ? 'text-[#D41514]' : 'border border-[#D41514]'" :aria-label="'Done set ' + (i + 1)" @click="toggle(r, i)">{{ r.done ? '✓' : '' }}</button>
+            <button class="justify-self-end w-6 h-6 rounded-full text-sm leading-none" :class="r.done ? 'text-[#D41514]' : 'border border-[#D41514]'" :aria-label="$tr('Done set') + ' ' + (i + 1)" @click="toggle(r, i)">{{ r.done ? '✓' : '' }}</button>
           </div>
           <button class="btn-dark w-full mt-3 border border-[#CDCBCA]/60" @click="ses.addSet(id)">{{ $tr('+ Add set') }}</button>
           <div v-if="ses.last(id)" class="text-sm text-[#CDCBCA] mt-3">{{ $tr('Last time') }}: {{ ses.last(id)!.sets.length }} × {{ ses.last(id)!.sets[0]?.reps }} · {{ ses.last(id)!.sets[0]?.kg }} {{ $tr('kg') }}</div>

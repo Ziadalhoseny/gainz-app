@@ -44,7 +44,7 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
       <NuxtLink v-for="e in sres" :key="e.exerciseId" :to="`/exercise/${e.exerciseId}`" class="card bg-black p-3 flex md:block items-center gap-3">
         <div class="w-16 h-12 md:w-full md:h-auto md:aspect-[16/9] shrink-0 rounded-lg bg-white overflow-hidden relative"><img :src="e.gifUrl" loading="lazy" :alt="e.name" class="w-full h-full object-contain"></div>
-        <div class="flex-1 md:mt-2 md:flex md:items-end md:justify-between"><div><div class="font-bold capitalize">{{ e.name }}</div><div class="text-xs text-[#CDCBCA] capitalize">{{ e.equipments?.[0] }}</div></div><FavHeart :fav="{ id: e.exerciseId, name: e.name, gifUrl: e.gifUrl, muscle: e.targetMuscles?.[0] }"/></div>
+        <div class="flex-1 md:mt-2 md:flex md:items-end md:justify-between"><div><div class="font-bold capitalize">{{ e.name }}</div><div class="text-xs text-[#CDCBCA] capitalize">{{ $tr(e.equipments?.[0] ?? '') }}</div></div><FavHeart :fav="{ id: e.exerciseId, name: e.name, gifUrl: e.gifUrl, muscle: e.targetMuscles?.[0] }"/></div>
       </NuxtLink>
     </div>
   </div>
@@ -83,7 +83,7 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
           <div class="aspect-[4/3] rounded-lg bg-[#1d2027] overflow-hidden relative"><FavHeart class="absolute top-0 end-0 z-10" :fav="{ id: e.exerciseId, name: e.name, gifUrl: e.gifUrl, muscle: sel }"/><img v-if="!bad[e.exerciseId]" :src="e.gifUrl" loading="lazy" :alt="e.name" class="w-full h-full object-contain bg-white" @error="bad[e.exerciseId] = true">
             <button v-else type="button" class="w-full h-full grid place-items-center text-xs text-[#CDCBCA]" @click.prevent="bad[e.exerciseId] = false">{{ $tr('GIF unavailable · Reload GIF') }}</button></div>
           <div class="font-bold mt-2 text-sm capitalize">{{ e.name }}</div>
-          <div class="text-xs text-[#CDCBCA]">{{ label(sel) }} · {{ e.equipments?.[0] ?? '' }}</div>
+          <div class="text-xs text-[#CDCBCA]">{{ label(sel) }} · {{ $tr(e.equipments?.[0] ?? '') }}</div>
         </NuxtLink>
       </div>
     </div>

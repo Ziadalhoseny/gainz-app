@@ -17,7 +17,7 @@ function done() { if (import.meta.client) localStorage.setItem('gainz_profile', 
         <div class="font-bold mt-5">{{ $tr('Your goal') }}</div>
         <div class="flex flex-wrap gap-2 mt-3"><button v-for="g in goals" :key="g" type="button" class="rounded-full px-4 py-2 text-sm" :class="goal === g ? 'bg-[#D41514] font-bold shadow-[0_0_14px_rgba(212,21,20,.6)]' : 'bg-[#0d0d0d] border border-[#333]'" @click="goal = g">{{ $tr(g) }}</button></div>
         <div class="grid grid-cols-2 gap-3 mt-6">
-          <label class="text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}<span class="relative block mt-1.5"><input v-model.number="h" type="number" min="100" max="250" class="w-full bg-[#21242c] rounded-lg px-4 py-2.5 font-bold text-white"><span class="absolute end-4 top-1/2 -translate-y-1/2 text-sm text-[#CDCBCA]/70">cm</span></span></label>
+          <label class="text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}<span class="relative block mt-1.5"><input v-model.number="h" type="number" min="100" max="250" class="w-full bg-[#21242c] rounded-lg px-4 py-2.5 font-bold text-white"><span class="absolute end-4 top-1/2 -translate-y-1/2 text-sm text-[#CDCBCA]/70">{{ $tr('cm') }}</span></span></label>
           <label class="text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}<span class="relative block mt-1.5"><input v-model.number="w" type="number" min="30" max="300" class="w-full bg-[#21242c] rounded-lg px-4 py-2.5 font-bold text-white"><span class="absolute end-4 top-1/2 -translate-y-1/2 text-sm text-[#CDCBCA]/70">{{ $tr('kg') }}</span></span></label>
         </div>
         <button class="btn-dark w-full mt-6 border border-[#CDCBCA]/60 !py-3.5">{{ $tr('Continue') }}</button>

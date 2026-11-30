@@ -23,7 +23,7 @@ const mmss = computed(() => String(Math.floor(left.value / 60)).padStart(2, '0')
     <div class="flex justify-center gap-2 mt-4 text-sm">
       <button class="rounded-full border border-[#444] bg-[#111] px-4 py-1.5" @click="adj(-15)">- 15s</button>
       <button class="rounded-full border border-[#444] bg-[#111] px-4 py-1.5" @click="adj(15)">+ 15s</button>
-      <button class="rounded-full border border-[#444] bg-[#111] px-4 py-1.5" @click="start(90)">90 sec</button>
+      <button class="rounded-full border border-[#444] bg-[#111] px-4 py-1.5" @click="start(90)">90 {{ $tr('sec') }}</button>
     </div>
     <button class="btn-dark w-full mt-4 border border-[#CDCBCA]/60" @click="stop">{{ $tr('Skip rest') }}</button>
   </div>

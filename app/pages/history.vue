@@ -20,7 +20,7 @@ const d = (iso: string) => new Date(iso).toLocaleDateString('en', { month: 'shor
     </div>
     <div class="flex gap-2 mt-3 md:mt-0"><button v-for="c in chips" :key="c" class="rounded-full px-4 py-1.5 text-sm border border-[#222]" :class="f === c ? 'bg-[#D41514] border-[#D41514] font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]' : 'bg-[#0b0b0b]'" @click="f = c; shown = 10">{{ c }}</button></div>
   </div>
-  <p v-if="!rows.length" class="mt-8 text-[#CDCBCA]">{{ ses.history.length ? 'Nothing logged for this muscle yet.' : 'Nothing logged yet. Finish a set on any exercise and it appears here.' }}</p>
+  <p v-if="!rows.length" class="mt-8 text-[#CDCBCA]">{{ $tr(ses.history.length ? 'Nothing logged for this muscle yet.' : 'Nothing logged yet. Finish a set on any exercise and it appears here.') }}</p>
   <div class="mt-4 md:grid md:grid-cols-2 gap-3 items-start">
     <div v-for="{ h, i } in rows.slice(0, shown)" :key="i" class="md:card md:p-4 md:bg-[#121212] mb-4 md:mb-0">
       <div class="flex justify-between items-center"><div><b class="capitalize">{{ h.name }}</b><div class="text-xs text-[#CDCBCA]">{{ d(h.date) }}</div></div><span class="rounded-full bg-[#D41514] px-3 py-1 text-xs font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]">{{ h.sets.length }} {{ $tr(h.sets.length === 1 ? 'set' : 'sets') }}</span></div>
