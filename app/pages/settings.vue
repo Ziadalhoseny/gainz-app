@@ -29,7 +29,7 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
           <label class="rounded-xl bg-[#21242c] py-3 text-center"><span class="block text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}</span><input v-model.number="prof.weight" type="number" class="w-14 bg-transparent text-center font-bold text-lg"> <span class="font-bold">{{ $tr('kg') }}</span></label>
           <label class="rounded-xl bg-[#21242c] py-3 text-center"><span class="block text-sm text-[#CDCBCA]/80">{{ $tr('Age') }}</span><input v-model.number="prof.age" type="number" placeholder="—" class="w-16 bg-transparent text-center font-bold text-lg"></label>
         </div>
-        <div class="border-t border-[#2a2a2a] mt-4 md:!hidden"/>
+        <div class="border-t border-[#2a2a2a] mt-3 md:!hidden"/>
         <div class="mt-2 md:mt-3">
           <div class="row"><b>{{ $tr('Name') }}</b><span v-if="!editName" class="sub" @click="editName = true">{{ prof.name }} ›</span><input v-else v-model="prof.name" class="bg-[#21242c] rounded px-2 py-1 text-end text-sm" @keyup.enter="editName = false" @blur="editName = false"></div>
           <div class="row"><b>{{ $tr('Email') }}</b><span class="sub">{{ email || 'ahmed@email.com' }}</span></div>
@@ -43,13 +43,13 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
       </div>
     </div>
     <div class="grid grid-cols-3 gap-3 mt-3 md:!hidden">
-      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-3 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}</div><b>{{ prof.height }} {{ $tr('cm') }}</b></div>
-      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-3 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}</div><b>{{ prof.weight }} {{ $tr('kg') }}</b></div>
-      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-3 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Age') }}</div><b>{{ prof.age || '—' }}</b></div>
+      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-2 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}</div><b>{{ prof.height }} {{ $tr('cm') }}</b></div>
+      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-2 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}</div><b>{{ prof.weight }} {{ $tr('kg') }}</b></div>
+      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-2 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Age') }}</div><b>{{ prof.age || '—' }}</b></div>
     </div>
     <div class="md:card md:bg-[#111] md:p-4 mt-4 md:mt-0">
       <h2 class="font-bold text-lg mb-2">{{ $tr('Preferences') }}</h2>
-      <div class="pill md:pill-flat" @click="cycleRest"><b>{{ $tr('Default rest timer') }}</b><span class="sub">{{ prefs.rest }} {{ $tr('sec') }} ›</span></div>
+      <div class="pill md:pill-flat" @click="cycleRest"><b><span class="md:hidden">{{ $tr('Rest timer') }}</span><span class="max-md:!hidden">{{ $tr('Default rest timer') }}</span></b><span class="sub">{{ prefs.rest }} {{ $tr('sec') }} ›</span></div>
       <div class="pill md:pill-flat"><b>{{ $tr('Language') }}</b><span class="flex gap-2"><button class="rounded-full px-3 py-0.5 text-sm border" :class="locale === 'en' ? 'bg-[#D41514] border-[#D41514]' : 'border-[#444]'" @click="setLocale('en')">EN</button><button class="rounded-full px-3 py-0.5 text-sm border" :class="locale === 'ar' ? 'bg-[#D41514] border-[#D41514]' : 'border-[#444]'" @click="setLocale('ar')">ع</button></span></div>
       <div class="pill md:pill-flat"><div><b>{{ $tr('Dark theme') }}</b><div class="max-md:!hidden md:block text-sm text-[#CDCBCA]/80">{{ $tr('Always on') }}</div></div><span class="tog on"><i/></span></div>
       <div class="pill md:pill-flat" @click="prefs.reminders = !prefs.reminders"><div><b>{{ $tr('Workout reminders') }}</b><div class="max-md:!hidden md:block text-sm text-[#CDCBCA]/80">{{ $tr('Notify me on training days') }}</div></div><span class="tog" :class="prefs.reminders && 'on'"><i/></span></div>
@@ -74,9 +74,10 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
   </div>
 </template>
 <style scoped>
-.row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #2a2a2a;cursor:pointer;font-size:15px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;cursor:pointer;font-size:15px}
+@media(min-width:768px){.row{padding:14px 0;border-bottom:1px solid #2a2a2a}}
 .sub{color:#CDCBCA;opacity:.8;font-size:14px}
-.pill{display:flex;justify-content:space-between;align-items:center;background:#111;border:1px solid #2a2a2a;border-radius:999px;padding:10px 16px;margin-top:8px;cursor:pointer;font-size:15px}
+.pill{display:flex;justify-content:space-between;align-items:center;background:#111;border:1px solid #2a2a2a;border-radius:999px;padding:6px 16px;margin-top:7px;cursor:pointer;font-size:15px}
 @media(min-width:768px){.pill{background:transparent;border:0;border-bottom:1px solid #2a2a2a;border-radius:0;padding:14px 0;margin:0}}
 .tog{width:52px;height:28px;border-radius:999px;background:#333;position:relative;display:inline-block;flex:none}
 .tog i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
