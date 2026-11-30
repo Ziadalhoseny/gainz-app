@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { usePlan } from '~/stores/plan'
-const planStore = usePlan(); onMounted(() => planStore.restore())
+import { accountStorage } from '~/utils/accountStorage'
+const planStore = usePlan(); onMounted(() => { planStore.restore(); try { const k = 'gainz:reminder-day'; const day = new Date().toLocaleDateString('en-CA'); const pr = JSON.parse(accountStorage.getItem('gainz_prefs') || '{}'); if (pr.reminders && 'Notification' in window && Notification.permission === 'granted' && localStorage.getItem(k) !== day) { localStorage.setItem(k, day); new Notification('GainZ', { body: 'Time to train today.' }) } } catch {} })
 const { t } = useI18n()
 const route = useRoute()
 const sec = computed(() => { const p = route.path; if (p === '/') return '/'; const m: [string, string][] = [['/muscles', '/muscles'], ['/exercise', '/muscles'], ['/favourites', '/muscles'], ['/plan', '/plan'], ['/workout', '/workout'], ['/history', '/progress'], ['/progress', '/progress'], ['/settings', '/settings'], ['/export', '/settings'], ['/about', '/settings'], ['/terms', '/settings'], ['/privacy', '/settings']]; return m.find(x => p.startsWith(x[0]))?.[1] ?? '' })

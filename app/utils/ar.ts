@@ -316,6 +316,8 @@ export const AR: Record<string,string> = {
   "Always on": "شغال دايماً",
   "Workout reminders": "تذكير بالتمرين",
   "Notify me on training days": "نبّهني في أيام التمرين",
+  "Reminders are not supported in this browser.": "التذكيرات غير مدعومة في المتصفح ده.",
+  "Notifications are blocked. Allow them in your browser settings.": "الإشعارات متوقفة. فعّلها من إعدادات المتصفح.",
   "Show exercise GIFs": "إظهار صور التمارين",
   "Turn off to save data": "اقفلها لتوفير الباقة",
   "Delete your account?": "تحذف حسابك؟",

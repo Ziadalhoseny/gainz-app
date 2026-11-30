@@ -5,7 +5,12 @@ import { accountStorage } from '~/utils/accountStorage'
 
 const a = useAuth(); const { locale, setLocale } = useI18n()
 const prof = reactive({ name: '', goal: '', height: null as number | null, weight: null as number | null, age: null as number | null, photo:'' })
-const prefs = reactive({ rest: 90, reminders: true, gifs: true })
+const prefs = reactive({ rest: 90, reminders: false, gifs: true })
+const remNote = ref('')
+async function toggleRem() { remNote.value = ''; if (prefs.reminders) { prefs.reminders = false; return }
+  if (!import.meta.client || !('Notification' in window)) { remNote.value = 'Reminders are not supported in this browser.'; return }
+  const r = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission()
+  if (r === 'granted') prefs.reminders = true; else remNote.value = 'Notifications are blocked. Allow them in your browser settings.' }
 const goals = ['Build muscle', 'Lose fat', 'Stay fit', 'Get stronger']; const rests = [60, 90, 120, 180]
 const profileError=ref(''); const photoInput=ref<HTMLInputElement|null>(null);
 async function photo(event:Event) { const file=(event.target as HTMLInputElement).files?.[0];if(!file)return;if(!['image/jpeg','image/png'].includes(file.type)||file.size>5*1024*1024){profileError.value='Use a JPEG or PNG up to 5 MB.';return};const image=await createImageBitmap(file);const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const size=Math.min(image.width,image.height);canvas.getContext('2d')!.drawImage(image,(image.width-size)/2,(image.height-size)/2,size,size,0,0,256,256);prof.photo=canvas.toDataURL('image/jpeg',0.8);save() }
@@ -58,7 +63,7 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
       <div class="pill md:pill-flat" @click="cycleRest"><b><span class="md:hidden">{{ $tr('Rest timer') }}</span><span class="max-md:!hidden">{{ $tr('Default rest timer') }}</span></b><span class="sub">{{ prefs.rest }} {{ $tr('sec') }} ›</span></div>
       <div class="pill md:pill-flat"><b>{{ $tr('Language') }}</b><span class="flex gap-2"><button class="rounded-full px-3 py-0.5 text-sm border" :class="locale === 'en' ? 'bg-[#D41514] border-[#D41514]' : 'border-[#444]'" @click="setLocale('en')">EN</button><button class="rounded-full px-3 py-0.5 text-sm border" :class="locale === 'ar' ? 'bg-[#D41514] border-[#D41514]' : 'border-[#444]'" @click="setLocale('ar')">ع</button></span></div>
       <div class="pill md:pill-flat"><div><b>{{ $tr('Dark theme') }}</b><div class="max-md:!hidden md:block text-sm text-[#CDCBCA]/80">{{ $tr('Always on') }}</div></div><span class="tog on"><i/></span></div>
-      <div class="pill md:pill-flat" @click="prefs.reminders = !prefs.reminders"><div><b>{{ $tr('Workout reminders') }}</b><div class="max-md:!hidden md:block text-sm text-[#CDCBCA]/80">{{ $tr('Notify me on training days') }}</div></div><span class="tog" :class="prefs.reminders && 'on'"><i/></span></div>
+      <div class="pill md:pill-flat" @click="toggleRem"><div><b>{{ $tr('Workout reminders') }}</b><div class="max-md:!hidden md:block text-sm text-[#CDCBCA]/80">{{ $tr('Notify me on training days') }}</div><div v-if="remNote" class="text-xs text-[#ff6b6a] mt-1">{{ $tr(remNote) }}</div></div><span class="tog" :class="prefs.reminders && 'on'"><i/></span></div>
       <div class="pill md:pill-flat" @click="prefs.gifs = !prefs.gifs"><div><b>{{ $tr('Show exercise GIFs') }}</b><div class="max-md:!hidden md:block text-sm text-[#CDCBCA]/80">{{ $tr('Turn off to save data') }}</div></div><span class="tog" :class="prefs.gifs && 'on'"><i/></span></div>
       <NuxtLink to="/export" class="pill md:!hidden"><b>{{ $tr('Export my data') }}</b><span class="sub">›</span></NuxtLink>
       <NuxtLink to="/about" class="pill md:!hidden"><b>{{ $tr('About GainZ') }}</b><span class="sub">›</span></NuxtLink>
