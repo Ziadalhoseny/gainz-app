@@ -10,7 +10,7 @@ function exportData() { const b = new Blob([JSON.stringify(ses.history, null, 2)
       <div class="flex gap-2"><button class="rounded-full px-3 py-1 text-sm border" :class="locale === 'en' ? 'bg-[#D41514] border-[#D41514]' : 'border-[#444]'" @click="setLocale('en')">{{ $tr('English') }}</button><button class="rounded-full px-3 py-1 text-sm border" :class="locale === 'ar' ? 'bg-[#D41514] border-[#D41514]' : 'border-[#444]'" @click="setLocale('ar')">العربية</button></div></div>
     <div class="flex justify-between"><span>{{ $tr('Units') }}</span><span class="text-[#CDCBCA]">{{ $tr('kg') }}</span></div>
     <div v-if="a.user" class="flex justify-between"><span>{{ $tr('Email') }}</span><span class="text-[#CDCBCA]">{{ a.user.email }}</span></div>
-    <button class="btn-dark w-full" @click="exportData">{{ $tr('Export my data') }}</button>
+    <NuxtLink to="/export" class="btn-dark w-full block text-center">{{ $tr('Export my data') }}</NuxtLink>
     <button v-if="a.user" class="btn-dark w-full" @click="a.out()">{{ $tr('Sign out') }}</button>
     <template v-if="a.user"><button class="text-[#D41514] text-sm" @click="del = !del">{{ $tr('Delete account') }}</button>
       <div v-if="del" class="space-y-2"><p class="text-xs text-[#CDCBCA]">{{ $tr('Type DELETE to permanently remove your account.') }}</p><input v-model="confirm" class="w-full bg-[#222] rounded px-3 py-2"><button class="btn-red w-full" :disabled="confirm !== 'DELETE'" :class="confirm !== 'DELETE' && 'opacity-40'" @click="a.remove()">{{ $tr('Delete forever') }}</button></div></template>

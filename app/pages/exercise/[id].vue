@@ -17,14 +17,14 @@ function save() { saved.value = ses.finish(id, ex.value.name, ex.value.targetMus
       <div class="flex items-center gap-3"><FavHeart :fav="{ id, name: ex.name, gifUrl: ex.gifUrl, muscle: ex.targetMuscles?.[0] }"/>
         <button class="hidden md:block btn-dark border border-[#CDCBCA]/50" @click="save">{{ $tr('Finish exercise') }}</button></div>
     </div>
-    <div class="md:grid md:grid-cols-2 gap-4 mt-4">
+    <div class="flex flex-col md:grid md:grid-cols-2 gap-4 mt-4">
       <div>
         <div class="rounded-2xl bg-white overflow-hidden flex items-center justify-center"><img :src="ex.gifUrl" :alt="ex.name" class="w-full max-h-[330px] object-contain"></div>
         <div class="flex flex-wrap gap-2 mt-4"><span v-for="(m, i) in [...(ex.targetMuscles || []), ...(ex.secondaryMuscles || [])].slice(0, 4)" :key="m" class="rounded-full px-4 py-1.5 text-sm font-bold capitalize" :class="i === 0 ? 'bg-[#D41514]' : 'bg-[#111] border border-[#333] font-normal'">{{ m }}</span></div>
         <div class="card bg-[#141010] p-4 mt-4"><div class="font-bold">{{ $tr('How to') }}</div>
           <ol class="mt-2 space-y-1.5 text-sm text-[#CDCBCA]"><li v-for="(st, i) in ex.instructions" :key="i" class="border-b border-[#2a2020] pb-1.5 last:border-0">{{ i + 1 }}. {{ st.replace(/^Step:\d+\s*/, '') }}</li></ol></div>
       </div>
-      <div class="mt-4 md:mt-0 self-start space-y-4">
+      <div class="order-first md:order-none self-start space-y-4">
         <RestTimer ref="rt" :set-no="setNo" />
         <div class="card bg-[#111] p-4">
           <b class="text-lg">{{ $tr('Log today') }}</b>
