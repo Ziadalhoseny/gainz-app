@@ -4,11 +4,12 @@
     <h1 class="md:hidden mt-12 max-w-[340px] text-[60px] font-extrabold leading-[1]"><span class="text-[#D41514]">Train</span> in your <span class="text-[#D41514]">own</span> way.</h1>
     <div class="hidden md:block absolute start-12 top-[68px] text-[118px] font-extrabold leading-[.95]"><span class="text-[#D41514]">Train</span><br>in</div>
     <div class="hidden md:block absolute end-12 top-[68px] text-end text-[118px] font-extrabold leading-[.95]">your<br><span class="text-[#D41514]">own</span><br>way.</div>
-    <div class="hidden md:block absolute top-[21px] w-[640px] h-[640px] rounded-full border-[3px] border-[#D41514]/90 pointer-events-none" style="left:calc(59% - 320px)"/>
-    <div class="md:hidden absolute left-1/2 top-[calc(56svh-16px)] -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full border-[3px] border-[#D41514]/90 pointer-events-none"/>
-    <div class="md:hidden absolute left-1/2 top-[calc(56svh-16px)] -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full border-[2px] border-[#D41514]/70 pointer-events-none"/>
+    <div class="hidden md:block absolute w-[594px] h-[594px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ff3a38]/85 pointer-events-none" style="left:58.6%;top:307px"/>
+    <div class="hidden md:block absolute w-[738px] h-[738px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ff3a38]/55 pointer-events-none" style="left:58.6%;top:307px"/>
+    <div class="md:hidden absolute w-[252px] h-[252px] left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ff4a48]/85 pointer-events-none"/>
+    <div class="md:hidden absolute w-[361px] h-[361px] left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ff4a48]/60 pointer-events-none"/>
     <div class="absolute left-1/2 -translate-x-1/2 bottom-[200px] md:bottom-4 w-[360px] h-[400px] md:w-[420px] md:h-[520px] pointer-events-none" style="background:radial-gradient(closest-side,rgba(255,40,40,.6),transparent)"/>
-    <img src="/img/char_home.png" alt="" class="absolute bottom-[236px] md:bottom-0 start-1/2 -translate-x-1/2 h-[min(40svh,340px)] md:h-[540px] pointer-events-none">
+    <img src="/img/char_home.png" alt="" class="absolute bottom-[236px] md:bottom-0 start-1/2 -translate-x-1/2 h-[min(37svh,320px)] md:h-[540px] pointer-events-none">
     <div class="absolute start-5 md:start-10 bottom-[104px] md:bottom-6 end-5 md:end-auto md:max-w-sm">
       <p class="text-sm text-[#CDCBCA] mb-4">{{ t('home.sub') }}</p>
       <NuxtLink to="/workout" class="btn-dark block md:inline-block text-center">{{ t('home.start') }} · Push Day</NuxtLink>
