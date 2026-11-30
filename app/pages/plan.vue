@@ -16,9 +16,9 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
     <button v-for="p in ['day', 'week', 'month']" :key="p" class="rounded-full px-4 py-1.5 text-sm border border-[#333] capitalize" :class="plan.period === p ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]'" @click="plan.period = p as any">{{ $tr(p.charAt(0).toUpperCase() + p.slice(1)) }}</button>
   </div>
   <div class="md:grid md:grid-cols-2 gap-4 mt-4">
-    <div class="card p-4 bg-black max-h-[420px] max-md:max-h-[36svh] max-md:!bg-transparent max-md:!border-0 max-md:!p-0 overflow-y-auto">
+    <div class="card p-4 bg-black max-h-[420px] max-md:max-h-[36svh] overflow-y-auto max-md:!border-0 max-md:!p-0">
       <div class="flex justify-between mb-3 max-md:hidden"><b>{{ $tr('Training system') }}</b><span class="text-xs text-[#CDCBCA]">{{ $tr('9 options · scroll') }}</span></div>
-      <button v-for="p in PRESETS" :key="p.id" class="w-full text-start rounded-xl p-3 mb-2 border flex justify-between items-center" :class="plan.split === p.id ? 'border-[#D41514] bg-[#1a0a0a]' : 'border-[#262626]'" @click="plan.setSplit(p.id)">
+      <button v-for="p in PRESETS" :key="p.id" class="w-full text-start rounded-xl p-3 mb-2 border flex justify-between items-center" :class="plan.split === p.id ? 'border-[#D41514] bg-[#140505]' : 'border-[#262626] bg-black'" @click="plan.setSplit(p.id)">
         <span><b class="block">{{ $tr(p.name) }}</b><span class="text-xs text-[#CDCBCA]">{{ $tr(p.sub) }}</span></span>
         <span class="w-4 h-4 rounded-full border border-[#888] grid place-items-center"><span v-if="plan.split === p.id" class="w-2 h-2 rounded-full bg-[#D41514]"/></span>
       </button>

@@ -1,6 +1,9 @@
 <script setup lang="ts">
 const planStore = usePlan(); onMounted(() => planStore.restore())
 const { t } = useI18n()
+const route = useRoute()
+const sec = computed(() => { const p = route.path; if (p === '/') return '/'; const m: [string, string][] = [['/muscles', '/muscles'], ['/favourites', '/muscles'], ['/exercise', '/muscles'], ['/plan', '/plan'], ['/workout', '/workout'], ['/history', '/progress'], ['/progress', '/progress'], ['/settings', '/settings'], ['/export', '/settings'], ['/about', '/settings'], ['/terms', '/settings'], ['/privacy', '/settings']]; return m.find(x => p.startsWith(x[0]))?.[1] ?? '' })
+const ON = '!text-[#e6e6e6] font-bold !border-[#D41514] bg-[#0d0d0d] shadow-[0_0_12px_rgba(212,21,20,.55),inset_0_0_8px_rgba(212,21,20,.25)]'
 const side = [
   { to: '/', k: 'home' }, { to: '/muscles', k: 'muscles' }, { to: '/plan', k: 'buildPlan' },
   { to: '/workout', k: 'workout' }, { to: '/progress', k: 'progress' }, { to: '/settings', k: 'settings' }
@@ -21,7 +24,7 @@ const bar = [
     <aside class="hidden md:flex flex-col w-[230px] shrink-0 min-h-screen sticky top-0 h-screen px-5 pt-6 pb-8 bg-[#080808] border-e border-[#4c0c0c]">
       <div dir="ltr" class="mb-8"><BrandMark/></div>
       <NuxtLink v-for="s in side" :key="s.k" :to="s.to" class="h-[46px] mb-1 px-3.5 flex items-center rounded-[10px] text-[15px] text-[#cfcfcf] border border-transparent"
-        active-class="!text-[#e6e6e6] font-bold !border-[#D41514] bg-[#0d0d0d] shadow-[0_0_12px_rgba(212,21,20,.55),inset_0_0_8px_rgba(212,21,20,.25)]" exact-active-class="">{{ t('nav.' + s.k) }}</NuxtLink>
+        :class="sec === s.to ? ON : ''" active-class="" exact-active-class="">{{ t('nav.' + s.k) }}</NuxtLink>
       <div class="mt-auto text-[14px] text-[#8a8a8a]">{{ $tr('Ahmed · Month plan') }}</div>
     </aside>
     <main class="flex-1 min-w-0 min-h-screen p-4 pb-32 md:px-10 md:py-7" :class="$route.path !== '/' ? 'hero-grad' : ''"><slot /></main>
@@ -30,7 +33,7 @@ const bar = [
       <div class="absolute left-1/2 -translate-x-1/2 top-0 w-[66px] h-[40px] rounded-b-full" style="background:linear-gradient(180deg,#4a0b0b,#2a0505)"/>
       <div class="relative h-full grid grid-cols-[1fr_1fr_70px_1fr_1fr] items-center">
         <template v-for="(b, i) in bar" :key="i">
-          <NuxtLink v-if="b" :to="b.to" class="flex flex-col items-center gap-1 text-[11.5px] font-semibold text-[#8d8d8d]" active-class="!text-[#D41514]">
+          <NuxtLink v-if="b" :to="b.to" class="flex flex-col items-center gap-1 text-[11.5px] font-semibold text-[#8d8d8d]" :class="sec === b.to ? '!text-[#D41514]' : ''" active-class="">
             <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" v-html="ico[b.k]"/>
             <span>{{ t('nav.' + b.k) }}</span>
           </NuxtLink>
