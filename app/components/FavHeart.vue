@@ -1,0 +1,10 @@
+<script setup lang="ts">
+const props = defineProps<{ fav: { id: string; name: string; gifUrl: string; muscle?: string } }>()
+const favs = useFavs(); onMounted(() => { if (!favs.list.length) favs.load() })
+const on = computed(() => favs.has(props.fav.id))
+</script>
+<template>
+  <button type="button" class="w-11 h-11 grid place-items-center rounded-full" :aria-pressed="on" :aria-label="on ? 'Remove favourite' : 'Add favourite'" @click.prevent.stop="favs.toggle(fav)">
+    <svg width="22" height="22" viewBox="0 0 24 24" :fill="on ? '#D41514' : 'none'" :stroke="on ? '#D41514' : '#CDCBCA'" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20.5s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 9.5c0 6-8 11-8 11z"/></svg>
+  </button>
+</template>

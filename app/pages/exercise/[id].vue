@@ -5,14 +5,14 @@ const { data, error } = await useFetch<any>(`/api/exercises/${id}`)
 const ex = computed(() => data.value?.data)
 const rows = computed(() => ex.value ? ses.rows(id) : [])
 const saved = ref(false)
-function save() { saved.value = ses.finish(id, ex.value.name) }
+function save() { saved.value = ses.finish(id, ex.value.name, ex.value.targetMuscles?.[0]) }
 </script>
 <template>
   <NuxtLink to="/muscles" class="text-sm text-[#CDCBCA]">‹ Muscles</NuxtLink>
   <p v-if="error" class="mt-4 text-[#D41514]">Couldn't load this exercise.</p>
   <div v-else-if="ex" class="md:grid md:grid-cols-2 gap-4 mt-3">
     <div>
-      <h1 class="text-2xl font-bold capitalize">{{ ex.name }}</h1>
+      <div class="flex items-start justify-between"><h1 class="text-2xl font-bold capitalize">{{ ex.name }}</h1><FavHeart :fav="{ id, name: ex.name, gifUrl: ex.gifUrl, muscle: ex.targetMuscles?.[0] }"/></div>
       <div class="text-sm text-[#CDCBCA] capitalize">{{ ex.targetMuscles?.join(', ') }} · {{ ex.equipments?.join(', ') }}</div>
       <img :src="ex.gifUrl" :alt="ex.name" class="mt-3 rounded-xl bg-white w-full max-w-sm">
       <ol class="mt-4 space-y-2 text-sm text-[#CDCBCA] list-decimal ps-5"><li v-for="(s, i) in ex.instructions" :key="i">{{ s.replace(/^Step:\d+\s*/, '') }}</li></ol>

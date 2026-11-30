@@ -1,0 +1,42 @@
+<script setup lang="ts">
+const ses = useSession(); onMounted(() => ses.load())
+const chips = ['All', 'Chest', 'Back', 'Legs']
+const f = ref('All'); const shown = ref(10)
+const legs = ['quads', 'hamstrings', 'glutes', 'calves', 'adductors', 'abductors']
+const match = (m?: string) => f.value === 'All' || (f.value === 'Chest' && /pect/.test(m || '')) || (f.value === 'Back' && /lat|trap|spine|back/.test(m || '')) || (f.value === 'Legs' && legs.includes((m || '').toLowerCase()))
+const rows = computed(() => ses.history.map((h, i) => ({ h, i })).reverse().filter(r => match(r.h.muscle)))
+const open = ref<string>(''); const kg = ref(0); const reps = ref(0)
+const key = (i: number, j: number) => i + ':' + j
+function edit(i: number, j: number) { const s = ses.history[i]!.sets[j]!; kg.value = s.kg; reps.value = s.reps; open.value = key(i, j) }
+function saveEdit(i: number, j: number) { ses.editSet(i, j, Math.max(0, Number(kg.value) || 0), Math.max(1, Number(reps.value) || 1)); open.value = '' }
+function del(i: number, j: number) { ses.deleteSet(i, j); open.value = '' }
+const d = (iso: string) => new Date(iso).toLocaleDateString('en', { month: 'short', day: 'numeric' })
+</script>
+<template>
+  <div class="md:flex md:items-start md:justify-between">
+    <div>
+      <h1 class="text-3xl font-bold">Workout history</h1>
+      <p class="text-sm text-[#CDCBCA] mt-1">Tap a set to edit or delete it</p>
+    </div>
+    <div class="flex gap-2 mt-3 md:mt-0"><button v-for="c in chips" :key="c" class="rounded-full px-4 py-1.5 text-sm border border-[#222]" :class="f === c ? 'bg-[#D41514] border-[#D41514] font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]' : 'bg-[#0b0b0b]'" @click="f = c; shown = 10">{{ c }}</button></div>
+  </div>
+  <p v-if="!rows.length" class="mt-8 text-[#CDCBCA]">{{ ses.history.length ? 'Nothing logged for this muscle yet.' : 'Nothing logged yet. Finish a set on any exercise and it appears here.' }}</p>
+  <div class="mt-4 md:grid md:grid-cols-2 gap-3 items-start">
+    <div v-for="{ h, i } in rows.slice(0, shown)" :key="i" class="md:card md:p-4 md:bg-[#121212] mb-4 md:mb-0">
+      <div class="flex justify-between items-center"><div><b class="capitalize">{{ h.name }}</b><div class="text-xs text-[#CDCBCA]">{{ d(h.date) }}</div></div><span class="rounded-full bg-[#D41514] px-3 py-1 text-xs font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]">{{ h.sets.length }} {{ h.sets.length === 1 ? 'set' : 'sets' }}</span></div>
+      <div v-for="(s, j) in h.sets" :key="j" class="mt-2">
+        <button class="w-full grid grid-cols-[1fr_auto_1fr] items-center rounded-full md:rounded-lg bg-[#080808] md:bg-[#23262d] border px-4 py-2.5 text-sm" :class="open === key(i, j) ? 'border-[#D41514]' : 'border-[#222] md:border-transparent'" @click="open === key(i, j) ? open = '' : edit(i, j)"><span class="text-start">Set {{ j + 1 }}</span><b>{{ s.reps }} × {{ s.kg }} kg</b><span class="text-end text-xs text-[#CDCBCA]">Edit · <span class="text-[#D41514]">Del</span></span></button>
+        <div v-if="open === key(i, j)" class="card bg-[#121212] p-4 mt-2">
+          <b>Edit set {{ j + 1 }}</b>
+          <div class="grid grid-cols-2 gap-3 mt-2">
+            <label class="text-xs text-[#CDCBCA]">Reps<input v-model="reps" type="number" min="1" class="mt-1 w-full rounded-lg bg-[#23262d] px-3 py-2.5 text-white text-center text-base"></label>
+            <label class="text-xs text-[#CDCBCA]">Kg<input v-model="kg" type="number" min="0" step="0.5" class="mt-1 w-full rounded-lg bg-[#23262d] px-3 py-2.5 text-white text-center text-base"></label>
+          </div>
+          <button class="btn-dark w-full mt-3 !border-[#CDCBCA]" @click="saveEdit(i, j)">Save changes</button>
+          <button class="btn-dark w-full mt-2 !border-[#D41514] !text-[#D41514]" @click="del(i, j)">Delete set</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <button v-if="rows.length > shown" class="btn-dark block mx-auto mt-4" @click="shown += 10">Load more</button>
+</template>

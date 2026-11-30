@@ -5,6 +5,7 @@ const pts = (id: string) => ses.history.filter(h => h.exerciseId === id).map(h =
 </script>
 <template>
   <h1 class="text-3xl font-bold">{{ $t("progress.title") }}</h1>
+  <NuxtLink to="/history" class="inline-block mt-2 text-sm underline text-[#CDCBCA]">Workout history ›</NuxtLink>
   <p v-if="!names.length" class="mt-6 text-[#CDCBCA]">No sessions yet. Log a set from any exercise and your best lifts show up here.</p>
   <div v-for="[id, name] in names" :key="id" class="card p-4 bg-black mt-4">
     <div class="flex justify-between"><b class="capitalize">{{ name }}</b><span class="text-[#D41514] font-bold">PR {{ ses.best(id) }} kg</span></div>

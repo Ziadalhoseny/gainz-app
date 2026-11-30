@@ -29,6 +29,7 @@ const label = (k: string) => k.charAt(0).toUpperCase() + k.slice(1)
       </div>
     </div>
     <div>
+      <NuxtLink to="/favourites" class="inline-block mb-3 text-sm underline text-[#CDCBCA]">Favourites ›</NuxtLink>
       <div class="flex flex-wrap gap-2 mt-4 md:mt-0">
         <button v-for="m in MUSCLES" :key="m.key" class="rounded-full px-4 py-1.5 text-sm border border-[#333]"
           :class="sel === m.key ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]'" @click="sel = m.key">{{ label(m.key) }}</button>
@@ -37,7 +38,7 @@ const label = (k: string) => k.charAt(0).toUpperCase() + k.slice(1)
       <p v-if="store.error" class="mt-4 text-sm text-[#D41514]">Couldn't load exercises. Try again.</p>
       <div class="grid grid-cols-2 xl:grid-cols-3 gap-3 mt-4">
         <NuxtLink v-for="e in list" :key="e.exerciseId" :to="`/exercise/${e.exerciseId}`" class="card p-3 bg-black">
-          <div class="aspect-[4/3] rounded-lg bg-[#1d2027] overflow-hidden"><img :src="e.gifUrl" loading="lazy" :alt="e.name" class="w-full h-full object-contain bg-white"></div>
+          <div class="aspect-[4/3] rounded-lg bg-[#1d2027] overflow-hidden relative"><FavHeart class="absolute top-0 end-0 z-10" :fav="{ id: e.exerciseId, name: e.name, gifUrl: e.gifUrl, muscle: sel }"/><img :src="e.gifUrl" loading="lazy" :alt="e.name" class="w-full h-full object-contain bg-white"></div>
           <div class="font-bold mt-2 text-sm capitalize">{{ e.name }}</div>
           <div class="text-xs text-[#CDCBCA]">{{ label(sel) }} · {{ e.equipments?.[0] ?? '' }}</div>
         </NuxtLink>
