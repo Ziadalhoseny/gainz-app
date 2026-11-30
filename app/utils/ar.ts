@@ -316,6 +316,8 @@ export const AR: Record<string,string> = {
   "Always on": "شغال دايماً",
   "Workout reminders": "تذكير بالتمرين",
   "Notify me on training days": "نبّهني في أيام التمرين",
+  "Check height (100–250 cm) and weight (30–300 kg).": "راجع الطول (100–250 سم) والوزن (30–300 كجم).",
+  "Check height (100–250 cm), weight (30–300 kg) and age (13–120).": "راجع الطول (100–250 سم) والوزن (30–300 كجم) والسن (13–120).",
   "Reminders are not supported in this browser.": "التذكيرات غير مدعومة في المتصفح ده.",
   "Notifications are blocked. Allow them in your browser settings.": "الإشعارات متوقفة. فعّلها من إعدادات المتصفح.",
   "Show exercise GIFs": "إظهار صور التمارين",
