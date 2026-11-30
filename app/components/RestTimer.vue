@@ -3,7 +3,8 @@ const props = defineProps<{ setNo?: number }>()
 const active = ref(false); const left = ref(0); const total = ref(90); let t: any
 const { $tr } = useNuxtApp() as any
 function tick() { left.value--; if (left.value <= 0) { left.value = 0; stop() } }
-function start(s = 90) { clearInterval(t); total.value = s; left.value = s; active.value = true; t = setInterval(tick, 1000) }
+function defRest() { try { return JSON.parse(localStorage.getItem('gainz_prefs') || '{}').rest || 90 } catch { return 90 } }
+function start(s = defRest()) { clearInterval(t); total.value = s; left.value = s; active.value = true; t = setInterval(tick, 1000) }
 function stop() { clearInterval(t); active.value = false }
 function adj(d: number) { left.value = Math.max(1, left.value + d); total.value = Math.max(total.value, left.value) }
 onMounted(() => { if (location.search.includes('demorest')) start(72) })

@@ -1,19 +1,84 @@
 <script setup lang="ts">
-const a = useAuth(); const { locale, setLocale } = useI18n(); const confirm = ref(''); const del = ref(false)
-const ses = useSession(); onMounted(() => ses.load())
-function exportData() { const b = new Blob([JSON.stringify(ses.history, null, 2)], { type: 'application/json' }); const u = URL.createObjectURL(b); const l = document.createElement('a'); l.href = u; l.download = 'gainz-export.json'; l.click(); URL.revokeObjectURL(u) }
+const a = useAuth(); const { locale, setLocale } = useI18n()
+const prof = reactive({ name: 'Ahmed', goal: 'Build muscle', height: 178 as number | null, weight: 75 as number | null, age: null as number | null })
+const prefs = reactive({ rest: 90, reminders: true, gifs: true })
+const goals = ['Build muscle', 'Lose fat', 'Stay fit', 'Get stronger']; const rests = [60, 90, 120, 180]
+const delOpen = ref(false); const confirm = ref(''); const saved = ref(false); const resetSent = ref(false); const editName = ref(false)
+onMounted(() => {
+  if (new URLSearchParams(location.search).has('demodel')) { delOpen.value = true; confirm.value = 'DELETE' }
+  try { Object.assign(prof, JSON.parse(localStorage.getItem('gainz_profile') || '{}')) } catch {}
+  try { Object.assign(prefs, JSON.parse(localStorage.getItem('gainz_prefs') || '{}')) } catch {}
+})
+const email = computed(() => a.user?.email || '')
+const cycleGoal = () => { prof.goal = goals[(goals.indexOf(prof.goal) + 1) % goals.length]! }
+const cycleRest = () => { prefs.rest = rests[(rests.indexOf(prefs.rest) + 1) % rests.length]! }
+function save() { localStorage.setItem('gainz_profile', JSON.stringify(prof)); localStorage.setItem('gainz_prefs', JSON.stringify(prefs)); saved.value = true; setTimeout(() => saved.value = false, 2000) }
+async function pw() { if (email.value && await a.reset(email.value)) resetSent.value = true }
+function closeDel() { delOpen.value = false; confirm.value = '' }
 </script>
 <template>
-  <h1 class="text-3xl font-bold">{{ $t("settings.title") }}</h1>
-  <div class="card bg-black p-4 mt-4 space-y-3 max-w-lg">
-    <div class="flex justify-between items-center"><span>{{ $tr('Language') }}</span>
-      <div class="flex gap-2"><button class="rounded-full px-3 py-1 text-sm border" :class="locale === 'en' ? 'bg-[#D41514] border-[#D41514]' : 'border-[#444]'" @click="setLocale('en')">{{ $tr('English') }}</button><button class="rounded-full px-3 py-1 text-sm border" :class="locale === 'ar' ? 'bg-[#D41514] border-[#D41514]' : 'border-[#444]'" @click="setLocale('ar')">العربية</button></div></div>
-    <div class="flex justify-between"><span>{{ $tr('Units') }}</span><span class="text-[#CDCBCA]">{{ $tr('kg') }}</span></div>
-    <div v-if="a.user" class="flex justify-between"><span>{{ $tr('Email') }}</span><span class="text-[#CDCBCA]">{{ a.user.email }}</span></div>
-    <NuxtLink to="/export" class="btn-dark w-full block text-center">{{ $tr('Export my data') }}</NuxtLink>
-    <button v-if="a.user" class="btn-dark w-full" @click="a.out()">{{ $tr('Sign out') }}</button>
-    <template v-if="a.user"><button class="text-[#D41514] text-sm" @click="del = !del">{{ $tr('Delete account') }}</button>
-      <div v-if="del" class="space-y-2"><p class="text-xs text-[#CDCBCA]">{{ $tr('Type DELETE to permanently remove your account.') }}</p><input v-model="confirm" class="w-full bg-[#222] rounded px-3 py-2"><button class="btn-red w-full" :disabled="confirm !== 'DELETE'" :class="confirm !== 'DELETE' && 'opacity-40'" @click="a.remove()">{{ $tr('Delete forever') }}</button></div></template>
-    <NuxtLink to="/about" class="text-xs text-[#CDCBCA] underline">{{ $tr('About · Terms · Privacy') }}</NuxtLink>
+  <div class="md:flex md:items-start md:justify-between">
+    <div><h1 class="text-3xl md:text-4xl font-extrabold">{{ $t('settings.title') }}</h1><p class="max-md:!hidden md:block text-sm text-[#CDCBCA]/80 mt-1">{{ $tr('Manage your account and preferences') }}</p></div>
+    <button class="max-md:!hidden md:block btn-dark border border-[#CDCBCA]/60 !px-6" @click="save">{{ saved ? $tr('Saved') : $tr('Save changes') }}</button>
+  </div>
+  <div class="md:grid md:grid-cols-2 md:gap-4 mt-4 md:items-start">
+    <div class="md:card md:bg-[#111] md:p-4">
+      <div class="card bg-[#111] p-4 md:border-0 md:bg-transparent md:p-0">
+        <div class="flex items-center gap-4"><div class="w-[60px] h-[60px] md:w-[54px] md:h-[54px] rounded-full bg-[#D41514]"/><div><div class="font-bold text-lg">{{ prof.name || 'Ahmed' }}</div><div class="text-sm text-[#CDCBCA]/80">{{ email || 'ahmed@email.com' }}</div></div></div>
+        <div class="max-md:!hidden md:grid grid-cols-3 gap-3 mt-4">
+          <label class="rounded-xl bg-[#21242c] py-3 text-center"><span class="block text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}</span><input v-model.number="prof.height" type="number" class="w-16 bg-transparent text-center font-bold text-lg"> <span class="font-bold">cm</span></label>
+          <label class="rounded-xl bg-[#21242c] py-3 text-center"><span class="block text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}</span><input v-model.number="prof.weight" type="number" class="w-14 bg-transparent text-center font-bold text-lg"> <span class="font-bold">{{ $tr('kg') }}</span></label>
+          <label class="rounded-xl bg-[#21242c] py-3 text-center"><span class="block text-sm text-[#CDCBCA]/80">{{ $tr('Age') }}</span><input v-model.number="prof.age" type="number" placeholder="—" class="w-16 bg-transparent text-center font-bold text-lg"></label>
+        </div>
+        <div class="border-t border-[#2a2a2a] mt-4 md:!hidden"/>
+        <div class="mt-2 md:mt-3">
+          <div class="row"><b>{{ $tr('Name') }}</b><span v-if="!editName" class="sub" @click="editName = true">{{ prof.name }} ›</span><input v-else v-model="prof.name" class="bg-[#21242c] rounded px-2 py-1 text-end text-sm" @keyup.enter="editName = false" @blur="editName = false"></div>
+          <div class="row"><b>{{ $tr('Email') }}</b><span class="sub">{{ email || 'ahmed@email.com' }}</span></div>
+          <div class="row" @click="cycleGoal"><b>{{ $tr('Goal') }}</b><span class="sub">{{ $tr(prof.goal) }} ›</span></div>
+          <div class="row" @click="pw"><b>{{ $tr('Password') }}</b><span class="sub">{{ resetSent ? $tr('Reset link sent') : '•••••••• ›' }}</span></div>
+          <NuxtLink to="/export" class="row max-md:!hidden"><b>{{ $tr('Export my data') }}</b><span class="sub">{{ $tr('Back up your workouts') }} ›</span></NuxtLink>
+          <NuxtLink to="/about" class="row max-md:!hidden"><b>{{ $tr('About GainZ') }}</b><span class="sub">{{ $tr('Terms, privacy, credits') }} ›</span></NuxtLink>
+          <button class="row w-full max-md:!hidden" @click="a.out()"><b>{{ $tr('Log out') }}</b><span class="sub">›</span></button>
+          <button class="row w-full max-md:!hidden !border-0" @click="delOpen = true"><b class="text-[#D41514]">{{ $tr('Delete account') }}</b><span class="sub">{{ $tr('Permanently remove your data') }} ›</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-3 gap-3 mt-3 md:!hidden">
+      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-3 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}</div><b>{{ prof.height }} cm</b></div>
+      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-3 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}</div><b>{{ prof.weight }} {{ $tr('kg') }}</b></div>
+      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-3 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Age') }}</div><b>{{ prof.age || '—' }}</b></div>
+    </div>
+    <div class="md:card md:bg-[#111] md:p-4 mt-4 md:mt-0">
+      <h2 class="font-bold text-lg mb-2">{{ $tr('Preferences') }}</h2>
+      <div class="pill md:pill-flat" @click="cycleRest"><b>{{ $tr('Default rest timer') }}</b><span class="sub">{{ prefs.rest }} {{ $tr('sec') }} ›</span></div>
+      <div class="pill md:pill-flat"><b>{{ $tr('Language') }}</b><span class="flex gap-2"><button class="rounded-full px-3 py-0.5 text-sm border" :class="locale === 'en' ? 'bg-[#D41514] border-[#D41514]' : 'border-[#444]'" @click="setLocale('en')">EN</button><button class="rounded-full px-3 py-0.5 text-sm border" :class="locale === 'ar' ? 'bg-[#D41514] border-[#D41514]' : 'border-[#444]'" @click="setLocale('ar')">ع</button></span></div>
+      <div class="pill md:pill-flat"><div><b>{{ $tr('Dark theme') }}</b><div class="max-md:!hidden md:block text-sm text-[#CDCBCA]/80">{{ $tr('Always on') }}</div></div><span class="tog on"><i/></span></div>
+      <div class="pill md:pill-flat" @click="prefs.reminders = !prefs.reminders"><div><b>{{ $tr('Workout reminders') }}</b><div class="max-md:!hidden md:block text-sm text-[#CDCBCA]/80">{{ $tr('Notify me on training days') }}</div></div><span class="tog" :class="prefs.reminders && 'on'"><i/></span></div>
+      <div class="pill md:pill-flat" @click="prefs.gifs = !prefs.gifs"><div><b>{{ $tr('Show exercise GIFs') }}</b><div class="max-md:!hidden md:block text-sm text-[#CDCBCA]/80">{{ $tr('Turn off to save data') }}</div></div><span class="tog" :class="prefs.gifs && 'on'"><i/></span></div>
+      <NuxtLink to="/export" class="pill md:!hidden"><b>{{ $tr('Export my data') }}</b><span class="sub">›</span></NuxtLink>
+      <NuxtLink to="/about" class="pill md:!hidden"><b>{{ $tr('About GainZ') }}</b><span class="sub">›</span></NuxtLink>
+      <button class="pill w-full md:!hidden" @click="a.out()"><b class="text-[#D41514]">{{ $tr('Log out') }}</b></button>
+      <button class="pill w-full md:!hidden" @click="delOpen = true"><b class="text-[#D41514]">{{ $tr('Delete account') }}</b><span class="sub">›</span></button>
+      <button class="btn-red w-full mt-4 md:!hidden" @click="save">{{ saved ? $tr('Saved') : $tr('Save changes') }}</button>
+    </div>
+  </div>
+  <div v-if="delOpen" class="fixed inset-0 z-50 bg-black/70 grid place-items-center p-4" @click.self="closeDel">
+    <div class="w-full max-w-[420px] rounded-2xl bg-[#131111] border border-[#D41514]/60 p-5 shadow-[0_0_40px_rgba(212,21,20,.35)]">
+      <div class="w-9 h-9 rounded-full border-2 border-[#D41514] grid place-items-center text-[#D41514] font-bold">!</div>
+      <h2 class="text-xl font-extrabold mt-3">{{ $tr('Delete your account?') }}</h2>
+      <p class="text-sm text-[#CDCBCA]/80 mt-2">{{ $tr('This permanently deletes your account, workout plans and progress history. This cannot be undone.') }}</p>
+      <p class="text-sm mt-4">{{ $tr('Type') }} <b>DELETE</b> {{ $tr('to confirm') }}</p>
+      <input v-model="confirm" class="w-full bg-[#21242c] rounded-lg px-4 py-2.5 mt-2 font-bold border border-[#D41514]/40" aria-label="confirm">
+      <div class="grid grid-cols-2 gap-3 mt-4"><button class="btn-dark border border-[#CDCBCA]/60" @click="closeDel">{{ $tr('Cancel') }}</button><button class="btn-red" :disabled="confirm !== 'DELETE'" :class="confirm !== 'DELETE' && 'opacity-40'" @click="a.remove()">{{ $tr('Delete account') }}</button></div>
+    </div>
   </div>
 </template>
+<style scoped>
+.row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid #2a2a2a;cursor:pointer;font-size:15px}
+.sub{color:#CDCBCA;opacity:.8;font-size:14px}
+.pill{display:flex;justify-content:space-between;align-items:center;background:#111;border:1px solid #2a2a2a;border-radius:999px;padding:10px 16px;margin-top:8px;cursor:pointer;font-size:15px}
+@media(min-width:768px){.pill{background:transparent;border:0;border-bottom:1px solid #2a2a2a;border-radius:0;padding:14px 0;margin:0}}
+.tog{width:52px;height:28px;border-radius:999px;background:#333;position:relative;display:inline-block;flex:none}
+.tog i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
+.tog.on{background:#D41514}.tog.on i{left:27px}
+</style>

@@ -8,20 +8,47 @@ const effSearch = computed(() => search.value || cur.value.search || '')
 const key = computed(() => cur.value.api + '|' + effSearch.value)
 const list = computed(() => store.byMuscle[key.value] || [])
 let tm: any
-watch([sel, search], () => { clearTimeout(tm); tm = setTimeout(() => store.load(cur.value.api, effSearch.value), search.value ? 400 : 0) }, { immediate: true })
+watch([sel, search], () => { if (search.value) return; clearTimeout(tm); tm = setTimeout(() => store.load(cur.value.api, effSearch.value), 0) }, { immediate: true })
 const online = ref(true)
 onMounted(() => { online.value = navigator.onLine; addEventListener('online', () => online.value = true); addEventListener('offline', () => online.value = false) })
 const bad = ref<Record<string, boolean>>({})
 const retry = () => { store.error = ''; store.load(cur.value.api, effSearch.value) }
 const { $tr } = useNuxtApp() as any
+const grp = ref('All'); const eq = ref('All')
+const GROUPS: Record<string, string[]> = { Chest: ['pectorals'], Back: ['lats', 'upper back', 'spine', 'traps', 'levator scapulae'], Shoulders: ['delts'], Arms: ['biceps', 'triceps', 'forearms'], Legs: ['quads', 'hamstrings', 'glutes', 'calves', 'abductors', 'adductors'], Core: ['abs'] }
+const EQS = ['Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight']
+const q = computed(() => search.value.trim())
+const sres = computed(() => {
+  const l: any[] = store.byMuscle['|' + q.value] || []
+  return l.filter(e => (grp.value === 'All' || (e.targetMuscles || []).some((t: string) => GROUPS[grp.value]!.some(g => t.toLowerCase().includes(g)))) && (eq.value === 'All' || (e.equipments || []).some((x: string) => x.toLowerCase().includes(eq.value.toLowerCase().replace('bodyweight', 'body weight')) || x.toLowerCase().includes(eq.value.toLowerCase())))).sort((a, b) => a.name.localeCompare(b.name))
+})
+watch(q, v => { if (v) { clearTimeout(tm); tm = setTimeout(() => store.load('', v), 400) } })
+onMounted(() => { const d = useRoute().query.q; if (d) { search.value = String(d); store.load('', String(d)) } })
 const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
 </script>
 <template>
   <div class="md:flex md:items-start md:justify-between">
-    <div><h1 class="text-3xl font-bold">{{ t("muscles.title") }}</h1><p class="text-sm text-[#CDCBCA]">{{ t("muscles.hint") }}</p></div>
-    <input v-model="search" :placeholder="$tr('Search exercises…')" class="hidden md:block bg-[#222] rounded-lg px-4 py-2 text-sm w-60">
+    <div><h1 class="text-3xl md:text-4xl font-extrabold">{{ t("muscles.title") }}</h1><p class="text-sm text-[#CDCBCA]/80">{{ q ? $tr('Search by name and filter by equipment') : t("muscles.hint") }}</p></div>
+    <input v-if="!q" v-model="search" :placeholder="$tr('Search exercises…')" class="mt-3 md:mt-0 w-full md:w-60 bg-[#21242c] rounded-lg px-4 py-2.5 text-sm">
   </div>
-  <div class="md:grid md:grid-cols-[360px_1fr] gap-4 mt-4">
+  <div v-if="q" class="mt-4">
+    <div class="card bg-[#111] p-4">
+      <div class="relative"><input v-model="search" autofocus :placeholder="$tr('Search exercises…')" class="w-full bg-[#21242c] rounded-lg px-4 py-3 font-medium"><button class="absolute end-4 top-1/2 -translate-y-1/2 text-[#CDCBCA]" :aria-label="$tr('Clear')" @click="search = ''">×</button></div>
+      <div class="text-sm text-[#CDCBCA]/80 mt-4">{{ $tr('Muscle') }}</div>
+      <div class="flex gap-2 mt-2 overflow-x-auto md:flex-wrap"><button v-for="g in ['All', ...Object.keys(GROUPS)]" :key="g" class="rounded-full px-4 py-1.5 text-sm border whitespace-nowrap" :class="grp === g ? 'bg-[#D41514] border-[#D41514] font-bold' : 'border-[#444]'" @click="grp = g">{{ $tr(g) }}</button></div>
+      <div class="text-sm text-[#CDCBCA]/80 mt-4">{{ $tr('Equipment') }}</div>
+      <div class="flex gap-2 mt-2 overflow-x-auto md:flex-wrap"><button v-for="g in ['All', ...EQS]" :key="g" class="rounded-full px-4 py-1.5 text-sm border whitespace-nowrap" :class="eq === g ? 'bg-[#D41514] border-[#D41514] font-bold' : 'border-[#444]'" @click="eq = g">{{ $tr(g) }}</button></div>
+    </div>
+    <div class="flex justify-between text-sm text-[#CDCBCA]/80 mt-4"><span>{{ store.loading && !sres.length ? $tr('Loading…') : sres.length + ' ' + $tr('results for') + ' "' + q + '"' }}</span><span>{{ $tr('Sort: A to Z') }}</span></div>
+    <p v-if="!store.loading && !sres.length" class="text-center text-[#CDCBCA] mt-8">{{ $tr('No exercises found') }}</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
+      <NuxtLink v-for="e in sres" :key="e.exerciseId" :to="`/exercise/${e.exerciseId}`" class="card bg-black p-3 flex md:block items-center gap-3">
+        <div class="w-16 h-12 md:w-full md:h-auto md:aspect-[16/9] shrink-0 rounded-lg bg-white overflow-hidden relative"><img :src="e.gifUrl" loading="lazy" :alt="e.name" class="w-full h-full object-contain"></div>
+        <div class="flex-1 md:mt-2 md:flex md:items-end md:justify-between"><div><div class="font-bold capitalize">{{ e.name }}</div><div class="text-xs text-[#CDCBCA] capitalize">{{ e.equipments?.[0] }}</div></div><FavHeart :fav="{ id: e.exerciseId, name: e.name, gifUrl: e.gifUrl, muscle: e.targetMuscles?.[0] }"/></div>
+      </NuxtLink>
+    </div>
+  </div>
+  <div v-else class="md:grid md:grid-cols-[360px_1fr] gap-4 mt-4">
     <div class="card p-2 bg-[#141414] grid grid-cols-2 gap-1 self-start">
       <div v-for="f in (['front', 'back'] as const)" :key="f" class="relative aspect-[848/1264]">
         <img :src="`/img/char_${f}.png`" :alt="f + ' view'" class="w-full h-full select-none">

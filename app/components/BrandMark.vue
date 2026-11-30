@@ -1,0 +1,1 @@
+<template><span class="inline-flex items-center gap-2.5 text-[26px] leading-none font-extrabold tracking-tight" dir="ltr"><span class="w-[18px] h-[18px] rounded-full bg-[#D41514] shrink-0"/><span>Gain<span class="text-[#D41514]">Z</span></span></span></template>

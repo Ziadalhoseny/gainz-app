@@ -19,7 +19,7 @@ const bar = [
 <template>
   <div class="min-h-screen md:flex">
     <aside class="hidden md:flex flex-col w-[230px] shrink-0 min-h-screen sticky top-0 h-screen px-5 pt-6 pb-8 bg-[#080808] border-e border-[#4c0c0c]">
-      <div class="flex items-center gap-2.5 text-[20px] font-bold mb-8"><span class="w-4 h-4 rounded-full bg-[#D41514]"/>GainZ</div>
+      <div class="mb-8"><BrandMark/></div>
       <NuxtLink v-for="s in side" :key="s.k" :to="s.to" class="h-[46px] mb-1 px-3.5 flex items-center rounded-[10px] text-[15px] text-[#cfcfcf] border border-transparent"
         active-class="!text-[#e6e6e6] font-bold !border-[#D41514] bg-[#0d0d0d] shadow-[0_0_12px_rgba(212,21,20,.55),inset_0_0_8px_rgba(212,21,20,.25)]" exact-active-class="">{{ t('nav.' + s.k) }}</NuxtLink>
       <div class="mt-auto text-[14px] text-[#8a8a8a]">{{ $tr('Ahmed · Month plan') }}</div>
