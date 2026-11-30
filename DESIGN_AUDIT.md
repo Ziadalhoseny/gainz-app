@@ -19,7 +19,7 @@ First state-by-state rendered comparison is in progress. Captured 22 states at d
 ## Outstanding
 - Finish first visual pass including legal screens and remaining revised states, then four distinct full passes.
 - Complete 15 different real UI journeys with fixes and retests, including account separation, persistence, reload, Arabic and mobile.
-- Investigate missing equipment subtitles in search results.
+- Search API returns summaries without muscle/equipment. Added detail hydration before filtering. Production build passed; API returned equipment and muscles for all 7 bench results; mobile UI confirmed Barbell reduces 7 results to 1 with subtitle visible. This is a focused regression, not a full journey.
 - Further tune plan desktop proportions, mobile empty/error states, reset screen and delete dialog.
 - Verify real Google authentication and reset-email delivery separately from rendered auth-state checks.
 - Legal content remains provisional, not a claim of final legal review.
