@@ -22,7 +22,7 @@ const label = (k: string) => k.charAt(0).toUpperCase() + k.slice(1)
         <template v-for="m in MUSCLES" :key="m.key">
           <template v-for="(zn, i) in m.zones" :key="m.key + i">
             <button v-if="zn.f === f" :aria-label="label(m.key)" class="absolute rounded-[50%] transition"
-              :class="sel === m.key ? 'bg-[#ff2a28]/35 blur-[11px]' : 'hover:bg-[#D41514]/25'"
+              :class="sel === m.key ? 'bg-[#ff2a28]/80 blur-[14px]' : 'hover:bg-[#D41514]/25'"
               :style="{ left: zn.x + '%', top: zn.y + '%', width: zn.w + '%', height: zn.h + '%' }" @click="sel = m.key" />
           </template>
         </template>
