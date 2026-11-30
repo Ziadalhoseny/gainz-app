@@ -12,5 +12,5 @@ export const MUSCLES: MuscleDef[] = [
   { key: 'quads', api: 'quadriceps', zones: [z('front', 350, 900, 170, 260), z('front', 520, 900, 170, 260)] },
   { key: 'hamstrings', api: 'hamstrings', zones: [z('back', 355, 930, 160, 220), z('back', 520, 930, 160, 220)] },
   { key: 'glutes', api: 'glutes', zones: [z('back', 440, 745, 260, 110)] },
-  { key: 'calves', api: 'calves', zones: [z('front', 330, 1080, 120, 180), z('front', 525, 1080, 110, 180), z('back', 315, 1090, 120, 170), z('back', 520, 1090, 110, 170)] }
+  { key: 'calves', api: 'calves', zones: [z('front', 330, 1050, 110, 150), z('front', 530, 1050, 105, 150), z('back', 325, 1048, 115, 150), z('back', 520, 1040, 105, 150)] }
 ]
