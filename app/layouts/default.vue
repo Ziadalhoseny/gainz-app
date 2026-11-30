@@ -2,7 +2,7 @@
 const planStore = usePlan(); onMounted(() => planStore.restore())
 const { t } = useI18n()
 const route = useRoute()
-const sec = computed(() => { const p = route.path; if (p === '/') return '/'; const m: [string, string][] = [['/muscles', '/muscles'], ['/favourites', '/muscles'], ['/exercise', '/muscles'], ['/plan', '/plan'], ['/workout', '/workout'], ['/history', '/progress'], ['/progress', '/progress'], ['/settings', '/settings'], ['/export', '/settings'], ['/about', '/settings'], ['/terms', '/settings'], ['/privacy', '/settings']]; return m.find(x => p.startsWith(x[0]))?.[1] ?? '' })
+const sec = computed(() => { const p = route.path; if (p === '/') return '/'; const m: [string, string][] = [['/muscles', '/muscles'], ['/exercise', '/muscles'], ['/favourites', '/muscles'], ['/plan', '/plan'], ['/workout', '/workout'], ['/history', '/progress'], ['/progress', '/progress'], ['/settings', '/settings'], ['/export', '/settings'], ['/about', '/settings'], ['/terms', '/settings'], ['/privacy', '/settings']]; return m.find(x => p.startsWith(x[0]))?.[1] ?? '' })
 const ON = '!text-[#e6e6e6] font-bold !border-[#D41514] bg-[#0d0d0d] shadow-[0_0_12px_rgba(212,21,20,.55),inset_0_0_8px_rgba(212,21,20,.25)]'
 const side = [
   { to: '/', k: 'home' }, { to: '/muscles', k: 'muscles' }, { to: '/plan', k: 'buildPlan' },

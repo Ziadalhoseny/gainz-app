@@ -1,4 +1,9 @@
 export const AR: Record<string, string> = {
+  'Muscles worked': 'العضلات المشتغلة',
+  'Secondary': 'الثانوية',
+  'Primary': 'الأساسية',
+  'Added': 'اتضاف',
+  'Add to plan': 'ضيف للخطة',
   'For safety, sign in again, then delete your account.': 'عشان الأمان، سجّل دخول تاني وبعدين امسح حسابك.',
   'Could not delete your cloud data. Check your connection and try again.': 'مقدرناش نمسح بياناتك من السحابة. اتأكد من الاتصال وجرّب تاني.',
   'Check your connection. Your logged sets are saved on this device.': 'اتأكد من الاتصال. المجموعات اللي سجلتها محفوظة على جهازك.',

@@ -7,7 +7,7 @@ function defRest() { try { return JSON.parse(localStorage.getItem('gainz_prefs')
 function start(s = defRest()) { clearInterval(t); total.value = s; left.value = s; active.value = true; t = setInterval(tick, 1000) }
 function stop() { clearInterval(t); active.value = false }
 function adj(d: number) { left.value = Math.max(1, left.value + d); total.value = Math.max(total.value, left.value) }
-onBeforeUnmount(() => clearInterval(t)); defineExpose({ start, stop })
+onBeforeUnmount(() => clearInterval(t)); defineExpose({ start, stop, active })
 const R = 62; const C = 2 * Math.PI * R
 const mmss = computed(() => String(Math.floor(left.value / 60)).padStart(2, '0') + ':' + String(left.value % 60).padStart(2, '0'))
 </script>
