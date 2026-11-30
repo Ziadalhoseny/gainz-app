@@ -2,7 +2,6 @@
 definePageMeta({ layout: false })
 const a = useAuth(); const email = ref(''); const pw = ref(''); const mode = ref<'in' | 'up' | 'reset' | 'sent'>('in'); const note = ref('')
 const msg: Record<string, string> = { 'auth/invalid-credential': 'Wrong email or password.', 'auth/email-already-in-use': 'That email already has an account.', 'auth/weak-password': 'Use at least 6 characters.', 'auth/invalid-email': 'Check the email address.' }
-onMounted(() => { const d = new URLSearchParams(location.search).get('demo'); if (d) { mode.value = d as any; email.value = 'ahmed@email.com' } })
 async function go() {
   note.value = ''
   const ok = mode.value === 'in' ? await a.signIn(email.value, pw.value) : mode.value === 'up' ? await a.signUp(email.value, pw.value) : await a.reset(email.value)

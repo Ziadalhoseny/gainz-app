@@ -1,75 +1,23 @@
-# Nuxt Minimal Starter
+# GainZ
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+A personal training app: pick a training split, build your plan, log every set and watch your weights climb. English and Arabic (RTL).
 
-## Setup
+Stack: Nuxt 4, Pinia, Tailwind CSS, Firebase (Auth and Firestore), @nuxt/i18n.
 
-Make sure to install dependencies:
+## Run locally
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+cp .env.example .env   # optional: add your own Firebase web config
+npm run dev            # http://localhost:3000
 ```
 
-## Development Server
+Without Firebase config the app runs in local mode: plans, history and favourites are saved in the browser.
 
-Start the development server on `http://localhost:3000`:
+## Credits
 
-```bash
-# npm
-npm run dev
+Exercise data and GIFs come from the free ExerciseDB V1 API by AscendAPI (https://oss.exercisedb.dev). GIFs are hotlinked, not stored. All exercise content belongs to its owners. GainZ is a non-commercial project.
 
-# pnpm
-pnpm dev
+## Legal text
 
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
-pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+The Terms of use and Privacy policy pages contain placeholder text and are not final legal wording.

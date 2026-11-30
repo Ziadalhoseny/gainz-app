@@ -5,7 +5,6 @@ const prefs = reactive({ rest: 90, reminders: true, gifs: true })
 const goals = ['Build muscle', 'Lose fat', 'Stay fit', 'Get stronger']; const rests = [60, 90, 120, 180]
 const delOpen = ref(false); const confirm = ref(''); const saved = ref(false); const resetSent = ref(false); const editName = ref(false)
 onMounted(() => {
-  if (new URLSearchParams(location.search).has('demodel')) { delOpen.value = true; confirm.value = 'DELETE' }
   try { Object.assign(prof, JSON.parse(localStorage.getItem('gainz_profile') || '{}')) } catch {}
   try { Object.assign(prefs, JSON.parse(localStorage.getItem('gainz_prefs') || '{}')) } catch {}
 })

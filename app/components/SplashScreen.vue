@@ -2,7 +2,7 @@
 const show = ref(false); const pct = ref(0)
 const { $tr } = useNuxtApp() as any
 onMounted(() => {
-  const q = new URLSearchParams(location.search); const force = q.has('splash'); if (q.has('demorest')) return
+  const q = new URLSearchParams(location.search); const force = q.has('splash');
   if (!force && sessionStorage.getItem('gainz_splash')) return
   sessionStorage.setItem('gainz_splash', '1'); show.value = true
   const t0 = Date.now(); const iv = setInterval(() => { pct.value = Math.min(100, (Date.now() - t0) / 18); if (pct.value >= 100) { clearInterval(iv); setTimeout(() => show.value = false, 150) } }, 40)

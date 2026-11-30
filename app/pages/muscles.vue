@@ -15,8 +15,7 @@ const bad = ref<Record<string, boolean>>({})
 const retry = () => { store.error = ''; store.load(cur.value.api, effSearch.value) }
 const { $tr } = useNuxtApp() as any
 const showList = ref(false)
-const demoErr = ref(false); onMounted(() => { demoErr.value = location.search.includes('demoerr') })
-const errView = computed(() => !q.value && (!online.value || !!store.error || demoErr.value))
+const errView = computed(() => !q.value && (!online.value || !!store.error))
 const grp = ref('All'); const eq = ref('All')
 const GROUPS: Record<string, string[]> = { Chest: ['pectorals'], Back: ['lats', 'upper back', 'spine', 'traps', 'levator scapulae'], Shoulders: ['delts'], Arms: ['biceps', 'triceps', 'forearms'], Legs: ['quads', 'hamstrings', 'glutes', 'calves', 'abductors', 'adductors'], Core: ['abs'] }
 const EQS = ['Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight']
@@ -54,7 +53,7 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
   <div v-else-if="errView" class="mt-4">
     <div class="card bg-[#121212] !border-[#D41514] px-4 py-3 flex items-center gap-3">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CDCBCA" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 22 20H2z"/><path d="M12 10v4M12 17v.5"/></svg>
-      <div class="flex-1"><b class="block text-sm">{{ !online || demoErr ? $tr('You are offline') : $tr('Something went wrong') }}</b><div class="text-xs text-[#CDCBCA]/80">{{ !online || demoErr ? $tr('Check your connection. Your logged sets are saved on this device.') : $tr('We could not reach the exercise library. Try again in a moment.') }}</div></div>
+      <div class="flex-1"><b class="block text-sm">{{ !online ? $tr('You are offline') : $tr('Something went wrong') }}</b><div class="text-xs text-[#CDCBCA]/80">{{ !online ? $tr('Check your connection. Your logged sets are saved on this device.') : $tr('We could not reach the exercise library. Try again in a moment.') }}</div></div>
       <button class="text-[#D41514] font-bold md:border md:border-[#CDCBCA] md:rounded-full md:px-4 md:py-1 md:text-white" @click="retry">{{ $tr('Retry') }}</button>
     </div>
     <div class="mt-4 space-y-4 md:space-y-0 md:grid md:grid-cols-[1fr_1fr] md:gap-4">
