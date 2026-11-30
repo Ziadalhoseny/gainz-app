@@ -9,7 +9,7 @@ export const useSession = defineStore('session', {
     best: (s) => (id: string) => Math.max(0, ...s.history.filter(h => h.exerciseId === id).flatMap(h => h.sets.filter(x => x.done).map(x => x.kg)))
   },
   actions: {
-    load() { if (import.meta.client) { try { this.history = JSON.parse(localStorage.getItem(KEY) || '[]') } catch { this.history = [] } } },
+    load() { if (import.meta.client && location.search.includes('demodata')) { this.history = [{ date: '2026-11-26T10:00:00Z', exerciseId: 'a', name: 'Barbell Row', muscle: 'lats', sets: [{ kg: 60, reps: 10, done: true }, { kg: 60, reps: 10, done: true }, { kg: 65, reps: 8, done: true }] }, { date: '2026-11-28T10:00:00Z', exerciseId: 'b', name: 'Bench Press', muscle: 'pectorals', sets: [{ kg: 70, reps: 8, done: true }, { kg: 70, reps: 8, done: true }, { kg: 72.5, reps: 6, done: true }] }]; return } if (import.meta.client) { try { this.history = JSON.parse(localStorage.getItem(KEY) || '[]') } catch { this.history = [] } } },
     persist() { if (import.meta.client) localStorage.setItem(KEY, JSON.stringify(this.history)) },
     rows(id: string) { const l = this.last(id); return this.draft[id] ??= (l ? l.sets.map(s => ({ kg: s.kg, reps: s.reps, done: false })) : [{ kg: 0, reps: 8, done: false }]) },
     addSet(id: string) { const r = this.rows(id); const p = r[r.length - 1]; r.push({ kg: p?.kg ?? 0, reps: p?.reps ?? 8, done: false }) },

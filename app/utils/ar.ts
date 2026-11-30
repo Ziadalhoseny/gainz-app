@@ -1,4 +1,9 @@
 export const AR: Record<string, string> = {
+  'Delete': 'مسح',
+  'Push day': 'يوم الدفع',
+  'Pull day': 'يوم السحب',
+  'Legs day': 'يوم الرجلين',
+  'Edit set': 'تعديل المجموعة',
   'Choose your system': 'اختار نظامك', '9 options · scroll for more': '9 اختيارات · مرر للمزيد',
   'Chest': 'الصدر', 'Back': 'الظهر', 'Legs': 'الرجلين',
   "Remove favourite": "شيل من المفضلة",
