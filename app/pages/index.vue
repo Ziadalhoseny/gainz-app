@@ -2,8 +2,8 @@
 <template>
   <section class="hero-grad rounded-3xl relative overflow-hidden min-h-[700px] md:min-h-[590px] p-6 md:p-10">
     <h1 class="md:hidden mt-8 max-w-[330px] text-[56px] font-extrabold leading-[1]"><span class="text-[#D41514]">Train</span> in your <span class="text-[#D41514]">own</span> way.</h1>
-    <div class="hidden md:block absolute start-12 top-8 text-[118px] font-extrabold leading-[.95]"><span class="text-[#D41514]">Train</span><br>in</div>
-    <div class="hidden md:block absolute end-12 top-8 text-end text-[118px] font-extrabold leading-[.95]">your<br><span class="text-[#D41514]">own</span><br>way.</div>
+    <div class="hidden md:block absolute start-12 top-[68px] text-[118px] font-extrabold leading-[.95]"><span class="text-[#D41514]">Train</span><br>in</div>
+    <div class="hidden md:block absolute end-12 top-[68px] text-end text-[118px] font-extrabold leading-[.95]">your<br><span class="text-[#D41514]">own</span><br>way.</div>
     <div class="hidden md:block absolute top-[21px] w-[640px] h-[640px] rounded-full border-[3px] border-[#D41514]/90 pointer-events-none" style="left:calc(59% - 320px)"/>
     <div class="md:hidden absolute left-1/2 top-[450px] -translate-x-1/2 -translate-y-1/2 w-[340px] h-[340px] rounded-full border-[3px] border-[#D41514]/90 pointer-events-none"/>
     <div class="md:hidden absolute left-1/2 top-[450px] -translate-x-1/2 -translate-y-1/2 w-[460px] h-[460px] rounded-full border-[2px] border-[#D41514]/70 pointer-events-none"/>
