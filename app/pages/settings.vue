@@ -1,10 +1,14 @@
 <script setup lang="ts">
+import { useAuth } from '~/stores/auth'
+import { saveProfile } from '~/composables/useProfile'
 import { accountStorage } from '~/utils/accountStorage'
 
 const a = useAuth(); const { locale, setLocale } = useI18n()
-const prof = reactive({ name: '', goal: 'Build muscle', height: 178 as number | null, weight: 75 as number | null, age: null as number | null })
+const prof = reactive({ name: '', goal: '', height: null as number | null, weight: null as number | null, age: null as number | null, photo:'' })
 const prefs = reactive({ rest: 90, reminders: true, gifs: true })
 const goals = ['Build muscle', 'Lose fat', 'Stay fit', 'Get stronger']; const rests = [60, 90, 120, 180]
+const profileError=ref(''); const photoInput=ref<HTMLInputElement|null>(null);
+async function photo(event:Event) { const file=(event.target as HTMLInputElement).files?.[0];if(!file)return;if(!['image/jpeg','image/png'].includes(file.type)||file.size>5*1024*1024){profileError.value='Use a JPEG or PNG up to 5 MB.';return};const image=await createImageBitmap(file);const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const size=Math.min(image.width,image.height);canvas.getContext('2d')!.drawImage(image,(image.width-size)/2,(image.height-size)/2,size,size,0,0,256,256);prof.photo=canvas.toDataURL('image/jpeg',0.8);save() }
 const delOpen = ref(false); const confirm = ref(''); const saved = ref(false); const resetSent = ref(false); const editName = ref(false)
 onMounted(() => {
   try { Object.assign(prof, JSON.parse(accountStorage.getItem('gainz_profile') || '{}')) } catch {}
@@ -13,7 +17,7 @@ onMounted(() => {
 const email = computed(() => a.user?.email || '')
 const cycleGoal = () => { prof.goal = goals[(goals.indexOf(prof.goal) + 1) % goals.length]! }
 const cycleRest = () => { prefs.rest = rests[(rests.indexOf(prefs.rest) + 1) % rests.length]! }
-function save() { accountStorage.setItem('gainz_profile', JSON.stringify(prof)); accountStorage.setItem('gainz_prefs', JSON.stringify(prefs)); saved.value = true; setTimeout(() => saved.value = false, 2000) }
+function save() { if(!saveProfile(prof,{...prefs,language:locale.value})){profileError.value='Check height (100–250 cm), weight (30–300 kg) and age (13–120).';return};profileError.value=''; saved.value = true; setTimeout(() => saved.value = false, 2000) }
 async function pw() { if (email.value && await a.reset(email.value)) resetSent.value = true }
 function closeDel() { delOpen.value = false; confirm.value = '' }
 </script>
@@ -22,10 +26,10 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
     <div><h1 class="text-3xl md:text-4xl font-extrabold">{{ $t('settings.title') }}</h1><p class="max-md:!hidden md:block text-sm text-[#CDCBCA]/80 mt-1">{{ $tr('Manage your account and preferences') }}</p></div>
     <button class="max-md:!hidden md:block btn-dark border border-[#CDCBCA]/60 !px-6" @click="save">{{ saved ? $tr('Saved') : $tr('Save changes') }}</button>
   </div>
-  <div class="md:grid md:grid-cols-2 md:gap-4 mt-4 md:items-start">
+  <p v-if="profileError" class="text-[#ff6b6a] mt-3">{{ $tr(profileError) }}</p><div class="md:grid md:grid-cols-2 md:gap-4 mt-4 md:items-start">
     <div class="settings-profile md:card md:bg-[#111] md:p-4">
       <div class="card bg-[#111] p-4 md:border-0 md:bg-transparent md:p-0">
-        <div class="flex items-center gap-4"><div class="w-[60px] h-[60px] md:w-[54px] md:h-[54px] rounded-full bg-[#D41514]"/><div><div class="font-bold text-lg">{{ prof.name || a.user?.name || $tr('Name') }}</div><div class="text-sm text-[#CDCBCA]/80">{{ email }}</div></div></div>
+        <div class="flex items-center gap-4"><button type="button" class="w-[60px] h-[60px] md:w-[54px] md:h-[54px] rounded-full bg-[#D41514] overflow-hidden shrink-0" :aria-label="$tr('Upload photo')" @click="photoInput?.click()"><img v-if="prof.photo" :src="prof.photo" alt="" class="w-full h-full object-cover"></button><input ref="photoInput" type="file" accept="image/jpeg,image/png" class="hidden" @change="photo"><div><div class="font-bold text-lg">{{ prof.name || a.user?.name || $tr('Name') }}</div><div class="text-sm text-[#CDCBCA]/80">{{ email }}</div></div></div>
         <div class="max-md:!hidden md:grid grid-cols-3 gap-3 mt-4">
           <label class="rounded-xl bg-[#21242c] py-3 text-center"><span class="block text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}</span><input v-model.number="prof.height" type="number" class="w-16 bg-transparent text-center font-bold text-lg"> <span class="font-bold">{{ $tr('cm') }}</span></label>
           <label class="rounded-xl bg-[#21242c] py-3 text-center"><span class="block text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}</span><input v-model.number="prof.weight" type="number" class="w-14 bg-transparent text-center font-bold text-lg"> <span class="font-bold">{{ $tr('kg') }}</span></label>
@@ -45,9 +49,9 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
       </div>
     </div>
     <div class="grid grid-cols-3 gap-3 mt-3 md:!hidden">
-      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-2 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}</div><b>{{ prof.height }} {{ $tr('cm') }}</b></div>
-      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-2 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}</div><b>{{ prof.weight }} {{ $tr('kg') }}</b></div>
-      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-2 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Age') }}</div><b>{{ prof.age || '—' }}</b></div>
+      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-2 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}</div><label><input v-model.number="prof.height" :aria-label="$tr('Height')" type="number" min="100" max="250" class="w-14 bg-transparent text-center font-bold"> {{ $tr('cm') }}</label></div>
+      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-2 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}</div><label><input v-model.number="prof.weight" :aria-label="$tr('Weight')" type="number" min="30" max="300" class="w-14 bg-transparent text-center font-bold"> {{ $tr('kg') }}</label></div>
+      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-2 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Age') }}</div><input v-model.number="prof.age" :aria-label="$tr('Age')" type="number" min="13" max="120" class="w-14 bg-transparent text-center font-bold"></div>
     </div>
     <div class="settings-prefs md:card md:bg-[#111] md:p-4 mt-4 md:mt-0">
       <h2 class="font-bold text-lg mb-2">{{ $tr('Preferences') }}</h2>
@@ -71,7 +75,7 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
       <p class="text-sm mt-4">{{ $tr('Type') }} <b>DELETE</b> {{ $tr('to confirm') }}</p>
       <input v-model="confirm" class="w-full bg-[#21242c] rounded-lg px-4 py-2.5 mt-2 font-bold border border-[#D41514]/40" aria-label="confirm">
       <p v-if="a.error && a.error.startsWith('auth/requires') || a.error === 'delete/cloud-failed'" class="text-xs text-[#D41514] mt-2">{{ a.error === 'delete/cloud-failed' ? $tr('Could not delete your cloud data. Check your connection and try again.') : $tr('For safety, sign in again, then delete your account.') }}</p>
-      <div class="grid grid-cols-2 gap-3 mt-4"><button class="btn-dark border border-[#CDCBCA]/60" @click="closeDel">{{ $tr('Cancel') }}</button><button class="btn-red" :disabled="confirm !== 'DELETE'" :class="confirm !== 'DELETE' && 'opacity-40'" @click="a.remove()">{{ $tr('Delete account') }}</button></div>
+      <div class="grid grid-cols-2 gap-3 mt-4"><button class="btn-dark border border-[#CDCBCA]/60" @click="closeDel">{{ $tr('Cancel') }}</button><button class="btn-red" :disabled="confirm !== 'DELETE'" :class="confirm !== 'DELETE' && 'opacity-40'" @click="a.remove()">{{ $tr('Delete') }}</button></div>
     </div>
   </div>
 </template>

@@ -1,9 +1,14 @@
 <script setup lang="ts">
+import { usePlan } from '~/stores/plan'
+import { useSession } from '~/stores/session'
+import { useCatalog } from '~/stores/catalog'
+import { useToday } from '~/composables/useToday'
 const plan = usePlan(); const ses = useSession(); onMounted(() => ses.load())
 const cat = useCatalog()
+const {day:today} = useToday()
 const picked = computed(() => Object.values(today.value?.exercises || {}).flat())
-const exName = (id:string) => (Object.values(cat.byMuscle).flat().find((e:any)=>e.exerciseId===id) as any)?.name || id
-const today = computed(() => plan.days[0])
+const details=ref<Record<string,string>>({});watch(picked,async ids=>{for(const id of ids){try{const r:any=await $fetch('/api/exercises/'+id);details.value[id]=r.data.name}catch{}}},{immediate:true})
+const exName = (id:string) => (Object.values(cat.byMuscle).flat().find((e:any)=>e.exerciseId===id) as any)?.name || details.value[id] || id
 </script>
 <template>
   <h1 class="text-3xl font-bold">{{ $tr('Workout') }}</h1>

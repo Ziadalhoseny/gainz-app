@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const items = [{ t: 'Terms of use', to: '/terms' }, { t: 'Privacy policy', to: '/privacy' }, { t: 'Open source licenses', to: '' }]
+const items = [{ t: 'Terms of use', to: '/terms' }, { t: 'Privacy policy', to: '/privacy' }, { t: 'Open source licenses', to: '/licenses' }]
 </script>
 <template>
   <h1 class="text-3xl md:text-4xl font-extrabold">{{ $tr('About') }}</h1>

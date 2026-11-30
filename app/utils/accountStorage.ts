@@ -1,6 +1,9 @@
+import { usePlan } from '~/stores/plan'
+import { useSession } from '~/stores/session'
+import { useFavs } from '~/stores/favs'
 // Every persistent value is keyed by authenticated uid, including on shared tabs.
 let owner = 'guest'
-const KEYS = ['gainz.plan', 'gainz_log_v1', 'gainz_favs_v1', 'gainz_profile', 'gainz_prefs']
+const KEYS = ['gainz.plan', 'gainz_log_v1', 'gainz_favs_v1', 'gainz_profile', 'gainz_prefs', 'gainz_draft_v1', 'gainz_onboarded', 'gainz_export', 'gainz_weight_history']
 const key = (name: string) => `gainz:${owner}:${name}`
 export const accountStorage = {
   getItem(name: string) { return localStorage.getItem(key(name)) },

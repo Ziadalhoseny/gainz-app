@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useFavs } from '~/stores/favs'
 const favs = useFavs(); onMounted(() => favs.load())
 const lab = (m?: string) => m ? m.charAt(0).toUpperCase() + m.slice(1) : ''
 </script>

@@ -1,3 +1,7 @@
+import { useAuth } from '~/stores/auth'
+import { usePlan } from '~/stores/plan'
+import { useSession } from '~/stores/session'
+import { useFavs } from '~/stores/favs'
 import { accountStorage } from '~/utils/accountStorage'
 import { doc, setDoc, getDoc, deleteDoc } from 'firebase/firestore'
 // Saves plan, history and favourites to users/{uid}/data/state when signed in. No-op in local mode.
@@ -7,8 +11,8 @@ const str = (v: unknown, n = 120) => typeof v === 'string' ? v.slice(0, n) : ''
 const num = (v: unknown, lo: number, hi: number) => { const x = Number(v); return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : 0 }
 // Keep only known fields with sane types and sizes, for data we write to and read from the cloud.
 export const cleanHistory = (l: any): any[] => (Array.isArray(l) ? l : []).slice(-MAX_HISTORY).filter(h => h && typeof h === 'object').map(h => ({
-  date: str(h.date, 40), exerciseId: str(h.exerciseId, 40), name: str(h.name), muscle: str(h.muscle, 40),
-  sets: (Array.isArray(h.sets) ? h.sets : []).slice(0, 50).map((x: any) => ({ kg: num(x?.kg, 0, 1000), reps: num(x?.reps, 0, 1000), done: !!x?.done }))
+  sessionId:str(h.sessionId,40),duration:num(h.duration,0,86400),note:str(h.note,500),date: str(h.date, 40), exerciseId: str(h.exerciseId, 40), name: str(h.name), muscle: str(h.muscle, 40),
+  sets: (Array.isArray(h.sets) ? h.sets : []).slice(0, 50).map((x: any) => ({ kg: num(x?.kg, 0, 1000), reps: num(x?.reps, 0, 1000), done: !!x?.done, warmup:!!x?.warmup }))
 })).filter(h => h.date && h.exerciseId)
 export const cleanFavs = (l: any): any[] => (Array.isArray(l) ? l : []).slice(0, MAX_FAVS).filter(f => f && str(f.id, 40)).map(f => ({ id: str(f.id, 40), name: str(f.name), gifUrl: /^https:\/\//.test(str(f.gifUrl, 300)) ? str(f.gifUrl, 300) : '', muscle: str(f.muscle, 40), equipment: str(f.equipment, 40) }))
 export const cleanPlan = (p: any) => {
@@ -16,8 +20,12 @@ export const cleanPlan = (p: any) => {
     name: str(d?.name, 60), muscles: (Array.isArray(d?.muscles) ? d.muscles : []).slice(0, 20).map((m: any) => str(m, 40)),
     exercises: Object.fromEntries(Object.entries(d?.exercises && typeof d.exercises === 'object' ? d.exercises : {}).slice(0, 20).map(([k, v]) => [str(k, 40), (Array.isArray(v) ? v : []).slice(0, 50).map((i: any) => str(i, 40))]))
   }))
-  return days.length ? { period: ['day', 'week', 'month'].includes(p?.period) ? p.period : 'month', split: str(p?.split, 40) || 'ppl', days } : null
+  return days.length ? { activeState:p?.activeState&&Array.isArray(p.activeState.days)?{days:p.activeState.days.slice(0,7),period:str(p.activeState.period,10),split:str(p.activeState.split,40),activatedAt:str(p.activeState.activatedAt,40),targets:p.activeState.targets||{}}:null,active:!!p?.active,activatedAt:str(p?.activatedAt,40),targets:Object.fromEntries(Object.entries(p?.targets||{}).slice(0,500).map(([id,t]:[string,any])=>[str(id,40),{sets:num(t?.sets,1,50),reps:num(t?.reps,1,1000),kg:num(t?.kg,0,1000)}])),archives:(Array.isArray(p?.archives)?p.archives:[]).slice(-20).map((a:any)=>({period:str(a.period,10),split:str(a.split,40),days:Array.isArray(a.days)?a.days.slice(0,7):[],activatedAt:str(a.activatedAt,40)})), period: ['day', 'week', 'month'].includes(p?.period) ? p.period : 'month', split: str(p?.split, 40) || 'ppl', days } : null
 }
+export const cleanProfile=(p:any)=>({onboarded:!!p?.onboarded,name:str(p?.name,100),goal:str(p?.goal,60),height:p?.height?num(p.height,100,250):null,weight:p?.weight?num(p.weight,30,300):null,age:p?.age?num(p.age,13,120):null,photo:typeof p?.photo==='string'&&p.photo.startsWith('data:image/jpeg;base64,')?p.photo.slice(0,200000):''})
+export const cleanPrefs=(p:any)=>({rest:num(p?.rest||90,15,600),reminders:!!p?.reminders,gifs:p?.gifs!==false,language:p?.language==='ar'?'ar':'en'})
+export const cleanWeights=(p:any)=>(Array.isArray(p)?p:[]).slice(-1000).map((x:any)=>({date:str(x?.date,40),weight:num(x?.weight,30,300)}))
+const readLocal=(key:string,fallback:any={})=>{try{return JSON.parse(accountStorage.getItem(key)||JSON.stringify(fallback))}catch{return fallback}}
 export function useSync() {
   const nuxt = useNuxtApp(); const auth = useAuth()
   const ref_ = () => (nuxt.$fb && auth.user) ? doc((nuxt.$fb as any).db, 'users', auth.user.uid, 'data', 'state') : null
@@ -25,7 +33,7 @@ export function useSync() {
   async function push() {
     const r = ref_(); if (!r) return false
     try {
-      await setDoc(r, { plan: cleanPlan(plain(usePlan().$state)), history: cleanHistory(plain(useSession().history)), favs: cleanFavs(plain(useFavs().list)), updatedAt: Date.now() })
+      await setDoc(r, { plan: cleanPlan(plain(usePlan().$state)), history: cleanHistory(plain(useSession().history)), favs: cleanFavs(plain(useFavs().list)), profile:cleanProfile(readLocal('gainz_profile')),prefs:cleanPrefs(readLocal('gainz_prefs')),weights:cleanWeights(readLocal('gainz_weight_history',[])),updatedAt: Date.now() })
       return true
     } catch { return false }
   }
@@ -35,7 +43,10 @@ export function useSync() {
       const s = await getDoc(r); if (!s.exists()) return true
       if (r.path !== ref_()?.path) return false // account changed during request
       const d = s.data()
-      const cp = cleanPlan(d.plan); if (cp) { usePlan().$patch(cp); usePlan().save() }
+      if(d.profile && typeof d.profile==='object' && !accountStorage.getItem('gainz_profile'))accountStorage.setItem('gainz_profile',JSON.stringify(cleanProfile(d.profile)))
+      if(d.prefs && typeof d.prefs==='object' && !accountStorage.getItem('gainz_prefs'))accountStorage.setItem('gainz_prefs',JSON.stringify(cleanPrefs(d.prefs)))
+      if(Array.isArray(d.weights))accountStorage.setItem('gainz_weight_history',JSON.stringify(cleanWeights(d.weights)))
+      const cp = cleanPlan(d.plan); if (cp) { usePlan().$patch(state=>Object.assign(state,cp)); usePlan().save() }
       const ses = useSession()
       if (Array.isArray(d.history)) { const rh = cleanHistory(d.history)
         const k = (h: any) => `${h.date}|${h.exerciseId}`

@@ -1,3 +1,8 @@
+import { useAuth } from '~/stores/auth'
+import { usePlan } from '~/stores/plan'
+import { useSession } from '~/stores/session'
+import { useFavs } from '~/stores/favs'
+import { useSync } from '~/composables/useSync'
 // After sign-in: load local data, merge the cloud copy, then push changes (debounced).
 export default defineNuxtPlugin((nuxt) => {
   nuxt.hook('app:mounted', () => {
@@ -11,6 +16,7 @@ export default defineNuxtPlugin((nuxt) => {
       await sync.pull(); if (run !== generation || auth.user?.uid !== uid) return
       await sync.push(); if (run === generation && auth.user?.uid === uid) { live = true; if (dirty) { dirty = false; queue() } }
     }, { immediate: true })
+    window.addEventListener('gainz-profile-change',queue)
     watch(() => usePlan().$state, queue, { deep: true })
     watch(() => useSession().history, queue, { deep: true })
     watch(() => useFavs().list, queue, { deep: true })

@@ -2,13 +2,13 @@
 import { accountStorage } from '~/utils/accountStorage'
 
 const props = defineProps<{ setNo?: number }>()
-const active = ref(false); const left = ref(0); const total = ref(90); let t: any
+const active = ref(false); const left = ref(0); const total = ref(90); let t: any; let until=0
 const { $tr } = useNuxtApp() as any
-function tick() { left.value--; if (left.value <= 0) { left.value = 0; stop() } }
+function tick() { left.value=Math.max(0,Math.ceil((until-Date.now())/1000)); if (left.value <= 0) { left.value = 0; stop() } }
 function defRest() { try { return JSON.parse(accountStorage.getItem('gainz_prefs') || '{}').rest || 90 } catch { return 90 } }
-function start(s = defRest()) { clearInterval(t); total.value = s; left.value = s; active.value = true; t = setInterval(tick, 1000) }
+function start(s = defRest()) { clearInterval(t); total.value = s; left.value = s; active.value = true; until=Date.now()+s*1000; t = setInterval(tick, 1000) }
 function stop() { clearInterval(t); active.value = false }
-function adj(d: number) { left.value = Math.max(1, left.value + d); total.value = Math.max(total.value, left.value) }
+function adj(d: number) { left.value = Math.max(1, left.value + d); total.value = Math.max(total.value, left.value); until=Date.now()+left.value*1000 }
 onBeforeUnmount(() => clearInterval(t)); defineExpose({ start, stop, active })
 const R = 62; const C = 2 * Math.PI * R
 const mmss = computed(() => String(Math.floor(left.value / 60)).padStart(2, '0') + ':' + String(left.value % 60).padStart(2, '0'))

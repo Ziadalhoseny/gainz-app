@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import { useCatalog } from '~/stores/catalog'
 import { MUSCLES } from '~/utils/muscles'
 const { t } = useI18n()
 const store = useCatalog()
-const sel = ref((useRoute().query.m as string) || 'chest'); const search = ref('')
+const sel = ref(MUSCLES.some(m=>m.key===useRoute().query.m)?String(useRoute().query.m):'chest'); const search = ref('')
 const cur = computed(() => MUSCLES.find(m => m.key === sel.value)!)
 const effSearch = computed(() => search.value || cur.value.search || '')
 const key = computed(() => cur.value.api + '|' + effSearch.value)
@@ -10,19 +11,19 @@ const list = computed(() => store.byMuscle[key.value] || [])
 let tm: any
 watch([sel, search], () => { if (search.value) return; clearTimeout(tm); tm = setTimeout(() => store.load(cur.value.api, effSearch.value), 0) }, { immediate: true })
 const online = ref(true)
-onMounted(() => { online.value = navigator.onLine; addEventListener('online', () => online.value = true); addEventListener('offline', () => online.value = false) })
+const setOnline=()=>online.value=navigator.onLine;onMounted(()=>{setOnline();addEventListener('online',setOnline);addEventListener('offline',setOnline)});onBeforeUnmount(()=>{removeEventListener('online',setOnline);removeEventListener('offline',setOnline)})
 const bad = ref<Record<string, boolean>>({})
 const retry = () => { store.error = ''; store.load(cur.value.api, effSearch.value) }
 const { $tr } = useNuxtApp() as any
 const showList = ref(false)
 const errView = computed(() => !q.value && (!online.value || !!store.error))
-const grp = ref('All'); const eq = ref('All')
-const GROUPS: Record<string, string[]> = { Chest: ['pectorals'], Back: ['lats', 'upper back', 'spine', 'traps', 'levator scapulae'], Shoulders: ['delts'], Arms: ['biceps', 'triceps', 'forearms'], Legs: ['quads', 'hamstrings', 'glutes', 'calves', 'abductors', 'adductors'], Core: ['abs'] }
+const grp = ref('All'); const eq = ref('All'); const descending = ref(false)
+const GROUPS: Record<string, string[]> = { Chest: ['pectorals'], Back: ['latissimus', 'lats', 'upper back', 'spine', 'traps', 'levator scapulae'], Shoulders: ['delt'], Arms: ['biceps', 'triceps', 'forearms'], Legs: ['quadriceps', 'quads', 'hamstrings', 'glutes', 'calves', 'abductors', 'adductors'], Core: ['abs','abdominals','obliques','core'] }
 const EQS = ['Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight']
 const q = computed(() => search.value.trim())
 const sres = computed(() => {
   const l: any[] = store.byMuscle['|' + q.value] || []
-  return l.filter(e => (grp.value === 'All' || (e.targetMuscles || []).some((t: string) => GROUPS[grp.value]!.some(g => t.toLowerCase().includes(g)))) && (eq.value === 'All' || (e.equipments || []).some((x: string) => x.toLowerCase().includes(eq.value.toLowerCase().replace('bodyweight', 'body weight')) || x.toLowerCase().includes(eq.value.toLowerCase())))).sort((a, b) => a.name.localeCompare(b.name))
+  return l.filter(e => (grp.value === 'All' || (e.targetMuscles || []).some((t: string) => GROUPS[grp.value]!.some(g => t.toLowerCase().includes(g)))) && (eq.value === 'All' || (e.equipments || []).some((x: string) => x.toLowerCase().includes(eq.value.toLowerCase().replace('bodyweight', 'body weight')) || x.toLowerCase().includes(eq.value.toLowerCase()) || (eq.value==='Machine' && /leverage|smith|sled/.test(x))))).sort((a, b) => a.name.localeCompare(b.name) * (descending.value ? -1 : 1))
 })
 watch(q, v => { if (v) { clearTimeout(tm); tm = setTimeout(() => store.load('', v), 400) } })
 onMounted(() => { const d = useRoute().query.q; if (d) { search.value = String(d); store.load('', String(d)) } })
@@ -41,7 +42,7 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
       <div class="text-sm text-[#CDCBCA]/80 mt-4">{{ $tr('Equipment') }}</div>
       <div class="flex gap-2 mt-2 overflow-x-auto md:flex-wrap"><button v-for="g in ['All', ...EQS]" :key="g" class="rounded-full px-4 py-1.5 text-sm border whitespace-nowrap" :class="eq === g ? 'bg-[#D41514] border-[#D41514] font-bold' : 'border-[#444] bg-[#111]'" @click="eq = g">{{ $tr(g) }}</button></div>
     </div>
-    <div class="flex justify-between text-sm text-[#CDCBCA]/80 mt-4"><span>{{ store.loading && !sres.length ? $tr('Loading…') : sres.length + ' ' + $tr('results for') + ' "' + q + '"' }}</span><span>{{ $tr('Sort: A to Z') }}</span></div>
+    <div class="flex justify-between text-sm text-[#CDCBCA]/80 mt-4"><span>{{ store.loading && !sres.length ? $tr('Loading…') : sres.length + ' ' + $tr('results for') + ' "' + q + '"' }}</span><button @click="descending = !descending">{{ $tr(descending ? 'Sort: Z to A' : 'Sort: A to Z') }}</button></div>
     <p v-if="!store.loading && !sres.length" class="text-center text-[#CDCBCA] mt-8">{{ $tr('No exercises found') }}</p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
       <NuxtLink v-for="e in sres" :key="e.exerciseId" :to="`/exercise/${e.exerciseId}`" class="card bg-black p-3 flex md:block items-center gap-3">
@@ -63,11 +64,7 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
         <p class="text-sm text-[#CDCBCA]/80 mt-1">{{ $tr('We could not reach the exercise library. Try again in a moment.') }}</p>
         <button class="btn-dark w-full md:w-auto md:px-6 mt-4 !border-[#CDCBCA]" @click="retry">{{ $tr('Try again') }}</button>
       </div>
-      <div class="card p-4 bg-[#121212] text-center">
-        <div class="mx-auto md:w-[200px] h-20 rounded-lg bg-[#23262d] grid place-items-center text-xs text-[#CDCBCA]/70">{{ $tr('GIF unavailable') }}</div>
-        <b class="block mt-3">Bench Press</b><div class="text-xs text-[#CDCBCA]/80">{{ $tr('The GIF failed to load') }}</div>
-        <button class="btn-dark w-full md:w-auto md:px-6 mt-3 !border-[#CDCBCA]">{{ $tr('Reload GIF') }}</button>
-      </div>
+      <div class="card p-6 bg-[#121212] text-center"><b>{{ $tr('Exercise media') }}</b><p class="text-sm text-[#CDCBCA] mt-3">{{ $tr('GIFs load directly from ExerciseDB. Reconnect to load exercise media.') }}</p></div>
     </div>
   </div>
   <div v-else class="md:grid md:grid-cols-[540px_1fr] gap-4 mt-4">
@@ -100,7 +97,7 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
         <p class="text-sm text-[#CDCBCA] mt-1">{{ $tr('We could not reach the exercise library. Try again in a moment.') }}</p>
         <button class="btn-dark w-full mt-4 !border-[#CDCBCA]" @click="retry">{{ $tr('Try again') }}</button>
       </div>
-      <div class="grid grid-cols-2 xl:grid-cols-3 gap-3 mt-4" :class="showList ? '' : 'max-md:hidden'">
+      <p v-if="store.loading" class="animate-pulse text-[#CDCBCA] mt-4">{{ $tr('Loading exercises…') }}</p><p v-if="!store.loading&&!list.length" class="text-[#CDCBCA] mt-4">{{ $tr('No exercises found') }}</p><div class="grid grid-cols-2 xl:grid-cols-3 gap-3 mt-4" :class="showList ? '' : 'max-md:hidden'">
         <NuxtLink v-for="e in list" :key="e.exerciseId" :to="`/exercise/${e.exerciseId}`" class="card p-3 bg-black">
           <div class="aspect-[4/3] rounded-lg bg-[#1d2027] overflow-hidden relative"><FavHeart class="absolute top-0 end-0 z-10" :fav="{ id: e.exerciseId, name: e.name, gifUrl: e.gifUrl, muscle: sel }"/><img v-if="!bad[e.exerciseId]" :src="e.gifUrl" loading="lazy" :alt="e.name" class="w-full h-full object-contain bg-white" @error="bad[e.exerciseId] = true">
             <button v-else type="button" class="w-full h-full grid place-items-center text-xs text-[#CDCBCA]" @click.prevent="bad[e.exerciseId] = false">{{ $tr('GIF unavailable · Reload GIF') }}</button></div>

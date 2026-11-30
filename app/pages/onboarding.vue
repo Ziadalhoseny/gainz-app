@@ -1,10 +1,12 @@
 <script setup lang="ts">
+import { saveProfile } from '~/composables/useProfile'
 import { accountStorage } from '~/utils/accountStorage'
 
 definePageMeta({ layout: false })
 const goals = ['Build muscle', 'Lose fat', 'Stay fit', 'Get stronger']
-const goal = ref('Build muscle'); const h = ref<number | null>(178); const w = ref<number | null>(75)
-function done() { if (import.meta.client) accountStorage.setItem('gainz_profile', JSON.stringify({ goal: goal.value, height: h.value, weight: w.value })); navigateTo('/plan') }
+const goal = ref('Build muscle'); const h = ref<number | null>(null); const w = ref<number | null>(null)
+function done() { if (!saveProfile({goal:goal.value,height:h.value,weight:w.value,onboarded:true}))return;accountStorage.setItem('gainz_onboarded','1'); navigateTo('/plan') }
+function skip() {saveProfile({name:'',goal:'',height:null,weight:null,age:null,onboarded:true}); accountStorage.setItem('gainz_onboarded','1'); navigateTo('/') }
 </script>
 <template>
   <div class="min-h-screen hero-grad md:grid md:place-items-center md:p-4">
@@ -23,7 +25,7 @@ function done() { if (import.meta.client) accountStorage.setItem('gainz_profile'
           <label class="text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}<span class="relative block mt-1.5"><input v-model.number="w" type="number" min="30" max="300" class="w-full bg-[#21242c] rounded-lg px-4 py-2.5 font-bold text-white"><span class="absolute end-4 top-1/2 -translate-y-1/2 text-sm text-[#CDCBCA]/70">{{ $tr('kg') }}</span></span></label>
         </div>
         <button class="btn-dark w-full mt-6 border border-[#CDCBCA]/60 !py-3.5">{{ $tr('Continue') }}</button>
-        <button type="button" class="block mx-auto mt-4 text-sm text-[#CDCBCA]/80" @click="navigateTo('/')">{{ $tr('Skip for now') }}</button>
+        <button type="button" class="block mx-auto mt-4 text-sm text-[#CDCBCA]/80" @click="skip">{{ $tr('Skip for now') }}</button>
       </form>
     </div>
   </div>

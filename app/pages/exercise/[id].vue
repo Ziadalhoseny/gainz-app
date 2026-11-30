@@ -1,16 +1,16 @@
 <script setup lang="ts">
+import { usePlan } from '~/stores/plan'
 const route = useRoute(); const id = route.params.id as string
-const { data, error } = await useFetch<any>(`/api/exercises/${id}`)
+const { data, error } = await useExercise(id)
 const ex = computed(() => data.value?.data)
 const plan = usePlan(); onMounted(() => plan.restore())
 const cap = (m?: string) => m ? m.charAt(0).toUpperCase() + m.slice(1) : ''
 const prim = computed(() => ex.value?.targetMuscles?.[0] ?? '')
-const added = ref(false)
+const added = ref(false);const chooseDay=ref(false);const selectedDay=ref(0)
 function addToPlan() {
-  const d = plan.days.findIndex(x => x.muscles.some(m => prim.value.toLowerCase().includes(m.toLowerCase()) || m.toLowerCase().includes(prim.value.toLowerCase())))
-  const i = d >= 0 ? d : 0
+  const i = selectedDay.value
   const day = plan.days[i]; if (!day) return
-  const m = day.muscles[0] ?? prim.value
+  const m = day.muscles.find(m=>prim.value.toLowerCase().includes(m.toLowerCase())) || cap(prim.value);if(!day.muscles.includes(m))day.muscles.push(m)
   if (!(day.exercises[m] || []).includes(id)) plan.toggleEx(i, m, id)
   plan.save(); added.value = true
 }
@@ -26,7 +26,7 @@ function addToPlan() {
       <div class="flex items-center gap-3"><FavHeart class="md:hidden" :fav="{ id, name: ex.name, gifUrl: ex.gifUrl, muscle: prim, equipment: cap(ex.equipments?.[0]) }"/>
         <div class="max-md:hidden flex items-center gap-2">
           <FavHeart :fav="{ id, name: ex.name, gifUrl: ex.gifUrl, muscle: prim, equipment: cap(ex.equipments?.[0]) }"/>
-          <button class="btn-dark border border-[#CDCBCA]/50" @click="addToPlan">{{ added ? $tr('Added') : $tr('Add to plan') }}</button>
+          <button class="btn-dark border border-[#CDCBCA]/50" @click="chooseDay=true">{{ added ? $tr('Added') : $tr('Add to plan') }}</button>
           <NuxtLink :to="`/workout/${id}`" class="btn-dark border border-[#CDCBCA]/50">{{ $tr('Log sets') }}</NuxtLink>
         </div>
       </div>
@@ -51,9 +51,10 @@ function addToPlan() {
       </div>
     </div>
     <div class="md:hidden mt-4 space-y-3">
-      <button class="btn-dark w-full border border-[#CDCBCA]/60" @click="addToPlan">{{ added ? $tr('Added') : $tr('Add to plan') }}</button>
+      <button class="btn-dark w-full border border-[#CDCBCA]/60" @click="chooseDay=true">{{ added ? $tr('Added') : $tr('Add to plan') }}</button>
       <NuxtLink :to="`/workout/${id}`" class="btn-red block text-center">{{ $tr('Log sets') }}</NuxtLink>
     </div>
+    <div v-if="chooseDay" class="fixed inset-0 z-50 bg-black/75 grid place-items-center p-4"><div class="card bg-[#111] p-5 w-full max-w-md"><h2 class="text-xl font-bold">{{ $tr('Choose day') }}</h2><select v-model="selectedDay" class="w-full bg-[#23262d] p-3 mt-3"><option v-for="(day,i) in plan.days" :key="i" :value="i">{{ i+1 }} · {{ $tr(day.name) }}</option></select><button class="btn-red mt-4" @click="addToPlan();chooseDay=false">{{ $tr('Add to plan') }}</button><button class="btn-dark ms-3" @click="chooseDay=false">{{ $tr('Cancel') }}</button></div></div>
     <p class="mt-4 text-xs text-[#CDCBCA]/70">{{ $tr('Exercise data by ExerciseDB / AscendAPI (non-commercial)') }}</p>
   </div>
   <p v-else class="mt-4 text-[#CDCBCA]">{{ $tr('Loading…') }}</p>

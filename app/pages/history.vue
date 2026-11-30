@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useSession } from '~/stores/session'
 const ses = useSession(); onMounted(() => ses.load())
 const chips = ['All', 'Chest', 'Back', 'Legs']
 const f = ref('All'); const shown = ref(10)
@@ -21,7 +22,7 @@ const d = (iso: string) => new Date(iso).toLocaleDateString(locale.value === 'ar
       <h1 class="text-3xl md:text-4xl font-extrabold">{{ $tr('Workout history') }}</h1>
       <p class="text-sm text-[#CDCBCA] mt-1">{{ $tr('Tap a set to edit or delete it') }}</p>
     </div>
-    <div class="hidden md:flex gap-2 mt-3 md:mt-0"><button v-for="c in chips" :key="c" class="rounded-full px-4 py-1.5 text-sm border border-[#222]" :class="f === c ? 'bg-[#D41514] border-[#D41514] font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]' : 'bg-[#0b0b0b]'" @click="f = c; shown = 10">{{ $tr(c) }}</button></div>
+    <div class="flex gap-2 mt-3 md:mt-0 overflow-x-auto"><button v-for="c in chips" :key="c" class="rounded-full px-4 py-1.5 text-sm border border-[#222]" :class="f === c ? 'bg-[#D41514] border-[#D41514] font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]' : 'bg-[#0b0b0b]'" @click="f = c; shown = 10">{{ $tr(c) }}</button></div>
   </div>
   <p v-if="!rows.length" class="mt-8 text-[#CDCBCA]">{{ $tr(ses.history.length ? 'Nothing logged for this muscle yet.' : 'Nothing logged yet. Finish a set on any exercise and it appears here.') }}</p>
   <div class="mt-4 md:grid md:grid-cols-[1.3fr_1fr] gap-3 items-start">

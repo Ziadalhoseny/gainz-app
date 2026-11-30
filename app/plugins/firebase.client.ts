@@ -1,7 +1,7 @@
 import { initializeApp, getApps } from 'firebase/app'
 import { getAuth, connectAuthEmulator } from 'firebase/auth'
 import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore'
-export default defineNuxtPlugin(() => {
+export default defineNuxtPlugin<{fb: {app:ReturnType<typeof initializeApp>;auth:ReturnType<typeof getAuth>;db:ReturnType<typeof getFirestore>}|null}>(() => {
   const c = useRuntimeConfig().public
   if (!c.firebaseApiKey && !c.useEmulators) return { provide: { fb: null } }
   const app = getApps()[0] ?? initializeApp({

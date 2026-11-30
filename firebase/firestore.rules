@@ -9,11 +9,26 @@ service cloud.firestore {
       allow read: if isOwner(uid);
       allow delete: if isOwner(uid);
       allow create, update: if isOwner(uid)
-        && request.resource.data.keys().hasOnly(['plan', 'history', 'favs', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['plan', 'history', 'favs', 'profile', 'prefs', 'weights', 'updatedAt'])
         && request.resource.data.plan is map
         && request.resource.data.history is list && request.resource.data.history.size() <= 2000
         && request.resource.data.favs is list && request.resource.data.favs.size() <= 500
-        && request.resource.data.updatedAt is number;
+        && request.resource.data.updatedAt is number
+        && (!('profile' in request.resource.data) || (request.resource.data.profile is map
+          && request.resource.data.profile.keys().hasOnly(['name','goal','height','weight','age','photo','onboarded'])
+          && (!('onboarded' in request.resource.data.profile) || request.resource.data.profile.onboarded is bool)
+          && request.resource.data.profile.name is string && request.resource.data.profile.name.size() <= 100
+          && request.resource.data.profile.goal is string && request.resource.data.profile.goal.size() <= 60
+          && request.resource.data.profile.photo is string && request.resource.data.profile.photo.size() <= 200000
+          && (request.resource.data.profile.height == null || (request.resource.data.profile.height is number && request.resource.data.profile.height >= 100 && request.resource.data.profile.height <= 250))
+          && (request.resource.data.profile.weight == null || (request.resource.data.profile.weight is number && request.resource.data.profile.weight >= 30 && request.resource.data.profile.weight <= 300))
+          && (request.resource.data.profile.age == null || (request.resource.data.profile.age is number && request.resource.data.profile.age >= 13 && request.resource.data.profile.age <= 120))))
+        && (!('prefs' in request.resource.data) || (request.resource.data.prefs is map
+          && request.resource.data.prefs.keys().hasOnly(['rest','reminders','gifs','language'])
+          && request.resource.data.prefs.rest is number && request.resource.data.prefs.rest >= 15 && request.resource.data.prefs.rest <= 600
+          && request.resource.data.prefs.reminders is bool && request.resource.data.prefs.gifs is bool
+          && request.resource.data.prefs.language in ['en','ar']))
+        && (!('weights' in request.resource.data) || (request.resource.data.weights is list && request.resource.data.weights.size() <= 1000));
     }
     match /{document=**} { allow read, write: if false; }
   }

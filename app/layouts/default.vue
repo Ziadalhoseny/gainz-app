@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { usePlan } from '~/stores/plan'
 const planStore = usePlan(); onMounted(() => planStore.restore())
 const { t } = useI18n()
 const route = useRoute()

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { usePlan } from '~/stores/plan'
 import { PRESETS } from '~/utils/presets'
 import { MUSCLES } from '~/utils/muscles'
 const plan = usePlan()
@@ -8,6 +9,7 @@ const cap = (s: string) => s
 const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.key.slice(1)).filter(m => !plan.days[i]!.muscles.includes(m))
 </script>
 <template>
+  <PlanLeaveGuard/>
   <div class="plan-header flex items-start justify-between">
     <div><div class="text-xs text-[#CDCBCA]">{{ $tr('Step 3 of 4') }}</div><h1 class="text-3xl md:text-4xl font-extrabold max-md:hidden">{{ $tr('Build your plan') }}</h1><h1 class="text-3xl font-extrabold md:hidden">{{ $tr('Choose your system') }}</h1><button type="button" class="md:hidden text-sm text-[#CDCBCA]/80 mt-1 text-start" @click="all = !all">{{ all ? $tr('9 presets · all day counts') : $tr('9 options · scroll for more') }}</button></div>
     <NuxtLink to="/plan-exercises" class="btn-dark hidden md:block">{{ $tr('Next: pick exercises') }}</NuxtLink>
@@ -16,7 +18,7 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
   <div class="flex gap-2 mt-4 max-md:order-last max-md:hidden">
     <button v-for="p in ['day', 'week', 'month']" :key="p" class="rounded-full px-4 py-1.5 text-sm border border-[#333] capitalize" :class="plan.period === p ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]'" @click="plan.period = p as any">{{ $tr(p.charAt(0).toUpperCase() + p.slice(1)) }}</button>
   </div>
-  <div class="md:grid md:grid-cols-2 gap-4 mt-4">
+  <div class="plan-columns md:grid md:grid-cols-2 gap-4 mt-4">
     <div class="card p-4 bg-black max-h-[420px] max-md:max-h-none plan-scroll overflow-y-auto max-md:!border-0 max-md:!p-0" :class="all ? 'is-all' : 'max-md:h-[18.8rem]'">
       <div class="flex justify-between mb-3 max-md:hidden"><b>{{ $tr('Training system') }}</b><span class="text-xs text-[#CDCBCA]">{{ $tr('9 options · scroll') }}</span></div>
       <button v-for="p in PRESETS" :key="p.id" class="w-full text-start rounded-xl p-3 mb-2 border flex justify-between items-center" :class="plan.split === p.id ? 'border-[#D41514] bg-[#140505]' : 'border-[#262626] bg-black'" @click="plan.setSplit(p.id)">
@@ -44,7 +46,7 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
 </template>
 
 <style scoped>
-@media(min-width:768px){.plan-scroll{max-height:455px;padding:20px;scrollbar-width:thin;scrollbar-color:#D41514 #23262d}}
+@media(min-width:768px){.plan-columns{grid-template-columns:0.82fr 1fr}.plan-columns>div:last-child>.card{min-height:120px}.plan-scroll{max-height:455px;padding:20px;scrollbar-width:thin;scrollbar-color:#D41514 #23262d}}
 @media (max-width: 767px) {
 .plan-header{padding-top:52px;position:relative}.plan-progress{position:absolute;top:90px;inset-inline:16px;margin:0}.plan-header>div>div:first-child{position:absolute;top:0;font-size:12px}.muscle-chips{max-width:310px}.muscle-chips>button{padding:8px 18px;font-size:16px}
   .plan-scroll { overflow-y: auto; padding-inline-end: 10px !important; scrollbar-width: thin; scrollbar-color: #D41514 transparent;
