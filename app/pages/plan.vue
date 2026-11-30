@@ -3,12 +3,13 @@ import { PRESETS } from '~/utils/presets'
 import { MUSCLES } from '~/utils/muscles'
 const plan = usePlan()
 const adding = ref<number | null>(null)
+const all = ref(false) // mobile: expand the list to all presets (frame 3b)
 const cap = (s: string) => s
 const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.key.slice(1)).filter(m => !plan.days[i]!.muscles.includes(m))
 </script>
 <template>
   <div class="flex items-start justify-between">
-    <div><div class="text-xs text-[#CDCBCA]">{{ $tr('Step 3 of 4') }}</div><h1 class="text-3xl md:text-4xl font-extrabold max-md:hidden">{{ $tr('Build your plan') }}</h1><h1 class="text-3xl font-extrabold md:hidden">{{ $tr('Choose your system') }}</h1><p class="md:hidden text-sm text-[#CDCBCA]/80 mt-1">{{ $tr('9 options · scroll for more') }}</p></div>
+    <div><div class="text-xs text-[#CDCBCA]">{{ $tr('Step 3 of 4') }}</div><h1 class="text-3xl md:text-4xl font-extrabold max-md:hidden">{{ $tr('Build your plan') }}</h1><h1 class="text-3xl font-extrabold md:hidden">{{ $tr('Choose your system') }}</h1><button type="button" class="md:hidden text-sm text-[#CDCBCA]/80 mt-1 text-start" @click="all = !all">{{ all ? $tr('9 presets · all day counts') : $tr('9 options · scroll for more') }}</button></div>
     <NuxtLink to="/plan-exercises" class="btn-dark hidden md:block">{{ $tr('Next: pick exercises') }}</NuxtLink>
   </div>
   <div class="h-1 bg-[#333] rounded mt-3"><div class="h-1 bg-[#D41514] rounded w-3/4"/></div>
@@ -16,14 +17,14 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
     <button v-for="p in ['day', 'week', 'month']" :key="p" class="rounded-full px-4 py-1.5 text-sm border border-[#333] capitalize" :class="plan.period === p ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]'" @click="plan.period = p as any">{{ $tr(p.charAt(0).toUpperCase() + p.slice(1)) }}</button>
   </div>
   <div class="md:grid md:grid-cols-2 gap-4 mt-4">
-    <div class="card p-4 bg-black max-h-[420px] max-md:h-[19.5rem] max-md:max-h-none plan-scroll overflow-y-auto max-md:!border-0 max-md:!p-0">
+    <div class="card p-4 bg-black max-h-[420px] max-md:max-h-none plan-scroll overflow-y-auto max-md:!border-0 max-md:!p-0" :class="all ? 'is-all' : 'max-md:h-[17.6rem]'">
       <div class="flex justify-between mb-3 max-md:hidden"><b>{{ $tr('Training system') }}</b><span class="text-xs text-[#CDCBCA]">{{ $tr('9 options · scroll') }}</span></div>
       <button v-for="p in PRESETS" :key="p.id" class="w-full text-start rounded-xl p-3 mb-2 border flex justify-between items-center" :class="plan.split === p.id ? 'border-[#D41514] bg-[#140505]' : 'border-[#262626] bg-black'" @click="plan.setSplit(p.id)">
         <span><b class="block">{{ $tr(p.name) }}</b><span class="text-xs text-[#CDCBCA]">{{ $tr(p.sub) }}</span></span>
         <span class="w-4 h-4 rounded-full border border-[#888] grid place-items-center"><span v-if="plan.split === p.id" class="w-2 h-2 rounded-full bg-[#D41514]"/></span>
       </button>
     </div>
-    <div class="mt-4 md:mt-0 space-y-3">
+    <div class="mt-4 md:mt-0 space-y-3" :class="all && 'max-md:hidden'">
       <div v-for="(d, i) in plan.days" :key="i" class="card p-4 bg-black max-md:!bg-transparent max-md:!border-0 max-md:!p-0 max-md:!shadow-none" :class="i > 0 ? 'max-md:hidden' : ''">
         <b>{{ $tr('Day') }} {{ i + 1 }} · {{ $tr(d.name) }}<span class="md:hidden">&nbsp;{{ $tr('muscles') }}</span></b>
         <div class="flex flex-wrap gap-2 mt-3">
@@ -46,7 +47,13 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
 @media (max-width: 767px) {
   .plan-scroll { overflow-y: auto; padding-inline-end: 10px !important; scrollbar-width: thin; scrollbar-color: #D41514 transparent;
     -webkit-mask-image: linear-gradient(#000 86%, transparent 100%); mask-image: linear-gradient(#000 86%, transparent 100%); }
-  .plan-scroll::-webkit-scrollbar { width: 4px }
-  .plan-scroll::-webkit-scrollbar-thumb { background: #D41514; border-radius: 4px }
+  .plan-scroll.is-all { -webkit-mask-image: none; mask-image: none; overflow: visible; padding-inline-end: 0 !important }
+  .plan-scroll button { padding: 9px 12px; margin-bottom: 7px; border-radius: 11px; line-height: 1.2 }
+  .plan-scroll button b { font-size: 14.5px }
+  .plan-scroll button .text-xs { font-size: 11px }
+  .plan-scroll.is-all button { padding: 4px 12px; margin-bottom: 5px; border-radius: 9px }
+  .plan-scroll.is-all button b { font-size: 13.5px; line-height: 1.15 }
+  .plan-scroll.is-all button .text-xs { font-size: 10px }
+  .plan-scroll.is-all button > span:last-child { transform: scale(.85) }
 }
 </style>

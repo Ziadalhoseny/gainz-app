@@ -1,4 +1,6 @@
 export const AR: Record<string, string> = {
+  'Opens with 3 empty days': 'بتفتح بـ 3 أيام فاضية',
+  '9 presets · all day counts': '9 أنظمة جاهزة · كل عدد أيام',
   'Muscles worked': 'العضلات المشتغلة',
   'Secondary': 'الثانوية',
   'Primary': 'الأساسية',

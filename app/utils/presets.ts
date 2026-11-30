@@ -9,5 +9,5 @@ export const PRESETS: Preset[] = [
   { id: 'phul', name: 'PHUL', days: 4, sub: '4 days: power + hypertrophy, upper / lower', layout: [D('Upper power', ['Chest', 'Back', 'Shoulders']), D('Lower power', ['Quads', 'Hamstrings']), D('Upper hypertrophy', ['Chest', 'Back', 'Biceps', 'Triceps']), D('Lower hypertrophy', ['Quads', 'Glutes', 'Calves'])] },
   { id: 'push_pull', name: 'Push / Pull', days: 2, sub: '2 days a week', layout: [D('Push', ['Chest', 'Shoulders', 'Triceps', 'Quads']), D('Pull', ['Back', 'Biceps', 'Hamstrings'])] },
   { id: 'five_by_five', name: '5×5', days: 3, sub: '3 days a week', layout: [D('Workout A', ['Quads', 'Chest', 'Back']), D('Workout B', ['Quads', 'Shoulders', 'Back']), D('Workout A', ['Quads', 'Chest', 'Back'])] },
-  { id: 'custom', name: 'Mix (custom)', days: 3, sub: '3 days, you fill them', layout: [D('Day 1', []), D('Day 2', []), D('Day 3', [])] }
+  { id: 'custom', name: 'Mix (custom)', days: 3, sub: 'Opens with 3 empty days', layout: [D('Day 1', []), D('Day 2', []), D('Day 3', [])] }
 ]
