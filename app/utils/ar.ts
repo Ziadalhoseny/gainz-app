@@ -1,4 +1,9 @@
 export const AR: Record<string, string> = {
+  'Check your connection. Your logged sets are saved on this device.': 'اتأكد من الاتصال. المجموعات اللي سجلتها محفوظة على جهازك.',
+  'Reload GIF': 'حمّل الصورة تاني',
+  'The GIF failed to load': 'الصورة المتحركة ماتحملتش',
+  'GIF unavailable': 'الصورة المتحركة مش متاحة',
+  'Something went wrong': 'حصلت مشكلة',
   'muscles': 'عضلات',
   'About': 'عن التطبيق',
   'Nov 30, 2026': '30 نوفمبر 2026',

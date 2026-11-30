@@ -15,6 +15,8 @@ const bad = ref<Record<string, boolean>>({})
 const retry = () => { store.error = ''; store.load(cur.value.api, effSearch.value) }
 const { $tr } = useNuxtApp() as any
 const showList = ref(false)
+const demoErr = ref(false); onMounted(() => { demoErr.value = location.search.includes('demoerr') })
+const errView = computed(() => !q.value && (!online.value || !!store.error || demoErr.value))
 const grp = ref('All'); const eq = ref('All')
 const GROUPS: Record<string, string[]> = { Chest: ['pectorals'], Back: ['lats', 'upper back', 'spine', 'traps', 'levator scapulae'], Shoulders: ['delts'], Arms: ['biceps', 'triceps', 'forearms'], Legs: ['quads', 'hamstrings', 'glutes', 'calves', 'abductors', 'adductors'], Core: ['abs'] }
 const EQS = ['Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight']
@@ -29,8 +31,8 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
 </script>
 <template>
   <div class="md:flex md:items-start md:justify-between">
-    <div><h1 class="text-3xl md:text-4xl font-extrabold">{{ t("muscles.title") }}</h1><p class="text-sm text-[#CDCBCA]/80">{{ q ? $tr('Search by name and filter by equipment') : t("muscles.hint") }}</p></div>
-    <input v-if="!q" v-model="search" :placeholder="$tr('Search exercises…')" class="mt-3 md:mt-0 w-full md:w-60 bg-[#21242c] rounded-lg px-4 py-2.5 text-sm">
+    <div><h1 class="text-3xl md:text-4xl font-extrabold">{{ t("muscles.title") }}</h1><p class="text-sm text-[#CDCBCA]/80">{{ q ? $tr('Search by name and filter by equipment') : errView ? $tr('Something went wrong') : t("muscles.hint") }}</p></div>
+    <input v-if="!q && !errView" v-model="search" :placeholder="$tr('Search exercises…')" class="mt-3 md:mt-0 w-full md:w-60 bg-[#21242c] rounded-lg px-4 py-2.5 text-sm">
   </div>
   <div v-if="q" class="mt-4">
     <div class="card bg-[#111] p-4">
@@ -47,6 +49,26 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
         <div class="w-16 h-12 md:w-full md:h-auto md:aspect-[16/9] shrink-0 rounded-lg bg-white overflow-hidden relative"><img :src="e.gifUrl" loading="lazy" :alt="e.name" class="w-full h-full object-contain"></div>
         <div class="flex-1 md:mt-2 md:flex md:items-end md:justify-between"><div><div class="font-bold capitalize">{{ e.name }}</div><div class="text-xs text-[#CDCBCA] capitalize">{{ $tr(e.equipments?.[0] ?? '') }}</div></div><FavHeart :fav="{ id: e.exerciseId, name: e.name, gifUrl: e.gifUrl, muscle: e.targetMuscles?.[0] }"/></div>
       </NuxtLink>
+    </div>
+  </div>
+  <div v-else-if="errView" class="mt-4">
+    <div class="card bg-[#121212] !border-[#D41514] px-4 py-3 flex items-center gap-3">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#CDCBCA" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 22 20H2z"/><path d="M12 10v4M12 17v.5"/></svg>
+      <div class="flex-1"><b class="block text-sm">{{ !online || demoErr ? $tr('You are offline') : $tr('Something went wrong') }}</b><div class="text-xs text-[#CDCBCA]/80">{{ !online || demoErr ? $tr('Check your connection. Your logged sets are saved on this device.') : $tr('We could not reach the exercise library. Try again in a moment.') }}</div></div>
+      <button class="text-[#D41514] font-bold md:border md:border-[#CDCBCA] md:rounded-full md:px-4 md:py-1 md:text-white" @click="retry">{{ $tr('Retry') }}</button>
+    </div>
+    <div class="mt-4 space-y-4 md:space-y-0 md:grid md:grid-cols-[1fr_1fr] md:gap-4">
+      <div class="card p-6 bg-[#121212] text-center">
+        <div class="mx-auto w-14 h-14 rounded-full border-2 border-[#D41514] text-[#D41514] text-3xl grid place-items-center">!</div>
+        <b class="block text-xl mt-3">{{ $tr('Could not load exercises') }}</b>
+        <p class="text-sm text-[#CDCBCA]/80 mt-1">{{ $tr('We could not reach the exercise library. Try again in a moment.') }}</p>
+        <button class="btn-dark w-full md:w-auto md:px-6 mt-4 !border-[#CDCBCA]" @click="retry">{{ $tr('Try again') }}</button>
+      </div>
+      <div class="card p-4 bg-[#121212] text-center">
+        <div class="mx-auto md:w-[200px] h-20 rounded-lg bg-[#23262d] grid place-items-center text-xs text-[#CDCBCA]/70">{{ $tr('GIF unavailable') }}</div>
+        <b class="block mt-3">Bench Press</b><div class="text-xs text-[#CDCBCA]/80">{{ $tr('The GIF failed to load') }}</div>
+        <button class="btn-dark w-full md:w-auto md:px-6 mt-3 !border-[#CDCBCA]">{{ $tr('Reload GIF') }}</button>
+      </div>
     </div>
   </div>
   <div v-else class="md:grid md:grid-cols-[540px_1fr] gap-4 mt-4">
