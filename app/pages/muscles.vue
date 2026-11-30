@@ -15,14 +15,18 @@ const label = (k: string) => k.charAt(0).toUpperCase() + k.slice(1)
     <div><h1 class="text-3xl font-bold">{{ t("muscles.title") }}</h1><p class="text-sm text-[#CDCBCA]">{{ t("muscles.hint") }}</p></div>
     <input v-model="search" placeholder="Search exercises…" class="hidden md:block bg-[#222] rounded-lg px-4 py-2 text-sm w-60">
   </div>
-  <div class="md:grid md:grid-cols-[320px_1fr] gap-4 mt-4">
-    <div class="relative card md:aspect-[680/540] aspect-[680/540] bg-transparent md:bg-[#141414]">
-      <img src="/img/bodymap.png" alt="Front and back" class="w-full h-full object-contain select-none">
-      <template v-for="m in MUSCLES" :key="m.key">
-        <button v-for="(zn, i) in m.zones" :key="m.key + i" :aria-label="label(m.key)"
-          class="absolute rounded-[50%] transition" :class="sel === m.key ? 'bg-[#ff2a28]/60 blur-[7px] pointer-events-auto' : 'hover:bg-[#D41514]/25'"
-          :style="{ left: zn.x + '%', top: zn.y + '%', width: zn.w + '%', height: zn.h + '%' }" @click="sel = m.key" />
-      </template>
+  <div class="md:grid md:grid-cols-[360px_1fr] gap-4 mt-4">
+    <div class="card p-2 bg-[#141414] grid grid-cols-2 gap-1 self-start">
+      <div v-for="f in (['front', 'back'] as const)" :key="f" class="relative aspect-[848/1264]">
+        <img :src="`/img/char_${f}.png`" :alt="f + ' view'" class="w-full h-full select-none">
+        <template v-for="m in MUSCLES" :key="m.key">
+          <template v-for="(zn, i) in m.zones" :key="m.key + i">
+            <button v-if="zn.f === f" :aria-label="label(m.key)" class="absolute rounded-[50%] transition"
+              :class="sel === m.key ? 'bg-[#ff2a28]/60 blur-[9px]' : 'hover:bg-[#D41514]/25'"
+              :style="{ left: zn.x + '%', top: zn.y + '%', width: zn.w + '%', height: zn.h + '%' }" @click="sel = m.key" />
+          </template>
+        </template>
+      </div>
     </div>
     <div>
       <div class="flex flex-wrap gap-2 mt-4 md:mt-0">
