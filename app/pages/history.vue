@@ -12,7 +12,8 @@ function saveEdit(i: number, j: number) { ses.editSet(i, j, Math.max(0, Number(k
 function del(i: number, j: number) { ses.deleteSet(i, j); open.value = '' }
 const dayOf = (m?: string) => /pect|delt|tric/.test(m || '') ? 'Push day' : /lat|trap|spine|bicep|back/.test(m || '') ? 'Pull day' : /quad|ham|glute|calf|abduct|adduct/.test(m || '') ? 'Legs day' : ''
 const cur = computed(() => { if (!open.value) return null; const [i, j] = open.value.split(':').map(Number); const h = ses.history[i!]; return h ? { i: i!, j: j!, h } : null })
-const d = (iso: string) => new Date(iso).toLocaleDateString('en', { month: 'short', day: 'numeric' })
+const { locale } = useI18n()
+const d = (iso: string) => new Date(iso).toLocaleDateString(locale.value === 'ar' ? 'ar-EG' : 'en', { month: 'short', day: 'numeric' })
 </script>
 <template>
   <div class="md:flex md:items-start md:justify-between">
