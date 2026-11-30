@@ -1,0 +1,2 @@
+<template><h1 class="text-3xl font-bold">Privacy policy</h1>
+<div class="card bg-black p-4 mt-4 max-w-lg text-sm space-y-2"><p class="text-[#D41514]">Placeholder text. Not final legal wording.</p><p>GainZ stores your account email, plans and workout logs so you can see your progress. Exercise content is cached from ExerciseDB / AscendAPI.</p><p>Privacy contact: <a class="underline" href="mailto:ziadalhoseny7@gmail.com">ziadalhoseny7@gmail.com</a></p></div></template>

@@ -27,7 +27,7 @@ function save() { saved.value = ses.finish(id, ex.value.name) }
         <input v-model.number="r.reps" type="number" min="0" inputmode="numeric" class="w-16 bg-[#222] rounded px-2 py-2" aria-label="reps"><span class="text-xs">reps</span>
         <button class="ms-auto w-8 h-8 rounded-full border" :class="r.done ? 'bg-[#D41514] border-[#D41514]' : 'border-[#555]'" :aria-label="'Done set ' + (i + 1)" @click="r.done = !r.done">✓</button>
       </div>
-      <div class="flex gap-2 mt-4"><button class="btn-dark" @click="ses.addSet(id)">+ Set</button><button class="btn-red" @click="save">Save</button></div>
+      <div class="mt-3"><RestTimer /></div><div class="flex gap-2 mt-4"><button class="btn-dark" @click="ses.addSet(id)">+ Set</button><button class="btn-red" @click="save">Save</button></div>
       <p v-if="saved" class="text-sm mt-2 text-[#CDCBCA]">Saved. See it in Progress.</p>
     </div>
   </div>

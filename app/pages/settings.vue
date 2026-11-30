@@ -14,6 +14,6 @@ function exportData() { const b = new Blob([JSON.stringify(ses.history, null, 2)
     <button v-if="a.user" class="btn-dark w-full" @click="a.out()">Sign out</button>
     <template v-if="a.user"><button class="text-[#D41514] text-sm" @click="del = !del">Delete account</button>
       <div v-if="del" class="space-y-2"><p class="text-xs text-[#CDCBCA]">Type DELETE to permanently remove your account.</p><input v-model="confirm" class="w-full bg-[#222] rounded px-3 py-2"><button class="btn-red w-full" :disabled="confirm !== 'DELETE'" :class="confirm !== 'DELETE' && 'opacity-40'" @click="a.remove()">Delete forever</button></div></template>
-    <p class="text-xs text-[#CDCBCA]">Exercise data by ExerciseDB / AscendAPI (non-commercial)</p>
+    <NuxtLink to="/about" class="text-xs text-[#CDCBCA] underline">About · Terms · Privacy</NuxtLink>
   </div>
 </template>
