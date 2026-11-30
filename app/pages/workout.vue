@@ -1,0 +1,12 @@
+<script setup lang="ts">
+const plan = usePlan(); const ses = useSession(); onMounted(() => ses.load())
+const today = computed(() => plan.days[0])
+</script>
+<template>
+  <h1 class="text-3xl font-bold">Workout</h1>
+  <p class="text-sm text-[#CDCBCA]">Today: {{ today?.name }} · {{ today?.muscles.join(' · ') }}</p>
+  <NuxtLink to="/muscles" class="btn-red inline-block mt-4">Pick an exercise to log</NuxtLink>
+  <h2 class="font-bold mt-8">History</h2>
+  <p v-if="!ses.history.length" class="text-[#CDCBCA] text-sm mt-2">Nothing logged yet.</p>
+  <div v-for="(h, i) in [...ses.history].reverse()" :key="i" class="card p-3 bg-black mt-2 text-sm"><b class="capitalize">{{ h.name }}</b> · {{ new Date(h.date).toLocaleDateString() }} · {{ h.sets.map(s => `${s.kg}×${s.reps}`).join(', ') }}</div>
+</template>

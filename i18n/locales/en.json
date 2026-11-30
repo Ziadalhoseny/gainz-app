@@ -1,0 +1,45 @@
+{
+ "nav": {
+  "home": "Home",
+  "muscles": "Muscles",
+  "plan": "Plan",
+  "buildPlan": "Build plan",
+  "workout": "Workout",
+  "progress": "Progress",
+  "settings": "Settings"
+ },
+ "home": {
+  "title": "Train in your own way.",
+  "sub": "Pick your split, log every set and watch your weights climb. No excuses, just reps. Progress is yours.",
+  "start": "Start workout"
+ },
+ "credit": "Exercise data by ExerciseDB / AscendAPI (non-commercial)",
+ "muscles": {
+  "title": "Muscles",
+  "hint": "Tap a muscle to see its exercises",
+  "search": "Search exercises…"
+ },
+ "plan": {
+  "title": "Build your plan",
+  "next": "Next: pick exercises",
+  "system": "Training system"
+ },
+ "progress": {
+  "title": "Progress",
+  "empty": "No sessions yet. Log a set from any exercise and your best lifts show up here."
+ },
+ "settings": {
+  "title": "Settings",
+  "language": "Language",
+  "units": "Units",
+  "export": "Export my data",
+  "signout": "Sign out",
+  "delete": "Delete account"
+ },
+ "auth": {
+  "signin": "Sign in",
+  "create": "Create account",
+  "forgot": "Forgot password?",
+  "google": "Continue with Google"
+ }
+}

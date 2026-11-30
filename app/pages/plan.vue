@@ -1,0 +1,43 @@
+<script setup lang="ts">
+import { PRESETS } from '~/utils/presets'
+import { MUSCLES } from '~/utils/muscles'
+const plan = usePlan()
+const adding = ref<number | null>(null)
+const cap = (s: string) => s
+const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.key.slice(1)).filter(m => !plan.days[i]!.muscles.includes(m))
+</script>
+<template>
+  <div class="flex items-start justify-between">
+    <div><div class="text-xs text-[#CDCBCA]">Step 3 of 4</div><h1 class="text-3xl font-bold">Build your plan</h1></div>
+    <NuxtLink to="/muscles" class="btn-dark hidden md:block">Next: pick exercises</NuxtLink>
+  </div>
+  <div class="h-1 bg-[#333] rounded mt-2"><div class="h-1 bg-[#D41514] rounded w-3/4"/></div>
+  <div class="flex gap-2 mt-4">
+    <button v-for="p in ['day', 'week', 'month']" :key="p" class="rounded-full px-4 py-1.5 text-sm border border-[#333] capitalize" :class="plan.period === p ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]'" @click="plan.period = p as any">{{ p }}</button>
+  </div>
+  <div class="md:grid md:grid-cols-2 gap-4 mt-4">
+    <div class="card p-4 bg-black max-h-[420px] overflow-y-auto">
+      <div class="flex justify-between mb-3"><b>Training system</b><span class="text-xs text-[#CDCBCA]">9 options · scroll</span></div>
+      <button v-for="p in PRESETS" :key="p.id" class="w-full text-start rounded-xl p-3 mb-2 border flex justify-between items-center" :class="plan.split === p.id ? 'border-[#D41514] bg-[#1a0a0a]' : 'border-[#262626]'" @click="plan.setSplit(p.id)">
+        <span><b class="block">{{ p.name }}</b><span class="text-xs text-[#CDCBCA]">{{ p.sub }}</span></span>
+        <span class="w-4 h-4 rounded-full border border-[#888] grid place-items-center"><span v-if="plan.split === p.id" class="w-2 h-2 rounded-full bg-[#D41514]"/></span>
+      </button>
+    </div>
+    <div class="mt-4 md:mt-0 space-y-3">
+      <div v-for="(d, i) in plan.days" :key="i" class="card p-4 bg-black">
+        <b>Day {{ i + 1 }} · {{ d.name }}</b>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button v-for="m in d.muscles" :key="m" class="bg-[#D41514] rounded-full px-3 py-1 text-sm font-semibold" :aria-label="'Remove ' + m" @click="plan.removeMuscle(i, m)">{{ m }}</button>
+          <button class="rounded-full px-3 py-1 text-sm border border-[#444]" @click="adding = adding === i ? null : i">+ Add</button>
+        </div>
+        <div v-if="adding === i" class="flex flex-wrap gap-2 mt-2">
+          <button v-for="m in free(i)" :key="m" class="rounded-full px-3 py-1 text-xs border border-[#444]" @click="plan.addMuscle(i, m)">{{ m }}</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 text-sm"><span class="text-[#CDCBCA]">Days</span>
+        <button class="btn-dark !py-1 !px-3" @click="plan.setCount(plan.days.length - 1)">−</button><b>{{ plan.days.length }}</b>
+        <button class="btn-dark !py-1 !px-3" @click="plan.setCount(plan.days.length + 1)">+</button></div>
+    </div>
+  </div>
+  <NuxtLink to="/muscles" class="btn-dark md:hidden block text-center mt-4">Next: pick exercises</NuxtLink>
+</template>

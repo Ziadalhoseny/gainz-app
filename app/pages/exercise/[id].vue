@@ -1,0 +1,35 @@
+<script setup lang="ts">
+const route = useRoute(); const id = route.params.id as string
+const ses = useSession(); onMounted(() => ses.load())
+const { data, error } = await useFetch<any>(`/api/exercises/${id}`)
+const ex = computed(() => data.value?.data)
+const rows = computed(() => ex.value ? ses.rows(id) : [])
+const saved = ref(false)
+function save() { saved.value = ses.finish(id, ex.value.name) }
+</script>
+<template>
+  <NuxtLink to="/muscles" class="text-sm text-[#CDCBCA]">‹ Muscles</NuxtLink>
+  <p v-if="error" class="mt-4 text-[#D41514]">Couldn't load this exercise.</p>
+  <div v-else-if="ex" class="md:grid md:grid-cols-2 gap-4 mt-3">
+    <div>
+      <h1 class="text-2xl font-bold capitalize">{{ ex.name }}</h1>
+      <div class="text-sm text-[#CDCBCA] capitalize">{{ ex.targetMuscles?.join(', ') }} · {{ ex.equipments?.join(', ') }}</div>
+      <img :src="ex.gifUrl" :alt="ex.name" class="mt-3 rounded-xl bg-white w-full max-w-sm">
+      <ol class="mt-4 space-y-2 text-sm text-[#CDCBCA] list-decimal ps-5"><li v-for="(s, i) in ex.instructions" :key="i">{{ s.replace(/^Step:\d+\s*/, '') }}</li></ol>
+      <p class="mt-4 text-xs text-[#CDCBCA]">Exercise data by ExerciseDB / AscendAPI (non-commercial)</p>
+    </div>
+    <div class="card p-4 bg-black mt-4 md:mt-0 self-start">
+      <b>Log sets</b>
+      <div v-if="ses.last(id)" class="text-xs text-[#CDCBCA] mt-1">Last: {{ ses.last(id)!.sets[0]?.kg }} kg × {{ ses.last(id)!.sets[0]?.reps }} · Best {{ ses.best(id) }} kg</div>
+      <div v-for="(r, i) in rows" :key="i" class="flex items-center gap-2 mt-3">
+        <span class="w-6 text-sm text-[#CDCBCA]">{{ i + 1 }}</span>
+        <input v-model.number="r.kg" type="number" min="0" step="0.5" inputmode="decimal" class="w-20 bg-[#222] rounded px-2 py-2" aria-label="kg"><span class="text-xs">kg</span>
+        <input v-model.number="r.reps" type="number" min="0" inputmode="numeric" class="w-16 bg-[#222] rounded px-2 py-2" aria-label="reps"><span class="text-xs">reps</span>
+        <button class="ms-auto w-8 h-8 rounded-full border" :class="r.done ? 'bg-[#D41514] border-[#D41514]' : 'border-[#555]'" :aria-label="'Done set ' + (i + 1)" @click="r.done = !r.done">✓</button>
+      </div>
+      <div class="flex gap-2 mt-4"><button class="btn-dark" @click="ses.addSet(id)">+ Set</button><button class="btn-red" @click="save">Save</button></div>
+      <p v-if="saved" class="text-sm mt-2 text-[#CDCBCA]">Saved. See it in Progress.</p>
+    </div>
+  </div>
+  <p v-else class="mt-4 text-[#CDCBCA]">Loading…</p>
+</template>
