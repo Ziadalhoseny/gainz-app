@@ -16,7 +16,7 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
     <button v-for="p in ['day', 'week', 'month']" :key="p" class="rounded-full px-4 py-1.5 text-sm border border-[#333] capitalize" :class="plan.period === p ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]'" @click="plan.period = p as any">{{ $tr(p.charAt(0).toUpperCase() + p.slice(1)) }}</button>
   </div>
   <div class="md:grid md:grid-cols-2 gap-4 mt-4">
-    <div class="card p-4 bg-black max-h-[420px] max-md:max-h-[36svh] overflow-y-auto max-md:!border-0 max-md:!p-0">
+    <div class="card p-4 bg-black max-h-[420px] max-md:h-[19.5rem] max-md:max-h-none plan-scroll overflow-y-auto max-md:!border-0 max-md:!p-0">
       <div class="flex justify-between mb-3 max-md:hidden"><b>{{ $tr('Training system') }}</b><span class="text-xs text-[#CDCBCA]">{{ $tr('9 options · scroll') }}</span></div>
       <button v-for="p in PRESETS" :key="p.id" class="w-full text-start rounded-xl p-3 mb-2 border flex justify-between items-center" :class="plan.split === p.id ? 'border-[#D41514] bg-[#140505]' : 'border-[#262626] bg-black'" @click="plan.setSplit(p.id)">
         <span><b class="block">{{ $tr(p.name) }}</b><span class="text-xs text-[#CDCBCA]">{{ $tr(p.sub) }}</span></span>
@@ -25,10 +25,10 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
     </div>
     <div class="mt-4 md:mt-0 space-y-3">
       <div v-for="(d, i) in plan.days" :key="i" class="card p-4 bg-black max-md:!bg-transparent max-md:!border-0 max-md:!p-0 max-md:!shadow-none" :class="i > 0 ? 'max-md:hidden' : ''">
-        <b>{{ $tr('Day') }} {{ i + 1 }} · {{ $tr(d.name) }}</b>
+        <b>{{ $tr('Day') }} {{ i + 1 }} · {{ $tr(d.name) }}<span class="md:hidden">&nbsp;{{ $tr('muscles') }}</span></b>
         <div class="flex flex-wrap gap-2 mt-3">
           <button v-for="m in d.muscles" :key="m" class="bg-[#D41514] rounded-full px-3 py-1 text-sm font-semibold" :aria-label="$tr('Remove') + ' ' + $tr(m)" @click="plan.removeMuscle(i, m)">{{ $tr(m) }}</button>
-          <button class="rounded-full px-3 py-1 text-sm border border-[#444]" @click="adding = adding === i ? null : i">{{ $tr('+ Add') }}</button>
+          <button class="max-md:hidden rounded-full px-3 py-1 text-sm border border-[#444]" @click="adding = adding === i ? null : i">{{ $tr('+ Add') }}</button>
         </div>
         <div v-if="adding === i" class="flex flex-wrap gap-2 mt-2">
           <button v-for="m in free(i)" :key="m" class="rounded-full px-3 py-1 text-xs border border-[#444]" @click="plan.addMuscle(i, m)">{{ $tr(m) }}</button>
@@ -39,5 +39,14 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
         <button class="btn-dark !py-1 !px-3" @click="plan.setCount(plan.days.length + 1)">+</button></div>
     </div>
   </div>
-  <NuxtLink to="/plan-exercises" class="btn-dark md:hidden block text-center mt-4">{{ $tr('Next: pick exercises') }}</NuxtLink>
+  <NuxtLink to="/plan-exercises" class="btn-dark md:hidden block text-center mt-5 !py-4">{{ $tr('Next: pick exercises') }}</NuxtLink>
 </template>
+
+<style scoped>
+@media (max-width: 767px) {
+  .plan-scroll { overflow-y: auto; padding-inline-end: 10px !important; scrollbar-width: thin; scrollbar-color: #D41514 transparent;
+    -webkit-mask-image: linear-gradient(#000 86%, transparent 100%); mask-image: linear-gradient(#000 86%, transparent 100%); }
+  .plan-scroll::-webkit-scrollbar { width: 4px }
+  .plan-scroll::-webkit-scrollbar-thumb { background: #D41514; border-radius: 4px }
+}
+</style>
