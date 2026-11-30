@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { accountStorage } from '~/utils/accountStorage'
+
 const { $tr } = useNuxtApp() as any
 const ses = useSession(); const favs = useFavs(); const plan = usePlan()
 onMounted(() => { ses.load(); favs.load() })
 const fmt = ref<'json' | 'csv'>('json'); const last = ref('')
-const prof = computed(() => { if (!import.meta.client) return {} as any; try { return JSON.parse(localStorage.getItem('gainz_profile') || '{}') } catch { return {} } })
+const prof = computed(() => { if (!import.meta.client) return {} as any; try { return JSON.parse(accountStorage.getItem('gainz_profile') || '{}') } catch { return {} } })
 const rows = computed(() => [
   { k: 'Workout history', v: ses.history.length + ' ' + $tr('workouts') },
   { k: 'Plans', v: plan.days.length + ' ' + $tr('plans') },

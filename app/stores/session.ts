@@ -1,3 +1,4 @@
+import { accountStorage } from '~/utils/accountStorage'
 import { defineStore } from 'pinia'
 export interface SetRow { kg: number; reps: number; done: boolean }
 export interface LogEntry { date: string; exerciseId: string; name: string; muscle?: string; sets: SetRow[] }
@@ -9,8 +10,8 @@ export const useSession = defineStore('session', {
     best: (s) => (id: string) => Math.max(0, ...s.history.filter(h => h.exerciseId === id).flatMap(h => h.sets.filter(x => x.done).map(x => x.kg)))
   },
   actions: {
-    load() { if (import.meta.client) { try { this.history = JSON.parse(localStorage.getItem(KEY) || '[]') } catch { this.history = [] } } },
-    persist() { if (import.meta.client) localStorage.setItem(KEY, JSON.stringify(this.history)) },
+    load() { if (import.meta.client) { try { this.history = JSON.parse(accountStorage.getItem(KEY) || '[]') } catch { this.history = [] } } },
+    persist() { if (import.meta.client) accountStorage.setItem(KEY, JSON.stringify(this.history)) },
     rows(id: string) { const l = this.last(id); return this.draft[id] ??= (l ? l.sets.map(s => ({ kg: s.kg, reps: s.reps, done: false })) : [{ kg: 0, reps: 8, done: false }]) },
     addSet(id: string) { const r = this.rows(id); const p = r[r.length - 1]; r.push({ kg: p?.kg ?? 0, reps: p?.reps ?? 8, done: false }) },
     editSet(ei: number, si: number, kg: number, reps: number) { const s = this.history[ei]?.sets[si]; if (s) { s.kg = kg; s.reps = reps; this.persist() } },

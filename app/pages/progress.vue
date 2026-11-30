@@ -40,7 +40,7 @@ const pts = (id: string) => ses.history.filter(h => h.exerciseId === id).map(h =
       <div class="mt-4 md:mt-0 md:card md:bg-[#121212] md:p-4">
         <b>{{ $tr('History') }}</b>
         <div v-for="(h, i) in entries.slice(0, 4)" :key="i" class="flex justify-between items-center rounded-full md:rounded-lg bg-black md:bg-[#23262d] border border-[#222] md:border-0 px-4 py-3 mt-2 text-sm"><span>{{ fd(h.date) }}</span><b>{{ h.sets.length }} × {{ h.sets[0]?.reps }} · {{ Math.max(...h.sets.map(x => x.kg)) }} {{ $tr('kg') }}</b></div>
-        <NuxtLink to="/history" class="inline-block mt-3 text-sm underline text-[#CDCBCA]">{{ $tr('Workout history ›') }}</NuxtLink>
+        <NuxtLink to="/history" class="btn-dark inline-block mt-4 border border-[#CDCBCA]/60 text-sm">{{ $tr('Workout history ›') }}</NuxtLink>
       </div>
     </div>
   </template>

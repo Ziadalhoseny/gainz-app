@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { accountStorage } from '~/utils/accountStorage'
+
 definePageMeta({ layout: false })
 const goals = ['Build muscle', 'Lose fat', 'Stay fit', 'Get stronger']
 const goal = ref('Build muscle'); const h = ref<number | null>(178); const w = ref<number | null>(75)
-function done() { if (import.meta.client) localStorage.setItem('gainz_profile', JSON.stringify({ goal: goal.value, height: h.value, weight: w.value })); navigateTo('/') }
+function done() { if (import.meta.client) accountStorage.setItem('gainz_profile', JSON.stringify({ goal: goal.value, height: h.value, weight: w.value })); navigateTo('/') }
 </script>
 <template>
   <div class="min-h-screen hero-grad md:grid md:place-items-center md:p-4">

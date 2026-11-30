@@ -1,17 +1,19 @@
 <script setup lang="ts">
+import { accountStorage } from '~/utils/accountStorage'
+
 const a = useAuth(); const { locale, setLocale } = useI18n()
 const prof = reactive({ name: 'Ahmed', goal: 'Build muscle', height: 178 as number | null, weight: 75 as number | null, age: null as number | null })
 const prefs = reactive({ rest: 90, reminders: true, gifs: true })
 const goals = ['Build muscle', 'Lose fat', 'Stay fit', 'Get stronger']; const rests = [60, 90, 120, 180]
 const delOpen = ref(false); const confirm = ref(''); const saved = ref(false); const resetSent = ref(false); const editName = ref(false)
 onMounted(() => {
-  try { Object.assign(prof, JSON.parse(localStorage.getItem('gainz_profile') || '{}')) } catch {}
-  try { Object.assign(prefs, JSON.parse(localStorage.getItem('gainz_prefs') || '{}')) } catch {}
+  try { Object.assign(prof, JSON.parse(accountStorage.getItem('gainz_profile') || '{}')) } catch {}
+  try { Object.assign(prefs, JSON.parse(accountStorage.getItem('gainz_prefs') || '{}')) } catch {}
 })
 const email = computed(() => a.user?.email || '')
 const cycleGoal = () => { prof.goal = goals[(goals.indexOf(prof.goal) + 1) % goals.length]! }
 const cycleRest = () => { prefs.rest = rests[(rests.indexOf(prefs.rest) + 1) % rests.length]! }
-function save() { localStorage.setItem('gainz_profile', JSON.stringify(prof)); localStorage.setItem('gainz_prefs', JSON.stringify(prefs)); saved.value = true; setTimeout(() => saved.value = false, 2000) }
+function save() { accountStorage.setItem('gainz_profile', JSON.stringify(prof)); accountStorage.setItem('gainz_prefs', JSON.stringify(prefs)); saved.value = true; setTimeout(() => saved.value = false, 2000) }
 async function pw() { if (email.value && await a.reset(email.value)) resetSent.value = true }
 function closeDel() { delOpen.value = false; confirm.value = '' }
 </script>

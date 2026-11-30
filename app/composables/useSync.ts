@@ -1,3 +1,4 @@
+import { accountStorage } from '~/utils/accountStorage'
 import { doc, setDoc, getDoc, deleteDoc } from 'firebase/firestore'
 // Saves plan, history and favourites to users/{uid}/data/state when signed in. No-op in local mode.
 // Failures (offline, rules not live yet) are swallowed: local storage stays the source of truth.
@@ -32,6 +33,7 @@ export function useSync() {
     const r = ref_(); if (!r) return false
     try {
       const s = await getDoc(r); if (!s.exists()) return true
+      if (r.path !== ref_()?.path) return false // account changed during request
       const d = s.data()
       const cp = cleanPlan(d.plan); if (cp) { usePlan().$patch(cp); usePlan().save() }
       const ses = useSession()
@@ -44,7 +46,7 @@ export function useSync() {
       if (Array.isArray(d.favs)) {
         const fv = useFavs(); const ids = new Set(fv.list.map(f => f.id))
         fv.list = [...fv.list, ...cleanFavs(d.favs).filter((f: any) => !ids.has(f.id))]
-        if (import.meta.client) localStorage.setItem('gainz_favs_v1', JSON.stringify(fv.list))
+        if (import.meta.client) accountStorage.setItem('gainz_favs_v1', JSON.stringify(fv.list))
       }
       return true
     } catch { return false }
