@@ -9,7 +9,7 @@ function done() { if (import.meta.client) localStorage.setItem('gainz_profile', 
     <div class="p-5 md:p-7 md:w-[620px] md:rounded-2xl md:bg-[#131111] md:border md:border-[#2a2222] md:shadow-[0_10px_40px_rgba(0,0,0,.5)]">
       <div class="text-xs text-[#CDCBCA]/80 hidden md:block">{{ $tr('Step 1 of 3') }}</div>
       <div class="h-1 rounded-full bg-[#23252d] mt-2 md:mt-1.5 overflow-hidden"><div class="h-full w-1/3 bg-[#D41514] rounded-full"/></div>
-      <div class="mt-5"><BrandMark/></div>
+      <div dir="ltr" class="mt-5"><BrandMark/></div>
       <div class="text-sm text-[#CDCBCA]/80 mt-4 md:hidden">{{ $tr('Step 1 of 3') }}</div>
       <h1 class="text-[28px] md:text-[26px] font-extrabold leading-tight mt-1 md:mt-3">{{ $tr('Welcome, let us set you up') }}</h1>
       <p class="text-sm text-[#CDCBCA]/80 mt-2">{{ $tr('Three quick questions so we can build your plan.') }}</p>

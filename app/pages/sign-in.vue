@@ -13,7 +13,7 @@ async function go() {
   <div class="min-h-screen hero-grad md:flex md:items-center md:justify-center md:gap-24 md:p-8 p-5">
     <!-- brand block (sign in / create) -->
     <div v-if="mode === 'in' || mode === 'up'" class="md:max-w-sm">
-      <div class=""><BrandMark/></div>
+      <div dir="ltr" class=""><BrandMark/></div>
       <h1 class="text-[30px] md:text-[44px] font-extrabold leading-[1.08] mt-6 md:mt-5">{{ $tr('Build your plan.') }}<br>{{ $tr('Track every rep.') }}</h1>
       <p class="text-sm text-[#CDCBCA]/80 mt-3 md:max-w-[280px]">{{ $tr('Pick your split, log your weights and watch your progress.') }}</p>
     </div>
@@ -30,7 +30,7 @@ async function go() {
     </form>
     <!-- reset -->
     <form v-else-if="mode === 'reset'" class="md:rounded-2xl md:border md:border-[#2a2222] md:bg-[#131111] md:p-8 md:w-[440px]" @submit.prevent="go">
-      <div class=""><BrandMark/></div>
+      <div dir="ltr" class=""><BrandMark/></div>
       <h1 class="text-[28px] md:text-[22px] font-extrabold mt-6 md:mt-5">{{ $tr('Reset your password') }}</h1>
       <p class="text-sm text-[#CDCBCA]/80 mt-2">{{ $tr('Enter your email and we will send you a link to set a new password.') }}</p>
       <label class="block text-xs text-[#CDCBCA]/80 mt-5">{{ $tr('Email') }}<input v-model="email" type="email" required class="w-full bg-[#21242c] rounded-lg px-4 py-3 mt-1.5 text-sm text-white"></label>
@@ -40,7 +40,7 @@ async function go() {
     </form>
     <!-- sent -->
     <div v-else class="md:rounded-2xl md:border md:border-[#2a2222] md:bg-[#131111] md:p-8 md:w-[440px] md:text-center">
-      <div class="md:flex md:justify-center"><BrandMark/></div>
+      <div dir="ltr" class="md:flex md:justify-center"><BrandMark/></div>
       <div class="w-14 h-14 rounded-full border-2 border-[#D41514] grid place-items-center text-[#D41514] text-2xl mt-8 md:mt-5 md:mx-auto shadow-[0_0_14px_rgba(212,21,20,.5)]">✓</div>
       <h1 class="text-[30px] md:text-[22px] font-extrabold mt-4">{{ $tr('Check your email') }}</h1>
       <p class="text-sm text-[#CDCBCA]/80 mt-2">{{ $tr('We sent a password reset link to') }} <b class="text-white">{{ email }}</b>. {{ $tr('It expires in about an hour.') }}</p>
