@@ -1,6 +1,7 @@
 :root{--black:#080808;--grey:#CDCBCA;--red:#D41514;--card:#111;--line:#262626}
 html,body{background:var(--black);color:#fff;font-family:'Noto Sans','Segoe UI',system-ui,sans-serif}
-.hero-grad{background:linear-gradient(180deg,#3b3a3a 0%,#131313 25%,#623534 50%,#8a1c1b 75%,#ce1514 100%)}
+.hero-grad{background:linear-gradient(180deg,#3b3a3a 0%,#131313 25%,#623534 50%,#8a1c1b 75%,#ce1514 100%);background-attachment:fixed}
+@media(max-width:767px){.hero-grad{background:linear-gradient(180deg,#403d3d 15%,#484342 35%,#5d3837 50%,#782726 65%,#9a1a19 80%,#9d1010 100%);background-attachment:fixed}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px}
 .btn-dark{background:#000;border:1px solid var(--grey);border-radius:999px;padding:.7rem 1.4rem;font-weight:600}
 .btn-red{background:var(--red);border-radius:999px;padding:.7rem 1.4rem;font-weight:700}
