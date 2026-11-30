@@ -51,7 +51,7 @@ function save() { summary.value = ses.finish(id, ex.value.name, ex.value.targetM
           <p v-if="saved" class="text-sm mt-2 text-[#CDCBCA]">{{ $tr('Saved. See it in Progress.') }}</p>
       </div>
     </div>
-    <div class="mobile-how card bg-[#141010] p-4 mt-4"><b>{{ $tr('How to') }}</b><ol class="text-sm mt-2 space-y-2 text-[#CDCBCA]"><li v-for="(st, i) in ex.instructions" :key="i">{{ i + 1 }}. {{ st.replace(/^Step:\d+\s*/, '') }}</li></ol></div>
+    <div class="mobile-how card bg-[#141010] p-4 mt-4"><b>{{ $tr('How to') }}</b><ol class="text-sm mt-2 space-y-2 text-[#CDCBCA]"><li dir="auto" v-for="(st, i) in ex.instructions" :key="i">{{ i + 1 }}. {{ st.replace(/^Step:\d+\s*/, '') }}</li></ol></div>
     <p class="credit mt-4 text-xs text-[#CDCBCA]">{{ $tr('Exercise data by ExerciseDB / AscendAPI (non-commercial)') }}</p>
   </div>
   <p v-else class="mt-4 text-[#CDCBCA]">{{ $tr('Loading…') }}</p>
