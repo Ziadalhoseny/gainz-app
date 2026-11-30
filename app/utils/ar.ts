@@ -1,6 +1,7 @@
 export const AR: Record<string, string> = {
   'muscles': 'عضلات',
   'About': 'عن التطبيق',
+  'Nov 30, 2026': '30 نوفمبر 2026',
   'version': 'الإصدار',
   'GainZ helps you pick a training split, log every set and watch your weights climb.': 'GainZ بيساعدك تختار نظام تمرين وتسجل كل مجموعة وتتابع أوزانك وهي بتزيد.',
   'Credits': 'الشكر والمصادر',
