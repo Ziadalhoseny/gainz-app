@@ -11,7 +11,7 @@ const str = (v: unknown, n = 120) => typeof v === 'string' ? v.slice(0, n) : ''
 const num = (v: unknown, lo: number, hi: number) => { const x = Number(v); return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : 0 }
 // Keep only known fields with sane types and sizes, for data we write to and read from the cloud.
 export const cleanHistory = (l: any): any[] => (Array.isArray(l) ? l : []).slice(-MAX_HISTORY).filter(h => h && typeof h === 'object').map(h => ({
-  sessionId:str(h.sessionId,40),duration:num(h.duration,0,86400),note:str(h.note,500),date: str(h.date, 40), exerciseId: str(h.exerciseId, 40), name: str(h.name), muscle: str(h.muscle, 40),
+  sessionId:str(h.sessionId,40),day:str(h.day,40),duration:num(h.duration,0,86400),note:str(h.note,500),date: str(h.date, 40), exerciseId: str(h.exerciseId, 40), name: str(h.name), muscle: str(h.muscle, 40),
   sets: (Array.isArray(h.sets) ? h.sets : []).slice(0, 50).map((x: any) => ({ kg: num(x?.kg, 0, 1000), reps: num(x?.reps, 0, 1000), done: !!x?.done, warmup:!!x?.warmup }))
 })).filter(h => h.date && h.exerciseId)
 export const cleanFavs = (l: any): any[] => (Array.isArray(l) ? l : []).slice(0, MAX_FAVS).filter(f => f && str(f.id, 40)).map(f => ({ id: str(f.id, 40), name: str(f.name), gifUrl: /^https:\/\//.test(str(f.gifUrl, 300)) ? str(f.gifUrl, 300) : '', muscle: str(f.muscle, 40), equipment: str(f.equipment, 40) }))

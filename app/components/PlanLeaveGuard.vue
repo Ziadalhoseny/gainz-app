@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { usePlan } from '~/stores/plan'
 const plan=usePlan();let saved=JSON.stringify(plan.$state)
+plan.$onAction(({name,after})=>{if(name==='save')after(()=>{saved=JSON.stringify(plan.$state)})})
 const open=ref(false);let proceed:((v:boolean)=>void)|null=null
 onBeforeRouteLeave((to)=>{if(['/plan','/plan-exercises'].includes(to.path)||JSON.stringify(plan.$state)===saved)return true;open.value=true;return new Promise<boolean>(resolve=>proceed=resolve)})
 function decide(choice:'save'|'discard'|'stay') {if(choice==='save'){plan.save(false);saved=JSON.stringify(plan.$state)};if(choice==='discard'){try{plan.$patch(JSON.parse(saved))}catch{}};open.value=false;proceed?.(choice!=='stay');proceed=null}

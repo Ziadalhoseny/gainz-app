@@ -1,4 +1,3 @@
-const BASE = 'https://oss.exercisedb.dev/api/v1'
 const clean = (v: unknown, max = 60) => String(v ?? '').slice(0, max).replace(/[^\p{L}\p{N} \-_.,'()]/gu, '')
 export default defineCachedEventHandler(async (event) => {
   const q = getQuery(event)
@@ -11,16 +10,16 @@ export default defineCachedEventHandler(async (event) => {
     params.set('search', clean(q.search))
     // Search returns only id/name/GIF. Load details before muscle/equipment
     // filters are used; otherwise every non-All filter silently hides results.
-    const result: any = await $fetch(`${BASE}/exercises/search?${params}`)
+    const result: any = await exdb(`/exercises/search?${params}`)
     const summaries = Array.isArray(result.data) ? result.data : []
     const details: any[] = []
-    for (let i = 0; i < summaries.length; i += 6) {
-      details.push(...await Promise.all(summaries.slice(i, i + 6).map(async (item: any) => {
-        const detail: any = await $fetch(`${BASE}/exercises/${encodeURIComponent(item.exerciseId)}`)
+    for (let i = 0; i < summaries.length; i += 4) {
+      details.push(...await Promise.all(summaries.slice(i, i + 4).map(async (item: any) => {
+        const detail: any = await exdbDetail(item.exerciseId)
         return { ...item, ...detail.data }
       })))
     }
     return { ...result, data: details }
   }
-  return await $fetch(`${BASE}/exercises?${params}`)
+  return await exdb(`/exercises?${params}`)
 }, { maxAge: 3600, getKey: (e) => e.path })

@@ -2,7 +2,7 @@ import { usePlan } from '~/stores/plan'
 import { accountStorage } from '~/utils/accountStorage'
 import { defineStore } from 'pinia'
 export interface SetRow { kg: number; reps: number; done: boolean; warmup?: boolean }
-export interface LogEntry { date: string; exerciseId: string; name: string; muscle?: string; sets: SetRow[]; duration?: number; note?: string; sessionId?:string }
+export interface LogEntry { date: string; exerciseId: string; name: string; muscle?: string; sets: SetRow[]; duration?: number; note?: string; sessionId?:string; day?:string }
 const KEY = 'gainz_log_v1', DRAFT = 'gainz_draft_v1'
 const sane = (v: any, max: number) => Math.max(0, Math.min(max, Number(v) || 0))
 export const useSession = defineStore('session', {
@@ -30,11 +30,11 @@ export const useSession = defineStore('session', {
     deleteDraftSet(id: string, i: number) { this.rows(id).splice(i,1); this.persistDraft() },
     editSet(ei: number, si: number, kg: number, reps: number) { const s = this.history[ei]?.sets[si]; if (s) { s.kg = sane(kg,1000); s.reps = sane(reps,1000); this.persist() } },
     deleteSet(ei: number, si: number) { const e = this.history[ei]; if (!e) return; e.sets.splice(si, 1); if (!e.sets.length) this.history.splice(ei, 1); this.persist() },
-    finish(id: string, name: string, muscle?: string) {
+    finish(id: string, name: string, muscle?: string, day?: string) {
       const sets = this.draft[id] || []
       if (!sets.some(s=>s.done)) return null
       const bestBefore = this.best(id)
-      const entry: LogEntry = { sessionId:this.cycleId,date: new Date().toISOString(), exerciseId:id, name, muscle, sets:sets.map(s=>({...s,kg:sane(s.kg,1000),reps:sane(s.reps,1000)})), duration:Math.max(0,Math.round((Date.now()-(this.started[id]||Date.now()))/1000)), note:(this.notes[id]||'').slice(0,500) }
+      const entry: LogEntry = { sessionId:this.cycleId,date: new Date().toISOString(), exerciseId:id, name, muscle, day:(day||'').slice(0,40),sets:sets.filter(s=>s.done).map(s=>({...s,kg:sane(s.kg,1000),reps:sane(s.reps,1000)})), duration:Math.max(0,Math.round((Date.now()-(this.started[id]||Date.now()))/1000)), note:(this.notes[id]||'').slice(0,500) }
       this.history.push(entry); this.discard(id); this.persist()
       const working = entry.sets.filter(s=>s.done&&!s.warmup)
       const sessionEntries=this.history.filter(h=>h.sessionId===this.cycleId);const allSets=sessionEntries.flatMap(h=>h.sets.filter(s=>s.done&&!s.warmup));

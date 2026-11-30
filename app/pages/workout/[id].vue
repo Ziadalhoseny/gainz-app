@@ -3,7 +3,7 @@ import { useSession } from '~/stores/session'
 import { useToday } from '~/composables/useToday'
 import { accountStorage } from '~/utils/accountStorage'
 const route = useRoute(); const id = route.params.id as string
-const ses = useSession(); const loaded=ref(false); onMounted(() => {ses.load();resumed.value=!!ses.draft[id];loaded.value=true})
+const ses = useSession(); const loaded=ref(false); onMounted(() => {ses.load();resumed.value=!!ses.draft[id]?.some(s=>s.done);loaded.value=true})
 const { data, error } = await useExercise(id)
 const ex = computed(() => data.value?.data)
 const rows = computed(() => ex.value && loaded.value && !saved.value ? ses.rows(id) : [])
@@ -12,7 +12,7 @@ onMounted(() => { try { const prefs=JSON.parse(accountStorage.getItem('gainz_pre
 watch(() => [ses.draft,ses.notes],()=>ses.persistDraft(),{deep:true}); const setNo = ref(1); const rt = ref<any>(null)
 const {day:today}=useToday();const sequence=computed(()=>Object.values(today.value?.exercises||{}).flat());const nextId=computed(()=>{const pos=sequence.value.indexOf(id);return pos>=0?sequence.value[pos+1]:null})
 function toggle(r: any, i: number) { r.done = !r.done; if (r.done) { setNo.value = i + 1; rt.value?.start() } }
-function save() { summary.value = ses.finish(id, ex.value.name, ex.value.targetMuscles?.[0]); saved.value=!!summary.value;saveError.value=!saved.value;if(saved.value&&!nextId.value)ses.endSession();if(saved.value){rt.value?.stop();window.scrollTo({top:0,behavior:'smooth'})} }
+function save() { summary.value = ses.finish(id, ex.value.name, ex.value.targetMuscles?.[0], today.value?.name); saved.value=!!summary.value;saveError.value=!saved.value;if(saved.value&&!nextId.value)ses.endSession();if(saved.value){rt.value?.stop();window.scrollTo({top:0,behavior:'smooth'})} }
 </script>
 <template>
   <p v-if="error" class="mt-4 text-[#D41514]">{{ $tr('Couldn\'t load this exercise.') }}</p>
