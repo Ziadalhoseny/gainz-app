@@ -4,14 +4,15 @@ const { t } = useI18n()
 const store = useCatalog()
 const sel = ref((useRoute().query.m as string) || 'chest'); const search = ref('')
 const cur = computed(() => MUSCLES.find(m => m.key === sel.value)!)
-const key = computed(() => cur.value.api + '|' + search.value)
+const effSearch = computed(() => search.value || cur.value.search || '')
+const key = computed(() => cur.value.api + '|' + effSearch.value)
 const list = computed(() => store.byMuscle[key.value] || [])
 let tm: any
-watch([sel, search], () => { clearTimeout(tm); tm = setTimeout(() => store.load(cur.value.api, search.value), search.value ? 400 : 0) }, { immediate: true })
+watch([sel, search], () => { clearTimeout(tm); tm = setTimeout(() => store.load(cur.value.api, effSearch.value), search.value ? 400 : 0) }, { immediate: true })
 const online = ref(true)
 onMounted(() => { online.value = navigator.onLine; addEventListener('online', () => online.value = true); addEventListener('offline', () => online.value = false) })
 const bad = ref<Record<string, boolean>>({})
-const retry = () => { store.error = ''; store.load(cur.value.api, search.value) }
+const retry = () => { store.error = ''; store.load(cur.value.api, effSearch.value) }
 const { $tr } = useNuxtApp() as any
 const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
 </script>

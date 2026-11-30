@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { MUSCLES } from '~/utils/muscles'
 const plan = usePlan(); const cat = useCatalog(); const day = ref(0); const saved = ref(false)
-const apiOf = (m: string) => MUSCLES.find(x => x.key === m.toLowerCase())?.api || m.toLowerCase()
+const defOf = (m: string) => MUSCLES.find(x => x.key === m.toLowerCase())
+const apiOf = (m: string) => { const d = defOf(m); return d ? d.api : m.toLowerCase() }
+const srchOf = (m: string) => defOf(m)?.search || ''
 const cur = computed(() => plan.days[day.value])
-watchEffect(() => { cur.value?.muscles.forEach(m => cat.load(apiOf(m))) })
-const list = (m: string) => cat.byMuscle[apiOf(m) + '|'] || []
+watchEffect(() => { cur.value?.muscles.forEach(m => cat.load(apiOf(m), srchOf(m))) })
+const list = (m: string) => cat.byMuscle[apiOf(m) + '|' + srchOf(m)] || []
 const count = computed(() => plan.days.reduce((n, d) => n + Object.values(d.exercises).reduce((a, l) => a + l.length, 0), 0))
 function save() { plan.save(); saved.value = true; setTimeout(() => navigateTo('/'), 900) }
 </script>
