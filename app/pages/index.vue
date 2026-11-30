@@ -1,12 +1,12 @@
 <script setup lang="ts">const { t } = useI18n()</script>
 <template>
   <section class="hero-grad rounded-3xl relative overflow-hidden min-h-[520px] md:min-h-[590px] p-6 md:p-10">
-    <h1 class="md:hidden text-5xl font-extrabold leading-[1.05]"><span class="text-[#D41514]">Train</span> in your <span class="text-[#D41514]">own</span> way.</h1>
+    <h1 class="md:hidden mt-8 text-5xl font-extrabold leading-[1.05]"><span class="text-[#D41514]">Train</span> in your <span class="text-[#D41514]">own</span> way.</h1>
     <div class="hidden md:block absolute start-12 top-8 text-[118px] font-extrabold leading-[.95]"><span class="text-[#D41514]">Train</span><br>in</div>
     <div class="hidden md:block absolute end-12 top-8 text-end text-[118px] font-extrabold leading-[.95]">your<br><span class="text-[#D41514]">own</span><br>way.</div>
-    <div class="hidden md:block absolute top-[21px] w-[640px] h-[640px] rounded-full border border-[#D41514]/55 pointer-events-none" style="left:calc(59% - 320px)"/>
-    <div class="md:hidden absolute left-1/2 top-[330px] -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] rounded-full border border-[#D41514]/55 pointer-events-none"/>
-    <div class="md:hidden absolute left-1/2 top-[330px] -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full border border-[#D41514]/40 pointer-events-none"/>
+    <div class="hidden md:block absolute top-[21px] w-[640px] h-[640px] rounded-full border-[3px] border-[#D41514]/90 pointer-events-none" style="left:calc(59% - 320px)"/>
+    <div class="md:hidden absolute left-1/2 top-[330px] -translate-x-1/2 -translate-y-1/2 w-[420px] h-[420px] rounded-full border-[3px] border-[#D41514]/90 pointer-events-none"/>
+    <div class="md:hidden absolute left-1/2 top-[330px] -translate-x-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full border-[2px] border-[#D41514]/70 pointer-events-none"/>
     <div class="absolute left-1/2 -translate-x-1/2 bottom-0 md:bottom-4 w-[360px] h-[360px] md:w-[420px] md:h-[520px] pointer-events-none" style="background:radial-gradient(closest-side,rgba(255,40,40,.45),transparent)"/>
     <img src="/img/char_home.png" alt="" class="absolute bottom-36 md:bottom-0 start-1/2 -translate-x-1/2 h-[250px] md:h-[540px] pointer-events-none">
     <div class="absolute start-6 md:start-10 bottom-6 end-6 md:end-auto md:max-w-sm">
