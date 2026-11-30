@@ -15,7 +15,7 @@ const startUrl = computed(() => !plan.active ? '/plan' : picked.value[0] ? '/wor
 <template>
   <section dir="ltr" class="hero-grad hero-card rounded-3xl relative overflow-hidden h-[calc(100svh-32px)] min-h-[600px] md:h-auto md:min-h-[590px] p-6 md:p-10">
     <h1 v-if="locale !== 'ar'" class="md:hidden mt-12 max-w-[340px] text-[60px] font-extrabold leading-[1]"><span class="text-[#D41514]">{{ $tr('Train') }}</span> {{ $tr('in your') }} <span class="text-[#D41514]">{{ $tr('own') }}</span> <span class="text-[#D41514]">{{ $tr('way.') }}</span></h1>
-    <h1 v-if="locale === 'ar'" dir="rtl" class="md:hidden mt-12 max-w-[340px] text-[60px] font-extrabold leading-[1.1]">تمرّن <span class="text-[#D41514]">بطريقتك</span>.</h1>
+    <h1 v-if="locale === 'ar'" dir="rtl" class="md:hidden mt-12 max-w-[340px] text-[60px] font-extrabold leading-[1.1]">تمرّن <span class="text-[#D41514]">بطريقتك.</span></h1>
     <div v-if="locale === 'ar'" dir="rtl" class="hidden md:block absolute left-12 top-[68px] text-[88px] font-extrabold leading-[1.2] text-[#D41514]">بطريقتك.</div>
     <div v-if="locale === 'ar'" dir="rtl" class="hidden md:block absolute right-12 top-[68px] text-[88px] font-extrabold leading-[1.2]">تمرّن</div>
     <div v-if="locale !== 'ar'" class="hidden md:block absolute start-12 top-[68px] text-[118px] font-extrabold leading-[.95]"><span class="text-[#D41514]">{{ $tr('Train') }}</span><br>{{ $tr('in') }}</div>

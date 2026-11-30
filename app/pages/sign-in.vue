@@ -48,7 +48,7 @@ async function google() { if (await a.google()) await navigateTo(sessionStorage.
       <div dir="ltr" class="md:flex md:justify-center"><BrandMark/></div>
       <div class="w-14 h-14 rounded-full border-2 border-[#D41514] grid place-items-center text-[#D41514] text-2xl mt-8 md:mt-5 md:mx-auto shadow-[0_0_14px_rgba(212,21,20,.5)]">✓</div>
       <h1 class="text-[30px] md:text-[22px] font-extrabold mt-4">{{ $tr('Check your email') }}</h1>
-      <p class="text-sm text-[#CDCBCA]/80 mt-2">{{ $tr('We sent a password reset link to') }} <b class="text-white">{{ email }}</b>. {{ $tr('It expires in about an hour.') }}</p>
+      <p class="text-sm text-[#CDCBCA]/80 mt-2">{{ $tr('We sent a password reset link to') }} <bdi dir="ltr" class="font-bold text-white">{{ email }}</bdi>. {{ $tr('It expires in about an hour.') }}</p>
       <button class="btn-dark w-full mt-6 !py-3.5 border border-[#CDCBCA]/40" @click="mode = 'in'">{{ $tr('Back to sign in') }}</button>
       <div class="text-xs text-[#CDCBCA]/80 mt-4 text-center">{{ $tr('Did not get it?') }} <button class="font-bold text-white disabled:opacity-40" :disabled="cooldown>0" @click="go">{{ $tr('Resend link') }}<span v-if="cooldown"> ({{ cooldown }})</span></button></div>
     </div>
