@@ -1,4 +1,5 @@
 export const AR: Record<string, string> = {
+  'Chest': 'الصدر', 'Back': 'الظهر', 'Legs': 'الرجلين',
   "Remove favourite": "شيل من المفضلة",
   "Add favourite": "ضيف للمفضلة",
   "Remove": "شيل",

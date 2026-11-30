@@ -32,7 +32,7 @@ function save() { saved.value = ses.finish(id, ex.value.name, ex.value.targetMus
           <div v-for="(r, i) in rows" :key="i" class="grid grid-cols-[28px_1fr_1fr_28px] items-center gap-2 mt-2 rounded-xl bg-black px-3 py-2.5">
             <span class="font-bold">{{ i + 1 }}</span>
             <input v-model.number="r.reps" type="number" min="0" inputmode="numeric" class="mx-auto w-14 text-center bg-[#2a2d36] rounded-lg py-1.5 font-bold" :aria-label="$tr('reps')">
-            <input v-model.number="r.kg" type="number" min="0" step="0.5" inputmode="decimal" class="mx-auto w-16 text-center bg-[#2a2d36] rounded-lg py-1.5 font-bold" aria-label="kg">
+            <input v-model.number="r.kg" type="number" min="0" step="0.5" inputmode="decimal" class="mx-auto w-16 text-center bg-[#2a2d36] rounded-lg py-1.5 font-bold" :aria-label="$tr('kg')">
             <button class="justify-self-end w-6 h-6 rounded-full text-sm leading-none" :class="r.done ? 'text-[#D41514]' : 'border border-[#D41514]'" :aria-label="$tr('Done set') + ' ' + (i + 1)" @click="toggle(r, i)">{{ r.done ? '✓' : '' }}</button>
           </div>
           <button class="btn-dark w-full mt-3 border border-[#CDCBCA]/60" @click="ses.addSet(id)">{{ $tr('+ Add set') }}</button>

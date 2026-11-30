@@ -18,7 +18,7 @@ const d = (iso: string) => new Date(iso).toLocaleDateString('en', { month: 'shor
       <h1 class="text-3xl font-bold">{{ $tr('Workout history') }}</h1>
       <p class="text-sm text-[#CDCBCA] mt-1">{{ $tr('Tap a set to edit or delete it') }}</p>
     </div>
-    <div class="flex gap-2 mt-3 md:mt-0"><button v-for="c in chips" :key="c" class="rounded-full px-4 py-1.5 text-sm border border-[#222]" :class="f === c ? 'bg-[#D41514] border-[#D41514] font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]' : 'bg-[#0b0b0b]'" @click="f = c; shown = 10">{{ c }}</button></div>
+    <div class="flex gap-2 mt-3 md:mt-0"><button v-for="c in chips" :key="c" class="rounded-full px-4 py-1.5 text-sm border border-[#222]" :class="f === c ? 'bg-[#D41514] border-[#D41514] font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]' : 'bg-[#0b0b0b]'" @click="f = c; shown = 10">{{ $tr(c) }}</button></div>
   </div>
   <p v-if="!rows.length" class="mt-8 text-[#CDCBCA]">{{ $tr(ses.history.length ? 'Nothing logged for this muscle yet.' : 'Nothing logged yet. Finish a set on any exercise and it appears here.') }}</p>
   <div class="mt-4 md:grid md:grid-cols-2 gap-3 items-start">
