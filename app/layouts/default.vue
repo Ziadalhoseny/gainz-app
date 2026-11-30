@@ -22,7 +22,7 @@ const bar = [
       <div class="flex items-center gap-2.5 text-[20px] font-bold mb-8"><span class="w-4 h-4 rounded-full bg-[#D41514]"/>GainZ</div>
       <NuxtLink v-for="s in side" :key="s.k" :to="s.to" class="h-[46px] mb-1 px-3.5 flex items-center rounded-[10px] text-[15px] text-[#cfcfcf] border border-transparent"
         active-class="!text-[#e6e6e6] font-bold !border-[#D41514] bg-[#0d0d0d] shadow-[0_0_12px_rgba(212,21,20,.55),inset_0_0_8px_rgba(212,21,20,.25)]" exact-active-class="">{{ t('nav.' + s.k) }}</NuxtLink>
-      <div class="mt-auto text-[14px] text-[#8a8a8a]">Ahmed · Month plan</div>
+      <div class="mt-auto text-[14px] text-[#8a8a8a]">{{ $tr('Ahmed · Month plan') }}</div>
     </aside>
     <main class="flex-1 min-w-0 min-h-screen p-4 pb-32 md:px-10 md:py-7" :class="$route.path !== '/' ? 'hero-grad' : ''"><slot /></main>
     <nav class="md:hidden fixed bottom-4 inset-x-[18px] h-[69px] z-10" aria-label="Main">

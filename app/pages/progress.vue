@@ -5,18 +5,18 @@ const pts = (id: string) => ses.history.filter(h => h.exerciseId === id).map(h =
 </script>
 <template>
   <h1 class="text-3xl font-bold">{{ $t("progress.title") }}</h1>
-  <NuxtLink v-if="names.length" to="/history" class="inline-block mt-2 text-sm underline text-[#CDCBCA]">Workout history ›</NuxtLink>
-  <p v-if="!names.length" class="text-sm text-[#CDCBCA]">No data yet</p>
+  <NuxtLink v-if="names.length" to="/history" class="inline-block mt-2 text-sm underline text-[#CDCBCA]">{{ $tr('Workout history ›') }}</NuxtLink>
+  <p v-if="!names.length" class="text-sm text-[#CDCBCA]">{{ $tr('No data yet') }}</p>
   <div v-if="!names.length" class="mt-4 md:grid md:grid-cols-[1.6fr_1fr] gap-4 items-start">
     <div class="card bg-[#121212] p-6 text-center">
       <div class="mx-auto w-[88px] h-[88px] rounded-full border-2 border-dashed border-[#D41514] text-[#D41514] text-4xl grid place-items-center">0</div>
-      <b class="block text-2xl mt-4">No workouts yet</b>
-      <p class="text-sm text-[#CDCBCA] mt-2">Log your first workout and your progress chart will show up here.</p>
-      <NuxtLink to="/workout" class="btn-dark block mt-5 !border-[#CDCBCA]">Start your first workout</NuxtLink>
+      <b class="block text-2xl mt-4">{{ $tr('No workouts yet') }}</b>
+      <p class="text-sm text-[#CDCBCA] mt-2">{{ $tr('Log your first workout and your progress chart will show up here.') }}</p>
+      <NuxtLink to="/workout" class="btn-dark block mt-5 !border-[#CDCBCA]">{{ $tr('Start your first workout') }}</NuxtLink>
     </div>
     <div class="card bg-[#121212] p-5 text-center mt-4 md:mt-0">
-      <b class="block">History</b>
-      <p class="text-sm text-[#CDCBCA] mt-2">Nothing logged. Finished sets will appear here.</p>
+      <b class="block">{{ $tr('History') }}</b>
+      <p class="text-sm text-[#CDCBCA] mt-2">{{ $tr('Nothing logged. Finished sets will appear here.') }}</p>
     </div>
   </div>
   <div v-for="[id, name] in names" :key="id" class="card p-4 bg-black mt-4">
