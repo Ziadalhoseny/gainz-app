@@ -8,6 +8,10 @@ const key = computed(() => cur.value.api + '|' + search.value)
 const list = computed(() => store.byMuscle[key.value] || [])
 let tm: any
 watch([sel, search], () => { clearTimeout(tm); tm = setTimeout(() => store.load(cur.value.api, search.value), search.value ? 400 : 0) }, { immediate: true })
+const online = ref(true)
+onMounted(() => { online.value = navigator.onLine; addEventListener('online', () => online.value = true); addEventListener('offline', () => online.value = false) })
+const bad = ref<Record<string, boolean>>({})
+const retry = () => { store.error = ''; store.load(cur.value.api, search.value) }
 const label = (k: string) => k.charAt(0).toUpperCase() + k.slice(1)
 </script>
 <template>
@@ -35,10 +39,20 @@ const label = (k: string) => k.charAt(0).toUpperCase() + k.slice(1)
           :class="sel === m.key ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]'" @click="sel = m.key">{{ label(m.key) }}</button>
       </div>
       <div class="card mt-4 p-4 md:hidden flex justify-between bg-black"><b>{{ label(sel) }}</b><span class="text-xs text-[#CDCBCA]">{{ store.total[key] ?? '…' }} exercises ›</span></div>
-      <p v-if="store.error" class="mt-4 text-sm text-[#D41514]">Couldn't load exercises. Try again.</p>
+      <div v-if="!online" class="card mt-4 p-4 bg-[#121212] !border-[#D41514] flex items-center justify-between gap-3">
+        <div><b>You are offline</b><div class="text-xs text-[#CDCBCA]">Logged sets are saved on this device.</div></div>
+        <button class="text-[#D41514] font-bold" @click="retry">Retry</button>
+      </div>
+      <div v-if="store.error" class="card mt-4 p-6 bg-[#121212] text-center">
+        <div class="mx-auto w-14 h-14 rounded-full border-2 border-[#D41514] text-[#D41514] text-3xl grid place-items-center">!</div>
+        <b class="block text-xl mt-3">Could not load exercises</b>
+        <p class="text-sm text-[#CDCBCA] mt-1">We could not reach the exercise library. Try again in a moment.</p>
+        <button class="btn-dark w-full mt-4 !border-[#CDCBCA]" @click="retry">Try again</button>
+      </div>
       <div class="grid grid-cols-2 xl:grid-cols-3 gap-3 mt-4">
         <NuxtLink v-for="e in list" :key="e.exerciseId" :to="`/exercise/${e.exerciseId}`" class="card p-3 bg-black">
-          <div class="aspect-[4/3] rounded-lg bg-[#1d2027] overflow-hidden relative"><FavHeart class="absolute top-0 end-0 z-10" :fav="{ id: e.exerciseId, name: e.name, gifUrl: e.gifUrl, muscle: sel }"/><img :src="e.gifUrl" loading="lazy" :alt="e.name" class="w-full h-full object-contain bg-white"></div>
+          <div class="aspect-[4/3] rounded-lg bg-[#1d2027] overflow-hidden relative"><FavHeart class="absolute top-0 end-0 z-10" :fav="{ id: e.exerciseId, name: e.name, gifUrl: e.gifUrl, muscle: sel }"/><img v-if="!bad[e.exerciseId]" :src="e.gifUrl" loading="lazy" :alt="e.name" class="w-full h-full object-contain bg-white" @error="bad[e.exerciseId] = true">
+            <button v-else type="button" class="w-full h-full grid place-items-center text-xs text-[#CDCBCA]" @click.prevent="bad[e.exerciseId] = false">GIF unavailable · Reload GIF</button></div>
           <div class="font-bold mt-2 text-sm capitalize">{{ e.name }}</div>
           <div class="text-xs text-[#CDCBCA]">{{ label(sel) }} · {{ e.equipments?.[0] ?? '' }}</div>
         </NuxtLink>
