@@ -47,6 +47,6 @@ function exportFile() {
 </template>
 
 <style scoped>
-@media(min-width:768px){.card{padding:24px}.card .py-2\.5{padding-block:14px}}
+@media(min-width:768px){.card{padding:28px}.card .py-2\.5{padding-block:14px}}
 @media(max-width:767px){.export-format{background:none;border:0;padding:0}.export-format>b,.export-format>div{display:block;background:#111;border:1px solid #262626;padding:16px}.export-format>b{border-radius:16px 16px 0 0;border-bottom:0;padding-bottom:0}.export-format>div{border-radius:0 0 16px 16px;margin-top:0;border-top:0;display:flex}.export-format>p{margin-inline:4px}}
 </style>

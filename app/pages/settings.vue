@@ -68,14 +68,14 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
     </div>
   </div>
   <div v-if="delOpen" class="fixed inset-0 z-50 bg-black/70 grid place-items-center p-4" @click.self="closeDel">
-    <div class="w-full delete-dialog max-w-[460px] rounded-2xl bg-[#131111] border border-[#D41514]/60 p-5 shadow-[0_0_40px_rgba(212,21,20,.35)]">
+    <div class="w-full delete-dialog max-w-[460px] rounded-2xl bg-[#131111] border border-[#D41514]/60 p-5 md:p-7 shadow-[0_0_40px_rgba(212,21,20,.35)]">
       <div class="w-9 h-9 rounded-full border-2 border-[#D41514] grid place-items-center text-[#D41514] font-bold">!</div>
-      <h2 class="text-xl font-extrabold mt-3">{{ $tr('Delete your account?') }}</h2>
-      <p class="text-sm text-[#CDCBCA]/80 mt-2">{{ $tr('This permanently deletes your account, workout plans and progress history. This cannot be undone.') }}</p>
-      <p class="text-sm mt-4">{{ $tr('Type') }} <b>DELETE</b> {{ $tr('to confirm') }}</p>
-      <input v-model="confirm" class="w-full bg-[#21242c] rounded-lg px-4 py-2.5 mt-2 font-bold border border-[#D41514]/40" aria-label="confirm">
+      <h2 class="text-xl md:text-[28px] md:mt-5 font-extrabold mt-3">{{ $tr('Delete your account?') }}</h2>
+      <p class="text-sm md:text-base md:mt-3 text-[#CDCBCA]/80 mt-2">{{ $tr('This permanently deletes your account, workout plans and progress history. This cannot be undone.') }}</p>
+      <p class="text-sm md:mt-6 mt-4">{{ $tr('Type') }} <b>DELETE</b> {{ $tr('to confirm') }}</p>
+      <input v-model="confirm" class="w-full bg-[#21242c] rounded-lg px-4 py-2.5 md:py-3.5 mt-2 font-bold border border-[#D41514]/40" aria-label="confirm">
       <p v-if="a.error && a.error.startsWith('auth/requires') || a.error === 'delete/cloud-failed'" class="text-xs text-[#D41514] mt-2">{{ a.error === 'delete/cloud-failed' ? $tr('Could not delete your cloud data. Check your connection and try again.') : $tr('For safety, sign in again, then delete your account.') }}</p>
-      <div class="grid grid-cols-2 gap-3 mt-4"><button class="btn-dark border border-[#CDCBCA]/60" @click="closeDel">{{ $tr('Cancel') }}</button><button class="btn-red" :disabled="confirm !== 'DELETE'" :class="confirm !== 'DELETE' && 'opacity-40'" @click="a.remove()"><span class="md:hidden">{{ $tr('Delete') }}</span><span class="max-md:hidden">{{ $tr('Delete account') }}</span></button></div>
+      <div class="grid grid-cols-2 gap-3 mt-4 md:mt-6"><button class="btn-dark border border-[#CDCBCA]/60" @click="closeDel">{{ $tr('Cancel') }}</button><button class="btn-red" :disabled="confirm !== 'DELETE'" :class="confirm !== 'DELETE' && 'opacity-40'" @click="a.remove()"><span class="md:hidden">{{ $tr('Delete') }}</span><span class="max-md:hidden">{{ $tr('Delete account') }}</span></button></div>
     </div>
   </div>
 </template>
