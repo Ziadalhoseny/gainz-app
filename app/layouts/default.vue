@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const planStore = usePlan(); onMounted(() => planStore.restore())
 const { t } = useI18n()
 const side = [
   { to: '/', k: 'home' }, { to: '/muscles', k: 'muscles' }, { to: '/plan', k: 'buildPlan' },

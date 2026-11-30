@@ -9,7 +9,7 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
 <template>
   <div class="flex items-start justify-between">
     <div><div class="text-xs text-[#CDCBCA]">Step 3 of 4</div><h1 class="text-3xl font-bold">Build your plan</h1></div>
-    <NuxtLink to="/muscles" class="btn-dark hidden md:block">Next: pick exercises</NuxtLink>
+    <NuxtLink to="/plan-exercises" class="btn-dark hidden md:block">Next: pick exercises</NuxtLink>
   </div>
   <div class="h-1 bg-[#333] rounded mt-2"><div class="h-1 bg-[#D41514] rounded w-3/4"/></div>
   <div class="flex gap-2 mt-4">
@@ -39,5 +39,5 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
         <button class="btn-dark !py-1 !px-3" @click="plan.setCount(plan.days.length + 1)">+</button></div>
     </div>
   </div>
-  <NuxtLink to="/muscles" class="btn-dark md:hidden block text-center mt-4">Next: pick exercises</NuxtLink>
+  <NuxtLink to="/plan-exercises" class="btn-dark md:hidden block text-center mt-4">Next: pick exercises</NuxtLink>
 </template>
