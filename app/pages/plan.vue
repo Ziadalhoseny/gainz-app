@@ -34,7 +34,7 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
           <button v-for="m in free(i)" :key="m" class="rounded-full px-3 py-1 text-xs border border-[#444]" @click="plan.addMuscle(i, m)">{{ $tr(m) }}</button>
         </div>
       </div>
-      <div class="flex items-center gap-3 text-sm"><span class="text-[#CDCBCA]">{{ $tr('Days') }}</span>
+      <div class="max-md:hidden flex items-center gap-3 text-sm"><span class="text-[#CDCBCA]">{{ $tr('Days') }}</span>
         <button class="btn-dark !py-1 !px-3" @click="plan.setCount(plan.days.length - 1)">−</button><b>{{ plan.days.length }}</b>
         <button class="btn-dark !py-1 !px-3" @click="plan.setCount(plan.days.length + 1)">+</button></div>
     </div>
