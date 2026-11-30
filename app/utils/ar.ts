@@ -1,4 +1,6 @@
 export const AR: Record<string, string> = {
+  'last 6 weeks': 'آخر 6 أسابيع',
+  'Best weight': 'أفضل وزن',
   'Delete': 'مسح',
   'Push day': 'يوم الدفع',
   'Pull day': 'يوم السحب',

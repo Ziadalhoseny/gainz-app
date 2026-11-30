@@ -1,11 +1,17 @@
 <script setup lang="ts">
 const ses = useSession(); onMounted(() => ses.load())
 const names = computed(() => [...new Map(ses.history.map(h => [h.exerciseId, h.name]))])
+const selId = ref(''); const cur = computed(() => names.value.find(n => n[0] === selId.value) ?? names.value[0])
+const entries = computed(() => cur.value ? ses.history.filter(h => h.exerciseId === cur.value![0]).slice().reverse() : [])
+const wk = computed(() => { const now = Date.now(); const out = Array(6).fill(0); for (const h of entries.value) { const w = Math.floor((now - new Date(h.date).getTime()) / (7 * 864e5)); if (w >= 0 && w < 6) out[5 - w] = Math.max(out[5 - w], ...h.sets.map(x => x.kg)) } return out as number[] })
+const best = computed(() => Math.max(0, ...entries.value.flatMap(h => h.sets.map(x => x.kg))))
+const gain = computed(() => { const a = entries.value.slice().reverse(); return a.length > 1 ? best.value - Math.max(...a[0]!.sets.map(x => x.kg)) : 0 })
+const fd = (iso: string) => new Date(iso).toLocaleDateString(locale.value === 'ar' ? 'ar-EG' : 'en', { month: 'short', day: 'numeric' })
+const { locale } = useI18n()
 const pts = (id: string) => ses.history.filter(h => h.exerciseId === id).map(h => Math.max(...h.sets.map(s => s.kg)))
 </script>
 <template>
-  <h1 class="text-3xl font-bold">{{ $t("progress.title") }}</h1>
-  <NuxtLink v-if="names.length" to="/history" class="inline-block mt-2 text-sm underline text-[#CDCBCA]">{{ $tr('Workout history ›') }}</NuxtLink>
+  <h1 class="text-3xl md:text-4xl font-extrabold">{{ $t("progress.title") }}</h1>
   <p v-if="!names.length" class="text-sm text-[#CDCBCA]">{{ $tr('No data yet') }}</p>
   <div v-if="!names.length" class="mt-4 md:grid md:grid-cols-[1.6fr_1fr] gap-4 items-start">
     <div class="card bg-[#121212] p-6 text-center">
@@ -19,8 +25,22 @@ const pts = (id: string) => ses.history.filter(h => h.exerciseId === id).map(h =
       <p class="text-sm text-[#CDCBCA] mt-2">{{ $tr('Nothing logged. Finished sets will appear here.') }}</p>
     </div>
   </div>
-  <div v-for="[id, name] in names" :key="id" class="card p-4 bg-black mt-4">
-    <div class="flex justify-between"><b class="capitalize">{{ name }}</b><span class="text-[#D41514] font-bold">PR {{ ses.best(id) }} kg</span></div>
-    <svg viewBox="0 0 100 30" class="w-full h-16 mt-2" preserveAspectRatio="none"><polyline fill="none" stroke="#D41514" stroke-width="1.5" :points="pts(id).map((v, i, a) => `${a.length > 1 ? i * 100 / (a.length - 1) : 50},${28 - (v / Math.max(...a, 1)) * 26}`).join(' ')"/></svg>
-  </div>
+  <template v-if="names.length">
+    <div class="md:flex md:items-start md:justify-between">
+      <p class="text-sm text-[#CDCBCA]/80 -mt-1">{{ cur![1] }} · {{ $tr('last 6 weeks') }}</p>
+      <div class="flex gap-2 mt-3 md:-mt-12 overflow-x-auto"><button v-for="[id, name] in names.slice(0, 3)" :key="id" class="rounded-full px-4 py-1.5 text-sm whitespace-nowrap" :class="cur![0] === id ? 'bg-[#D41514] font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]' : 'bg-black border border-[#222]'" @click="selId = id">{{ name }}</button></div>
+    </div>
+    <div class="mt-4 md:grid md:grid-cols-[1.6fr_1fr] gap-4 items-start">
+      <div class="card bg-[#121212] p-5">
+        <div class="flex justify-between items-start"><div><div class="text-xs text-[#CDCBCA]/80">{{ $tr('Best weight') }}</div><div class="text-4xl font-extrabold text-[#D41514] mt-1">{{ best }} {{ $tr('kg') }}</div></div><span v-if="gain > 0" class="rounded-full bg-[#D41514] px-3 py-1.5 text-xs font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]">+{{ gain }} {{ $tr('kg') }}</span></div>
+        <div dir="ltr" class="grid grid-cols-6 gap-3 items-end h-40 md:h-52 mt-4"><div v-for="(v, i) in wk" :key="i" class="bg-[#D41514] rounded-t-md min-h-[4px]" :style="{ height: Math.max(v / Math.max(...wk, 1) * 100, v ? 8 : 2) + '%' }"/></div>
+        <div dir="ltr" class="grid grid-cols-6 gap-3 text-xs text-[#CDCBCA]/80 mt-2"><span v-for="n in 6" :key="n">W{{ n }}</span></div>
+      </div>
+      <div class="mt-4 md:mt-0 md:card md:bg-[#121212] md:p-4">
+        <b>{{ $tr('History') }}</b>
+        <div v-for="(h, i) in entries.slice(0, 4)" :key="i" class="flex justify-between items-center rounded-full md:rounded-lg bg-black md:bg-[#23262d] border border-[#222] md:border-0 px-4 py-3 mt-2 text-sm"><span>{{ fd(h.date) }}</span><b>{{ h.sets.length }} × {{ h.sets[0]?.reps }} · {{ Math.max(...h.sets.map(x => x.kg)) }} {{ $tr('kg') }}</b></div>
+        <NuxtLink to="/history" class="inline-block mt-3 text-sm underline text-[#CDCBCA]">{{ $tr('Workout history ›') }}</NuxtLink>
+      </div>
+    </div>
+  </template>
 </template>

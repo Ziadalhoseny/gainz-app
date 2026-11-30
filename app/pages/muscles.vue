@@ -49,8 +49,8 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
       </NuxtLink>
     </div>
   </div>
-  <div v-else class="md:grid md:grid-cols-[460px_1fr] gap-4 mt-4">
-    <div class="card p-2 bg-[#141414] max-md:!bg-transparent max-md:!border-0 grid grid-cols-2 gap-1 self-start">
+  <div v-else class="md:grid md:grid-cols-[540px_1fr] gap-4 mt-4">
+    <div class="grid grid-cols-2 gap-0 self-start max-md:-mx-3">
       <div v-for="f in (['front', 'back'] as const)" :key="f" class="relative aspect-[848/1264]">
         <img :src="`/img/char_${f}.png`" :alt="f + ' view'" class="w-full h-full select-none">
         <template v-for="m in MUSCLES" :key="m.key">
