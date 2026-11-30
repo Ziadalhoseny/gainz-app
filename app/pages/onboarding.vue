@@ -6,7 +6,7 @@ function done() { if (import.meta.client) localStorage.setItem('gainz_profile', 
 </script>
 <template>
   <div class="min-h-screen hero-grad md:grid md:place-items-center md:p-4">
-    <div class="p-5 md:p-7 md:w-[560px] md:rounded-2xl md:bg-[#131111] md:border md:border-[#2a2222] md:shadow-[0_10px_40px_rgba(0,0,0,.5)]">
+    <div class="p-5 md:p-7 md:w-[620px] md:rounded-2xl md:bg-[#131111] md:border md:border-[#2a2222] md:shadow-[0_10px_40px_rgba(0,0,0,.5)]">
       <div class="text-xs text-[#CDCBCA]/80 hidden md:block">{{ $tr('Step 1 of 3') }}</div>
       <div class="h-1 rounded-full bg-[#23252d] mt-2 md:mt-1.5 overflow-hidden"><div class="h-full w-1/3 bg-[#D41514] rounded-full"/></div>
       <div class="flex items-center gap-2.5 text-xl font-bold mt-5"><span class="w-4 h-4 rounded-full bg-[#D41514]"/>GainZ</div>
