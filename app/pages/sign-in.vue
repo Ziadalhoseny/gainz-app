@@ -6,6 +6,7 @@ async function go() {
   note.value = ''
   const ok = mode.value === 'in' ? await a.signIn(email.value, pw.value) : mode.value === 'up' ? await a.signUp(email.value, pw.value) : await a.reset(email.value)
   if (ok && mode.value === 'reset') mode.value = 'sent'
+  else if (ok) await navigateTo('/')
 }
 </script>
 <template>
