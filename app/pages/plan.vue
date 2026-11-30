@@ -24,7 +24,7 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
       </button>
     </div>
     <div class="mt-4 md:mt-0 space-y-3">
-      <div v-for="(d, i) in plan.days" :key="i" class="card p-4 bg-black">
+      <div v-for="(d, i) in plan.days" :key="i" class="card p-4 bg-black max-md:!bg-transparent max-md:!border-0 max-md:!p-0 max-md:!shadow-none" :class="i > 0 ? 'max-md:hidden' : ''">
         <b>{{ $tr('Day') }} {{ i + 1 }} · {{ $tr(d.name) }}</b>
         <div class="flex flex-wrap gap-2 mt-3">
           <button v-for="m in d.muscles" :key="m" class="bg-[#D41514] rounded-full px-3 py-1 text-sm font-semibold" :aria-label="$tr('Remove') + ' ' + $tr(m)" @click="plan.removeMuscle(i, m)">{{ $tr(m) }}</button>
