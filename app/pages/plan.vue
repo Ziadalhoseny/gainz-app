@@ -8,16 +8,16 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
 </script>
 <template>
   <div class="flex items-start justify-between">
-    <div><div class="text-xs text-[#CDCBCA]">{{ $tr('Step 3 of 4') }}</div><h1 class="text-3xl font-bold">{{ $tr('Build your plan') }}</h1></div>
+    <div><div class="text-xs text-[#CDCBCA]">{{ $tr('Step 3 of 4') }}</div><h1 class="text-3xl md:text-4xl font-extrabold max-md:hidden">{{ $tr('Build your plan') }}</h1><h1 class="text-3xl font-extrabold md:hidden">{{ $tr('Choose your system') }}</h1><p class="md:hidden text-sm text-[#CDCBCA]/80 mt-1">{{ $tr('9 options · scroll for more') }}</p></div>
     <NuxtLink to="/plan-exercises" class="btn-dark hidden md:block">{{ $tr('Next: pick exercises') }}</NuxtLink>
   </div>
-  <div class="h-1 bg-[#333] rounded mt-2"><div class="h-1 bg-[#D41514] rounded w-3/4"/></div>
-  <div class="flex gap-2 mt-4">
+  <div class="h-1 bg-[#333] rounded mt-3"><div class="h-1 bg-[#D41514] rounded w-3/4"/></div>
+  <div class="flex gap-2 mt-4 max-md:order-last max-md:hidden">
     <button v-for="p in ['day', 'week', 'month']" :key="p" class="rounded-full px-4 py-1.5 text-sm border border-[#333] capitalize" :class="plan.period === p ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]'" @click="plan.period = p as any">{{ $tr(p.charAt(0).toUpperCase() + p.slice(1)) }}</button>
   </div>
   <div class="md:grid md:grid-cols-2 gap-4 mt-4">
-    <div class="card p-4 bg-black max-h-[420px] overflow-y-auto">
-      <div class="flex justify-between mb-3"><b>{{ $tr('Training system') }}</b><span class="text-xs text-[#CDCBCA]">{{ $tr('9 options · scroll') }}</span></div>
+    <div class="card p-4 bg-black max-h-[420px] max-md:max-h-[36svh] max-md:!bg-transparent max-md:!border-0 max-md:!p-0 overflow-y-auto">
+      <div class="flex justify-between mb-3 max-md:hidden"><b>{{ $tr('Training system') }}</b><span class="text-xs text-[#CDCBCA]">{{ $tr('9 options · scroll') }}</span></div>
       <button v-for="p in PRESETS" :key="p.id" class="w-full text-start rounded-xl p-3 mb-2 border flex justify-between items-center" :class="plan.split === p.id ? 'border-[#D41514] bg-[#1a0a0a]' : 'border-[#262626]'" @click="plan.setSplit(p.id)">
         <span><b class="block">{{ $tr(p.name) }}</b><span class="text-xs text-[#CDCBCA]">{{ $tr(p.sub) }}</span></span>
         <span class="w-4 h-4 rounded-full border border-[#888] grid place-items-center"><span v-if="plan.split === p.id" class="w-2 h-2 rounded-full bg-[#D41514]"/></span>

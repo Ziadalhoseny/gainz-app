@@ -14,6 +14,7 @@ onMounted(() => { online.value = navigator.onLine; addEventListener('online', ()
 const bad = ref<Record<string, boolean>>({})
 const retry = () => { store.error = ''; store.load(cur.value.api, effSearch.value) }
 const { $tr } = useNuxtApp() as any
+const showList = ref(false)
 const grp = ref('All'); const eq = ref('All')
 const GROUPS: Record<string, string[]> = { Chest: ['pectorals'], Back: ['lats', 'upper back', 'spine', 'traps', 'levator scapulae'], Shoulders: ['delts'], Arms: ['biceps', 'triceps', 'forearms'], Legs: ['quads', 'hamstrings', 'glutes', 'calves', 'abductors', 'adductors'], Core: ['abs'] }
 const EQS = ['Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight']
@@ -48,8 +49,8 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
       </NuxtLink>
     </div>
   </div>
-  <div v-else class="md:grid md:grid-cols-[360px_1fr] gap-4 mt-4">
-    <div class="card p-2 bg-[#141414] grid grid-cols-2 gap-1 self-start">
+  <div v-else class="md:grid md:grid-cols-[460px_1fr] gap-4 mt-4">
+    <div class="card p-2 bg-[#141414] max-md:!bg-transparent max-md:!border-0 grid grid-cols-2 gap-1 self-start">
       <div v-for="f in (['front', 'back'] as const)" :key="f" class="relative aspect-[848/1264]">
         <img :src="`/img/char_${f}.png`" :alt="f + ' view'" class="w-full h-full select-none">
         <template v-for="m in MUSCLES" :key="m.key">
@@ -67,7 +68,7 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
         <button v-for="m in MUSCLES" :key="m.key" class="rounded-full px-4 py-1.5 text-sm border border-[#333]"
           :class="sel === m.key ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]'" @click="sel = m.key">{{ label(m.key) }}</button>
       </div>
-      <div class="card mt-4 p-4 md:hidden flex justify-between bg-black"><b>{{ label(sel) }}</b><span class="text-xs text-[#CDCBCA]">{{ store.total[key] ?? '…' }} {{ $tr('exercises') }} ›</span></div>
+      <div class="card mt-4 p-4 md:hidden flex justify-between bg-black cursor-pointer" @click="showList = !showList"><b>{{ label(sel) }}</b><span class="text-xs text-[#CDCBCA]">{{ store.total[key] ?? '…' }} {{ $tr('exercises') }} ›</span></div>
       <div v-if="!online" class="card mt-4 p-4 bg-[#121212] !border-[#D41514] flex items-center justify-between gap-3">
         <div><b>{{ $tr('You are offline') }}</b><div class="text-xs text-[#CDCBCA]">{{ $tr('Logged sets are saved on this device.') }}</div></div>
         <button class="text-[#D41514] font-bold" @click="retry">{{ $tr('Retry') }}</button>
@@ -78,7 +79,7 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
         <p class="text-sm text-[#CDCBCA] mt-1">{{ $tr('We could not reach the exercise library. Try again in a moment.') }}</p>
         <button class="btn-dark w-full mt-4 !border-[#CDCBCA]" @click="retry">{{ $tr('Try again') }}</button>
       </div>
-      <div class="grid grid-cols-2 xl:grid-cols-3 gap-3 mt-4">
+      <div class="grid grid-cols-2 xl:grid-cols-3 gap-3 mt-4" :class="showList ? '' : 'max-md:hidden'">
         <NuxtLink v-for="e in list" :key="e.exerciseId" :to="`/exercise/${e.exerciseId}`" class="card p-3 bg-black">
           <div class="aspect-[4/3] rounded-lg bg-[#1d2027] overflow-hidden relative"><FavHeart class="absolute top-0 end-0 z-10" :fav="{ id: e.exerciseId, name: e.name, gifUrl: e.gifUrl, muscle: sel }"/><img v-if="!bad[e.exerciseId]" :src="e.gifUrl" loading="lazy" :alt="e.name" class="w-full h-full object-contain bg-white" @error="bad[e.exerciseId] = true">
             <button v-else type="button" class="w-full h-full grid place-items-center text-xs text-[#CDCBCA]" @click.prevent="bad[e.exerciseId] = false">{{ $tr('GIF unavailable · Reload GIF') }}</button></div>

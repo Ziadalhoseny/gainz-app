@@ -1,4 +1,5 @@
 export const AR: Record<string, string> = {
+  'Choose your system': 'اختار نظامك', '9 options · scroll for more': '9 اختيارات · مرر للمزيد',
   'Chest': 'الصدر', 'Back': 'الظهر', 'Legs': 'الرجلين',
   "Remove favourite": "شيل من المفضلة",
   "Add favourite": "ضيف للمفضلة",
