@@ -18,7 +18,8 @@ export default defineNuxtConfig({
     public: {
       firebaseApiKey: '', firebaseAuthDomain: '', firebaseProjectId: '',
       firebaseStorageBucket: '', firebaseMessagingSenderId: '', firebaseAppId: '',
-      useEmulators: ''
+      useEmulators: '',
+      authEmulatorUrl: '', firestoreEmulatorHost: '', firestoreEmulatorPort: '', firestoreEmulatorSsl: ''
     }
   },
   app: {

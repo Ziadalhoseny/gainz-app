@@ -16,7 +16,7 @@ export const useAuth = defineStore('auth', {
     },
     async run(fn: () => Promise<unknown>) { this.error = ''; try { await fn(); return true } catch (e: any) { this.error = e?.code || 'error'; return false } },
     signIn(email: string, pw: string) { return this.run(() => signInWithEmailAndPassword(this.fb().auth, email, pw)) },
-    signUp(email: string, pw: string, name = '') { if(pw.length<8){this.error='auth/weak-password';return Promise.resolve(false)}; return this.run(async () => { const c = await createUserWithEmailAndPassword(this.fb().auth, email, pw); if (name) await updateProfile(c.user, { displayName: name }); await sendEmailVerification(c.user) }) },
+    signUp(email: string, pw: string, name = '') { if(pw.length<8){this.error='auth/weak-password';return Promise.resolve(false)}; return this.run(async () => { const c = await createUserWithEmailAndPassword(this.fb().auth, email, pw); if (name) await updateProfile(c.user, { displayName: name }); if (name && this.user) this.user.name = name; await sendEmailVerification(c.user) }) },
     google() { return this.run(() => signInWithPopup(this.fb().auth, new GoogleAuthProvider())) },
     reset(email: string) { return this.run(async () => { try {await sendPasswordResetEmail(this.fb().auth,email)}catch(e:any){if(e?.code!=='auth/user-not-found')throw e} }) },
     async out() { sessionStorage.removeItem('gainz_return'); if(!this.fb()) {switchAccountCache(null);this.user=null;await navigateTo('/sign-in');return}; await signOut(this.fb().auth); await navigateTo('/sign-in') },
