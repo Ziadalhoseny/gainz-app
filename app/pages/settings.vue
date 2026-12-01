@@ -94,5 +94,5 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
 .tog{width:52px;height:28px;border-radius:999px;background:#333;position:relative;display:inline-block;flex:none}
 .tog i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
 .tog.on{background:#D41514}.tog.on i{left:27px}
-@media(max-width:767px){.row{padding:5.5px 0}.pill{height:32.4px;padding:0 16px;margin-top:5px}.settings-profile .card{padding-block:12px}.settings-profile .card .w-\[60px\]{width:52px;height:52px}.settings-profile+*{}.delete-dialog{padding:24px}.delete-dialog>div:first-child{width:44px;height:44px}.delete-dialog h2{font-size:24px}.delete-dialog>p{line-height:1.6}.delete-dialog input{padding-block:16px}.delete-dialog .btn-red,.delete-dialog .btn-dark{padding-block:16px}}
+@media(max-width:767px){.row{padding:5.5px 0}.pill{height:32.4px;padding:0 16px;margin-top:5px}.settings-profile .card{padding-block:4.5px}.settings-profile .card .w-\[60px\]{width:52px;height:52px}.delete-dialog{padding:24px}.delete-dialog>div:first-child{width:44px;height:44px}.delete-dialog h2{font-size:24px}.delete-dialog>p{line-height:1.6}.delete-dialog input{padding-block:16px}.delete-dialog .btn-red,.delete-dialog .btn-dark{padding-block:16px}}
 </style>
