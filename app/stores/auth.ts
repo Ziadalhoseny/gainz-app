@@ -24,7 +24,8 @@ export const useAuth = defineStore('auth', {
       const uid = this.user?.uid
       const ok = await this.run(() => deleteUser(this.fb().auth.currentUser))
       if (ok && uid) removeAccountCache(uid)
-
+      // Do not rely on the auth-state listener alone: if the network drops mid-delete the listener can miss it.
+      if (ok) await navigateTo('/sign-in')
       return ok
     }
   }
