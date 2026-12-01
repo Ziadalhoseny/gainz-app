@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useFavs } from '~/stores/favs'
-const props = defineProps<{ fav: { id: string; name: string; gifUrl: string; muscle?: string }; pill?: boolean }>()
+const props = defineProps<{ fav: { id: string; name: string; gifUrl: string; muscle?: string; equipment?: string }; pill?: boolean }>()
 const favs = useFavs(); onMounted(() => { if (!favs.list.length) favs.load() })
 const on = computed(() => favs.has(props.fav.id))
 </script>

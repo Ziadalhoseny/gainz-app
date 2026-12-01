@@ -31,7 +31,7 @@ function save() { summary.value = ses.finish(id, ex.value.name, ex.value.targetM
         <div v-show="!rt?.active" class="exercise-gif rounded-2xl bg-white overflow-hidden flex items-center justify-center"><img v-if="gifs" :src="ex.gifUrl" :alt="ex.name" class="w-full max-h-[330px] object-contain"></div>
         <div v-show="!rt?.active" class="flex flex-wrap gap-2 mt-4"><span v-for="(m, i) in [...(ex.targetMuscles || []), ...(ex.secondaryMuscles || [])].slice(0, 4)" :key="m" class="rounded-full px-4 py-1.5 text-sm font-bold capitalize" :class="i === 0 ? 'bg-[#D41514]' : 'bg-[#111] border border-[#333] font-normal'">{{ $tr(m) }}</span></div>
         <div v-show="!rt?.active" class="how-to card bg-[#141010] p-4 mt-4"><div class="font-bold">{{ $tr('How to') }}</div>
-          <ol class="mt-2 space-y-1.5 text-sm text-[#CDCBCA]"><li v-for="(st, i) in ex.instructions" :key="i" class="border-b border-[#2a2020] pb-1.5 last:border-0">{{ i + 1 }}. {{ st.replace(/^Step:\d+\s*/, '') }}</li></ol></div>
+          <ol class="mt-2 space-y-1.5 text-sm text-[#CDCBCA]"><li v-for="(st, i) in ex.instructions" :key="i" class="border-b border-[#2a2020] pb-1.5 last:border-0">{{ Number(i) + 1 }}. {{ st.replace(/^Step:\d+\s*/, '') }}</li></ol></div>
         <div v-if="rt?.active && ses.last(id)" class="last-time card bg-[#141010] p-5 mt-4"><b>{{ $tr('Last time') }}</b><p class="text-sm text-[#CDCBCA] mt-1">{{ ses.last(id)!.sets.length }} × {{ ses.last(id)!.sets[0]?.reps }} · {{ ses.last(id)!.sets[0]?.kg }} {{ $tr('kg') }}</p></div>
       </div>
       <div class="log-panel card bg-[#111] p-5">
@@ -51,7 +51,7 @@ function save() { summary.value = ses.finish(id, ex.value.name, ex.value.targetM
           <p v-if="saved" class="text-sm mt-2 text-[#CDCBCA]">{{ $tr('Saved. See it in Progress.') }}</p>
       </div>
     </div>
-    <div class="mobile-how card bg-[#141010] p-4 mt-4"><b>{{ $tr('How to') }}</b><ol class="text-sm mt-2 space-y-2 text-[#CDCBCA]"><li dir="auto" v-for="(st, i) in ex.instructions" :key="i">{{ i + 1 }}. {{ st.replace(/^Step:\d+\s*/, '') }}</li></ol></div>
+    <div class="mobile-how card bg-[#141010] p-4 mt-4"><b>{{ $tr('How to') }}</b><ol class="text-sm mt-2 space-y-2 text-[#CDCBCA]"><li dir="auto" v-for="(st, i) in ex.instructions" :key="i">{{ Number(i) + 1 }}. {{ st.replace(/^Step:\d+\s*/, '') }}</li></ol></div>
     <p class="credit mt-4 text-xs text-[#CDCBCA]">{{ $tr('Exercise data by ExerciseDB / AscendAPI (non-commercial)') }}</p>
   </div>
   <p v-else class="mt-4 text-[#CDCBCA]">{{ $tr('Loading…') }}</p>

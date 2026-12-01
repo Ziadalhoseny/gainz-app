@@ -45,7 +45,7 @@ function addToPlan() {
       <div class="how-to card bg-[#121212] p-4 mt-4 md:mt-0">
         <b>{{ $tr('How to') }}</b>
         <ol class="mt-2 text-sm">
-          <li v-for="(st, i) in ex.instructions" :key="i" class="flex gap-3 py-2.5 border-b border-[#2a2a2a] last:border-0"><b>{{ i + 1 }}</b><span dir="auto" class="text-start">{{ st.replace(/^Step:\d+\s*/, '') }}</span></li>
+          <li v-for="(st, i) in ex.instructions" :key="i" class="flex gap-3 py-2.5 border-b border-[#2a2a2a] last:border-0"><b>{{ Number(i) + 1 }}</b><span dir="auto" class="text-start">{{ st.replace(/^Step:\d+\s*/, '') }}</span></li>
         </ol>
         <div class="max-md:hidden flex justify-between text-xs text-[#CDCBCA]/80 mt-3"><span>{{ $tr('Equipment') }}: {{ $tr(cap(ex.equipments?.[0])) }}</span></div>
       </div>

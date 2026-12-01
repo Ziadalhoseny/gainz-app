@@ -32,11 +32,11 @@ const startUrl = computed(() => !plan.active ? '/plan' : picked.value[0] ? '/wor
       <p class="text-sm text-[#CDCBCA] mb-4">{{ t('home.sub') }}</p>
       <NuxtLink  :to="startUrl" class="btn-dark block md:inline-block text-center">{{ plan.active ? t('home.start') : $tr('Build your plan') }}<span v-if="plan.active" class="md:hidden"> · {{ $tr(today?.name || 'Workout') }}</span></NuxtLink>
     </div>
-    <div class="hidden md:block absolute right-10 bottom-8 text-right" :dir="locale==='ar'?'rtl':'ltr'"><div class="text-xs text-[#CDCBCA]">{{ $tr('Today') }}</div><div class="text-2xl font-bold">{{ $tr(today?.name || 'Workout') }}</div><div class="text-xs text-[#CDCBCA]">{{ today?.muscles.map(m=>$tr(m)).join(' · ') }}</div></div>
+    <div class="hidden md:block absolute right-10 bottom-8 text-right" :dir="locale==='ar'?'rtl':'ltr'"><div class="text-xs text-[#CDCBCA]">{{ $tr('Today') }}</div><div class="text-2xl font-bold">{{ $tr(today?.name || 'Workout') }}</div><div class="text-xs text-[#CDCBCA]">{{ today?.muscles.map((m: string)=>$tr(m)).join(' · ') }}</div></div>
   </section>
   <div class="grid md:grid-cols-3 gap-3 mt-4">
     <NuxtLink to="/plan" class="card p-4"><div class="text-xs text-[#CDCBCA]">{{ $tr('Current plan') }}</div><div class="font-bold">{{ $tr(splitName(plan.liveSplit)) }}</div><div class="text-xs text-[#CDCBCA]">{{ $tr(plan.livePeriod.charAt(0).toUpperCase()+plan.livePeriod.slice(1)) }}</div></NuxtLink>
-    <NuxtLink :to="startUrl" class="card p-4"><div class="text-xs text-[#CDCBCA]">{{ $tr('Next up') }}</div><div class="font-bold capitalize">{{ nextExercise?.name || $tr(today?.name || 'Workout') }}</div><div class="text-xs text-[#CDCBCA]">{{ today?.muscles.map(m=>$tr(m)).join(' · ') }}</div></NuxtLink>
+    <NuxtLink :to="startUrl" class="card p-4"><div class="text-xs text-[#CDCBCA]">{{ $tr('Next up') }}</div><div class="font-bold capitalize">{{ nextExercise?.name || $tr(today?.name || 'Workout') }}</div><div class="text-xs text-[#CDCBCA]">{{ today?.muscles.map((m: string)=>$tr(m)).join(' · ') }}</div></NuxtLink>
     <NuxtLink to="/progress" class="card p-4"><div class="text-xs text-[#CDCBCA]">{{ bestEntry?.name || $tr('Best weight') }}</div><div class="font-bold text-[#D41514]">{{ bestEntry ? Math.max(0,...bestEntry.sets.filter(s=>s.done&&!s.warmup).map(s=>s.kg))+' '+$tr('kg') : $tr('No data yet') }}</div></NuxtLink>
   </div>
   <p class="mt-4 text-xs text-[#CDCBCA]">{{ t('credit') }}</p>
