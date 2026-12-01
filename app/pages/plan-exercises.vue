@@ -11,7 +11,7 @@ const cur = computed(() => plan.days[day.value])
 watchEffect(() => { cur.value?.muscles.forEach(m => cat.load(apiOf(m), srchOf(m))) })
 const list = (m: string) => cat.byMuscle[apiOf(m) + '|' + srchOf(m)] || []
 const favs=useFavs();onMounted(()=>favs.load());const favouritesOnly=ref(false)
-const pickedItems=(m:string)=>list(m).filter(e=>!favouritesOnly.value||favs.has(e.exerciseId))
+const pickedItems=(m:string)=>list(m).filter(e=>!favouritesOnly.value||favs.has(e.exerciseId)).sort((a,b)=>Number(favs.has(b.exerciseId))-Number(favs.has(a.exerciseId)))
 const count = computed(() => plan.days.reduce((n, d) => n + Object.values(d.exercises).reduce((a, l) => a + l.length, 0), 0))
 function save() { plan.save(true); saved.value = true; setTimeout(() => navigateTo('/'), 900) }
 </script>

@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { useCatalog } from '~/stores/catalog'
+import { useFavs } from '~/stores/favs'
 import { MUSCLES } from '~/utils/muscles'
 const { t } = useI18n()
 const store = useCatalog()
+const favs = useFavs(); onMounted(() => { if (!favs.list.length) favs.load() })
+const favFirst = (a: any, b: any) => Number(favs.has(b.exerciseId)) - Number(favs.has(a.exerciseId))
 const sel = ref(MUSCLES.some(m=>m.key===useRoute().query.m)?String(useRoute().query.m):'chest'); const search = ref('')
 const cur = computed(() => MUSCLES.find(m => m.key === sel.value)!)
 const effSearch = computed(() => search.value || cur.value.search || '')
 const key = computed(() => cur.value.api + '|' + effSearch.value)
-const list = computed(() => store.byMuscle[key.value] || [])
+const list = computed(() => [...(store.byMuscle[key.value] || [])].sort(favFirst))
 let tm: any
 watch([sel, search], () => { if (search.value) return; clearTimeout(tm); tm = setTimeout(() => store.load(cur.value.api, effSearch.value), 0) }, { immediate: true })
 const online = ref(true)
@@ -23,7 +26,7 @@ const EQS = ['Barbell', 'Dumbbell', 'Cable', 'Machine', 'Bodyweight']
 const q = computed(() => search.value.trim())
 const sres = computed(() => {
   const l: any[] = store.byMuscle['|' + q.value] || []
-  return l.filter(e => (grp.value === 'All' || (e.targetMuscles || []).some((t: string) => GROUPS[grp.value]!.some(g => t.toLowerCase().includes(g)))) && (eq.value === 'All' || (e.equipments || []).some((x: string) => x.toLowerCase().includes(eq.value.toLowerCase().replace('bodyweight', 'body weight')) || x.toLowerCase().includes(eq.value.toLowerCase()) || (eq.value==='Machine' && /leverage|smith|sled/.test(x))))).sort((a, b) => a.name.localeCompare(b.name) * (descending.value ? -1 : 1))
+  return l.filter(e => (grp.value === 'All' || (e.targetMuscles || []).some((t: string) => GROUPS[grp.value]!.some(g => t.toLowerCase().includes(g)))) && (eq.value === 'All' || (e.equipments || []).some((x: string) => x.toLowerCase().includes(eq.value.toLowerCase().replace('bodyweight', 'body weight')) || x.toLowerCase().includes(eq.value.toLowerCase()) || (eq.value==='Machine' && /leverage|smith|sled/.test(x))))).sort((a, b) => favFirst(a, b) || a.name.localeCompare(b.name) * (descending.value ? -1 : 1))
 })
 watch(q, v => { if (v) { clearTimeout(tm); tm = setTimeout(() => store.load('', v), 400) } })
 onMounted(() => { const d = useRoute().query.q; if (d) { search.value = String(d); store.load('', String(d)) } })
