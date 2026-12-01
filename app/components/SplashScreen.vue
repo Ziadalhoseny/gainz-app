@@ -2,6 +2,7 @@
 const show = ref(false); const pct = ref(0)
 const { $tr } = useNuxtApp() as any
 onMounted(() => {
+  document.documentElement.classList.remove('splash-pending')
   const q = new URLSearchParams(location.search); const force = q.has('splash');
   if (!force && sessionStorage.getItem('gainz_splash')) return
   sessionStorage.setItem('gainz_splash', '1'); show.value = true
