@@ -11,7 +11,7 @@ const str = (v: unknown, n = 120) => typeof v === 'string' ? v.slice(0, n) : ''
 const num = (v: unknown, lo: number, hi: number) => { const x = Number(v); return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : 0 }
 // Keep only known fields with sane types and sizes, for data we write to and read from the cloud.
 export const cleanHistory = (l: any): any[] => (Array.isArray(l) ? l : []).slice(-MAX_HISTORY).filter(h => h && typeof h === 'object').map(h => ({
-  sessionId:str(h.sessionId,40),day:str(h.day,40),duration:num(h.duration,0,86400),note:str(h.note,500),date: str(h.date, 40), exerciseId: str(h.exerciseId, 40), name: str(h.name), muscle: str(h.muscle, 40),
+  rev:num(h.rev,0,1e14),del:h.del===true,sessionId:str(h.sessionId,40),day:str(h.day,40),duration:num(h.duration,0,86400),note:str(h.note,500),date: str(h.date, 40), exerciseId: str(h.exerciseId, 40), name: str(h.name), muscle: str(h.muscle, 40),
   sets: (Array.isArray(h.sets) ? h.sets : []).slice(0, 50).map((x: any) => ({ kg: num(x?.kg, 0, 1000), reps: num(x?.reps, 0, 1000), done: !!x?.done, warmup:!!x?.warmup }))
 })).filter(h => h.date && h.exerciseId)
 export const cleanFavs = (l: any): any[] => (Array.isArray(l) ? l : []).slice(0, MAX_FAVS).filter(f => f && str(f.id, 40)).map(f => ({ id: str(f.id, 40), name: str(f.name), gifUrl: /^https:\/\//.test(str(f.gifUrl, 300)) ? str(f.gifUrl, 300) : '', muscle: str(f.muscle, 40), equipment: str(f.equipment, 40) }))
@@ -33,7 +33,7 @@ export function useSync() {
   async function push() {
     const r = ref_(); if (!r) return false
     try {
-      await setDoc(r, { plan: cleanPlan(plain(usePlan().$state)), history: cleanHistory(plain(useSession().history)), favs: cleanFavs(plain(useFavs().list)), profile:cleanProfile(readLocal('gainz_profile')),prefs:cleanPrefs(readLocal('gainz_prefs')),weights:cleanWeights(readLocal('gainz_weight_history',[])),updatedAt: Date.now() })
+      await setDoc(r, { plan: cleanPlan(plain(usePlan().$state)), history: cleanHistory([...plain(useSession().history), ...Object.entries(plain(useSession().tombs)).filter(([,v])=>Date.now()-Number(v)<90*864e5).map(([k,v])=>{const i=k.indexOf('|');return {date:k.slice(0,i),exerciseId:k.slice(i+1),sets:[],del:true,rev:v}})]), favs: cleanFavs(plain(useFavs().list)), profile:cleanProfile(readLocal('gainz_profile')),prefs:cleanPrefs(readLocal('gainz_prefs')),weights:cleanWeights(readLocal('gainz_weight_history',[])),updatedAt: Date.now() })
       return true
     } catch { return false }
   }
@@ -45,13 +45,22 @@ export function useSync() {
       const d = s.data()
       if(d.profile && typeof d.profile==='object' && !accountStorage.getItem('gainz_profile'))accountStorage.setItem('gainz_profile',JSON.stringify(cleanProfile(d.profile)))
       if(d.prefs && typeof d.prefs==='object' && !accountStorage.getItem('gainz_prefs')){const cp=cleanPrefs(d.prefs);accountStorage.setItem('gainz_prefs',JSON.stringify(cp));try{const i18n=useNuxtApp().$i18n as any;if(i18n.locale.value!==cp.language)i18n.setLocale(cp.language)}catch{}}
+      try{const lp=JSON.parse(accountStorage.getItem('gainz_prefs')||'{}').language;if(lp==='en'||lp==='ar'){const i18n=useNuxtApp().$i18n as any;if(i18n.locale.value!==lp)i18n.setLocale(lp)}}catch{}
       if(Array.isArray(d.weights))accountStorage.setItem('gainz_weight_history',JSON.stringify(cleanWeights(d.weights)))
       const cp = cleanPlan(d.plan); if (cp) { usePlan().$patch(state=>Object.assign(state,cp)); usePlan().save() }
       const ses = useSession()
       if (Array.isArray(d.history)) { const rh = cleanHistory(d.history)
         const k = (h: any) => `${h.date}|${h.exerciseId}`
-        const have = new Set(ses.history.map(k))
-        ses.history = [...ses.history, ...rh.filter((h: any) => !have.has(k(h)))].sort((a: any, b: any) => a.date.localeCompare(b.date))
+        // per entry, the newest change wins: edits carry rev, deletions are tombstones
+        const win = new Map<string, { rev: number; e: any | null }>()
+        const put = (key: string, rev: number, e: any | null) => { const c = win.get(key); if (!c || rev > c.rev || (rev === c.rev && e === null)) win.set(key, { rev, e }) }
+        for (const h of ses.history) put(k(h), Number(h.rev) || 0, h)
+        for (const [key, rev] of Object.entries(ses.tombs)) put(key, Number(rev) || 0, null)
+        for (const h of rh) { if ((h as any).del) put(k(h), Number(h.rev) || 0, null); else if (!win.has(k(h)) || (Number(h.rev) || 0) > win.get(k(h))!.rev) put(k(h), Number(h.rev) || 0, h) }
+        ses.history = [...win.values()].filter(w => w.e).map(w => { const e = { ...w.e }; if (!e.rev) delete e.rev; delete e.del; return e }).sort((a: any, b: any) => a.date.localeCompare(b.date))
+        const tombs: Record<string, number> = {}
+        for (const [key, w] of win) if (!w.e && Date.now() - w.rev < 90 * 864e5) tombs[key] = w.rev
+        ses.tombs = tombs
         ses.persist()
       }
       if (Array.isArray(d.favs)) {
