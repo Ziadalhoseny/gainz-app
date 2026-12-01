@@ -25,8 +25,8 @@ export default defineNuxtConfig({
   app: {
     head: {
       title: 'GainZ', meta: [{ name: 'theme-color', content: '#080808' }],
-      script: [{ innerHTML: "try{var s=sessionStorage.getItem('gainz_splash')}catch(e){var s=null};if(!s||/[?&]splash\\b/.test(location.search)){document.documentElement.classList.add('splash-pending')}" }],
-      style: [{ innerHTML: 'html.splash-pending body{background:radial-gradient(58% 42% at 50% 38%,#7a100e 0%,#250606 45%,#0a0404 75%,#080808 100%)}html.splash-pending #__nuxt{visibility:hidden}@media(min-width:768px){html.splash-pending body{background:linear-gradient(180deg,#3b3a3a 0%,#4a4443 25%,#623534 50%,#8a1c1b 75%,#ce1514 100%)}}' }]
+      script: [{ innerHTML: "try{var s=sessionStorage.getItem('gainz_splash')}catch(e){var s=null};if(s&&!/[?&]splash\\b/.test(location.search)){document.documentElement.classList.add('splash-done')}" }],
+      style: [{ innerHTML: 'html.splash-done .splash-bg{display:none}' }]
     },
     pageTransition: { name: 'page', mode: 'out-in' }
   }

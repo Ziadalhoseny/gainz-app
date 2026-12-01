@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useAuth } from '~/stores/auth'
 definePageMeta({ layout: false })
-const a = useAuth(); const name = ref(''); const email = ref(''); const pw = ref(''); const mode = ref<'in' | 'up' | 'reset' | 'sent'>('in'); const note = ref('')
+const a = useAuth(); const name = ref(''); const email = ref(''); const pw = ref(''); const showPw = ref(false); const mode = ref<'in' | 'up' | 'reset' | 'sent'>('in'); const note = ref('')
 const cooldown=ref(0);let resetTick:any;onBeforeUnmount(()=>clearInterval(resetTick));function beginCooldown(){cooldown.value=60;clearInterval(resetTick);resetTick=setInterval(()=>{if(cooldown.value>0)cooldown.value--;else clearInterval(resetTick)},1000)}
 const { locale, setLocale } = useI18n()
 const msg: Record<string, string> = { 'auth/invalid-credential': 'Wrong email or password.', 'auth/email-already-in-use': 'That email already has an account.', 'auth/weak-password': 'Use at least 8 characters.', 'auth/invalid-email': 'Check the email address.' }
@@ -26,7 +26,7 @@ async function google() { if (await a.google()) await navigateTo(sessionStorage.
       <h2 class="hidden md:block text-xl font-bold">{{ $tr(mode === 'in' ? 'Sign in' : 'Create account') }}</h2>
       <label v-if="mode === 'up'" class="block text-xs text-[#CDCBCA]/80 mt-3">{{ $tr('Name') }}<input v-model="name" type="text" required maxlength="60" autocomplete="name" class="w-full bg-[#21242c] rounded-lg px-4 py-3 mt-1.5 text-sm text-white"></label>
       <label class="block text-xs text-[#CDCBCA]/80 mt-3">{{ $tr('Email') }}<input v-model="email" type="email" required class="w-full bg-[#21242c] rounded-lg px-4 py-3 mt-1.5 text-sm text-white"></label>
-      <label class="block text-xs text-[#CDCBCA]/80 mt-3">{{ $tr('Password') }}<input v-model="pw" type="password" required :minlength="mode === 'up' ? 8 : 6" class="w-full bg-[#21242c] rounded-lg px-4 py-3 mt-1.5 text-sm text-white"></label>
+      <label class="block text-xs text-[#CDCBCA]/80 mt-3">{{ $tr('Password') }}<span class="relative block"><input v-model="pw" :type="showPw ? 'text' : 'password'" required :minlength="mode === 'up' ? 8 : 6" :autocomplete="mode === 'up' ? 'new-password' : 'current-password'" class="w-full bg-[#21242c] rounded-lg px-4 pe-11 py-3 mt-1.5 text-sm text-white"><button type="button" class="pw-eye" :aria-label="$tr(showPw ? 'Hide password' : 'Show password')" @click="showPw = !showPw"><svg v-if="!showPw" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><svg v-else width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/><line x1="3" y1="3" x2="21" y2="21"/></svg></button></span></label>
       <div class="text-end mt-2"><button type="button" class="text-xs font-semibold" @click="mode = 'reset'">{{ $tr('Forgot password?') }}</button></div>
       <p v-if="a.error" class="text-sm text-[#ff6b6a] mt-2">{{ $tr(msg[a.error] || 'Something went wrong. Try again.') }}</p>
       <button class="btn-dark w-full mt-4 border border-[#CDCBCA]/60 !py-3.5">{{ $tr(mode === 'in' ? 'Sign in' : 'Create account') }}</button>
@@ -57,6 +57,8 @@ async function google() { if (await a.google()) await navigateTo(sessionStorage.
 </template>
 
 <style scoped>
+.pw-eye{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:12px;color:#CDCBCA;opacity:.75;transition:opacity .15s;padding:4px;display:grid;place-items:center}
+.pw-eye:active{opacity:.4}
 .google-button{background:#23262d;border-radius:9px;font-weight:600}
 @media(min-width:768px){.auth-screen>form{padding-top:32px;padding-bottom:36px}.auth-screen>form h2{font-size:28px}.auth-screen input{padding-top:16px;padding-bottom:16px}.auth-screen>form>div.text-center.text-xs{margin:20px 0}}
 @media(max-width:767px){.auth-screen{padding-top:68px;padding-inline:24px}.auth-screen h1{font-size:38px;line-height:1.12;margin-top:48px}.auth-screen>form{margin-top:42px}.auth-screen>form input{padding-top:17px;padding-bottom:17px}.auth-screen>form>label{margin-top:22px}.auth-screen>form>div.text-center.text-xs.my-2\.5{display:none}.google-button{margin-top:14px}.auth-screen>form>button.block{margin-top:28px}}

@@ -21,14 +21,20 @@ export const useCatalog = defineStore('catalog', {
       this.loading = true; this.error = ''
       const gz = useState<number>('gz-loading', () => 0); gz.value++
       try {
-        let cursor: string | undefined; const all: Exercise[] = []
+        // The upstream API can repeat a page (its cursor does not always advance),
+        // so dedupe by exerciseId and stop when a page adds nothing new or the cursor repeats.
+        let cursor: string | undefined; const all: Exercise[] = []; const seen = new Set<string>()
         for (let page = 0; page < 6; page++) {
           const r: any = await $fetch('/api/exercises', { query: { muscle: apiMuscle, search: search || undefined, limit: 100, cursor } })
-          all.push(...(r.data || []))
-          this.total[key] = r.meta?.total ?? all.length
-          if (r.meta?.hasNextPage && r.meta?.nextCursor) cursor = r.meta.nextCursor; else break
+          const fresh = (r.data || []).filter((e: Exercise) => e?.exerciseId && !seen.has(e.exerciseId))
+          fresh.forEach((e: Exercise) => seen.add(e.exerciseId))
+          all.push(...fresh)
+          const next = r.meta?.hasNextPage ? r.meta?.nextCursor : undefined
+          if (!fresh.length || !next || next === cursor) break
+          cursor = next
         }
         this.byMuscle[key] = all
+        this.total[key] = all.length
       } catch (e) { this.error = 'load-failed' } finally { this.loading = false; gz.value-- }
     }
   }
