@@ -64,7 +64,7 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
         <p class="text-sm text-[#CDCBCA]/80 mt-1">{{ $tr('We could not reach the exercise library. Try again in a moment.') }}</p>
         <button class="btn-dark w-full md:w-auto md:px-6 mt-4 !border-[#CDCBCA]" @click="retry">{{ $tr('Try again') }}</button>
       </div>
-      <div class="card p-6 bg-[#121212] text-center"><b>{{ $tr('Exercise media') }}</b><p class="text-sm text-[#CDCBCA] mt-3">{{ $tr('GIFs load directly from ExerciseDB. Reconnect to load exercise media.') }}</p></div>
+      <div class="card p-6 bg-[#121212] text-center"><b>{{ $tr('Exercise media') }}</b><p class="text-sm text-[#CDCBCA] mt-3">{{ $tr("GIFs can't load offline. Reconnect to load exercise media.") }}</p></div>
     </div>
   </div>
   <div v-else class="md:grid md:grid-cols-[540px_1fr] gap-4 mt-4">

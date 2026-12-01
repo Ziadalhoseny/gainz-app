@@ -34,7 +34,7 @@ export const AR: Record<string,string> = {
   "Health notice": "تنبيه صحي",
   "GainZ is not medical advice. Talk to a doctor before starting a new training plan.": "GainZ مش نصيحة طبية. كلّم دكتور قبل ما تبدأ خطة تمرين جديدة.",
   "Content": "المحتوى",
-  "Exercise data and GIFs are provided by AscendAPI and belong to their owners. GainZ is a non-commercial project.": "بيانات التمارين والصور المتحركة مقدمة من AscendAPI وملك أصحابها. GainZ مشروع غير تجاري.",
+  "Exercise data and GIFs belong to their owners. GainZ is a non-commercial project.": "بيانات التمارين والصور المتحركة ملك أصحابها. GainZ مشروع غير تجاري.",
   "Changes": "التغييرات",
   "We may update these terms. The date at the top shows the latest version.": "ممكن نحدّث الشروط دي. التاريخ في الأعلى بيبيّن آخر إصدار.",
   "What we store": "اللي بنخزّنه",
@@ -42,7 +42,7 @@ export const AR: Record<string,string> = {
   "Why we store it": "ليه بنخزّنه",
   "To show your plans and progress and to keep them when you change device.": "عشان نعرض خططك وتطورك ونحافظ عليهم لما تغيّر الجهاز.",
   "Sharing": "المشاركة",
-  "We do not sell your data. We do not show ads. Exercise GIFs load from AscendAPI, which does not receive your personal data.": "منبيعش بياناتك ومبنعرضش إعلانات. الصور المتحركة بتتحمّل من AscendAPI واللي مبتستلمش بياناتك الشخصية.",
+  "We do not sell your data. We do not show ads. Exercise GIFs load from an external provider, which does not receive your personal data.": "منبيعش بياناتك ومبنعرضش إعلانات. الصور المتحركة بتتحمّل من مصدر خارجي واللي مبتستلمش بياناتك الشخصية.",
   "Your control": "تحكمك",
   "You can export your data or delete your account from Settings. Deleting removes your data.": "تقدر تصدّر بياناتك أو تمسح حسابك من الإعدادات. المسح بيشيل بياناتك.",
   "Contact": "التواصل",
@@ -428,5 +428,5 @@ export const AR: Record<string,string> = {
   "Stay": "خليك هنا",
   "Use at least 8 characters.": "استخدم ٨ حروف على الأقل.",
   "Exercise media": "صور التمرين",
-  "GIFs load directly from ExerciseDB. Reconnect to load exercise media.": "صور التمرين بتتحمّل من ExerciseDB مباشرة. اتصل بالإنترنت عشان تحمّلها."
+  "GIFs can't load offline. Reconnect to load exercise media.": "الصور المتحركة مش بتتحمّل من غير نت. اتصل بالإنترنت عشان تحمّلها."
 }
