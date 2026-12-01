@@ -28,7 +28,7 @@ async function pw() { if (email.value && await a.reset(email.value)) resetSent.v
 function closeDel() { delOpen.value = false; confirm.value = '' }
 </script>
 <template>
-  <div class="md:flex md:items-start md:justify-between">
+  <div class="md:flex md:items-start md:justify-between max-md:-mt-4">
     <div><h1 class="text-3xl md:text-4xl font-extrabold">{{ $t('settings.title') }}</h1><p class="max-md:!hidden md:block text-sm text-[#CDCBCA]/80 mt-1">{{ $tr('Manage your account and preferences') }}</p></div>
     <button class="max-md:!hidden md:block btn-dark border border-[#CDCBCA]/60 !px-6" @click="save">{{ saved ? $tr('Saved') : $tr('Save changes') }}</button>
   </div>

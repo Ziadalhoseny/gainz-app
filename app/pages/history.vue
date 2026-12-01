@@ -17,7 +17,7 @@ const { locale } = useI18n()
 const d = (iso: string) => new Date(iso).toLocaleDateString(locale.value === 'ar' ? 'ar-EG' : 'en', { month: 'short', day: 'numeric' })
 </script>
 <template>
-  <div class="md:flex md:items-start md:justify-between">
+  <div class="md:flex md:items-start md:justify-between max-md:-mt-4">
     <div>
       <h1 class="text-3xl md:text-4xl font-extrabold">{{ $tr('Workout history') }}</h1>
       <p class="text-sm text-[#CDCBCA] mt-1">{{ $tr('Tap a set to edit or delete it') }}</p>

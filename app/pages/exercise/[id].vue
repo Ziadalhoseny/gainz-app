@@ -55,7 +55,6 @@ function addToPlan() {
       <NuxtLink :to="`/workout/${id}`" class="btn-red block text-center">{{ $tr('Log sets') }}</NuxtLink>
     </div>
     <div v-if="chooseDay" class="fixed inset-0 z-50 bg-black/75 grid place-items-center p-4"><div class="card bg-[#111] p-5 w-full max-w-md"><h2 class="text-xl font-bold">{{ $tr('Choose day') }}</h2><select v-model="selectedDay" class="w-full bg-[#23262d] p-3 mt-3"><option v-for="(day,i) in plan.days" :key="i" :value="i">{{ i+1 }} · {{ $tr(day.name) }}</option></select><button class="btn-red mt-4" @click="addToPlan();chooseDay=false">{{ $tr('Add to plan') }}</button><button class="btn-dark ms-3" @click="chooseDay=false">{{ $tr('Cancel') }}</button></div></div>
-    <p class="mt-4 text-xs text-[#CDCBCA]/70">{{ $tr('Exercise data by ExerciseDB / AscendAPI (non-commercial)') }}</p>
   </div>
   <p v-else class="mt-4 text-[#CDCBCA]">{{ $tr('Loading…') }}</p>
 </template>

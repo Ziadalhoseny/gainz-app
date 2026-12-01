@@ -30,7 +30,7 @@ onMounted(() => { const d = useRoute().query.q; if (d) { search.value = String(d
 const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
 </script>
 <template>
-  <div class="md:flex md:items-start md:justify-between">
+  <div class="md:flex md:items-start md:justify-between max-md:-mt-4">
     <div><h1 class="text-3xl md:text-4xl font-extrabold">{{ t("muscles.title") }}</h1><p class="text-sm text-[#CDCBCA]/80">{{ q ? $tr('Search by name and filter by equipment') : errView ? $tr('Something went wrong') : t("muscles.hint") }}</p></div>
     <input v-if="!q && !errView" v-model="search" :placeholder="$tr('Search exercises…')" class="mt-3 md:mt-0 w-full md:w-60 bg-[#21242c] rounded-lg px-4 py-2.5 text-sm">
   </div>

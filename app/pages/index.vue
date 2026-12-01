@@ -39,7 +39,6 @@ const startUrl = computed(() => !plan.active ? '/plan' : picked.value[0] ? '/wor
     <NuxtLink :to="startUrl" class="card p-4"><div class="text-xs text-[#CDCBCA]">{{ $tr('Next up') }}</div><div class="font-bold capitalize">{{ nextExercise?.name || $tr(today?.name || 'Workout') }}</div><div class="text-xs text-[#CDCBCA]">{{ today?.muscles.map((m: string)=>$tr(m)).join(' · ') }}</div></NuxtLink>
     <NuxtLink to="/progress" class="card p-4"><div class="text-xs text-[#CDCBCA]">{{ bestEntry?.name || $tr('Best weight') }}</div><div class="font-bold text-[#D41514]">{{ bestEntry ? Math.max(0,...bestEntry.sets.filter(s=>s.done&&!s.warmup).map(s=>s.kg))+' '+$tr('kg') : $tr('No data yet') }}</div></NuxtLink>
   </div>
-  <p class="mt-4 text-xs text-[#CDCBCA]">{{ t('credit') }}</p>
 </template>
 
 <style scoped>
