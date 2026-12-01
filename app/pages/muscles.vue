@@ -18,6 +18,12 @@ const groups = computed(() => groupByEquipment(list.value))
 const openEq = ref<string | null>(null)
 const toggleEq = (g: string) => { openEq.value = openEq.value === g ? null : g }
 watch(sel, () => { openEq.value = null })
+// Tapping a muscle (chip or figure) must visibly open its list: auto-expand the first
+// equipment group once loaded and scroll the list into view.
+const listCard = ref<HTMLElement | null>(null)
+const tapped = ref(false)
+function pickMuscle(k: string) { tapped.value = true; sel.value = k }
+watch(groups, (g) => { if (tapped.value && g.length) { tapped.value = false; openEq.value = g[0]!.name; nextTick(() => listCard.value?.scrollIntoView({ behavior: 'smooth', block: 'start' })) } })
 let tm: any
 watch([sel, search], () => { if (search.value) return; clearTimeout(tm); tm = setTimeout(() => store.loadAll(cur.value.api, effSearch.value), 0) }, { immediate: true })
 const online = ref(true)
@@ -83,7 +89,7 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
         <template v-for="m in MUSCLES" :key="m.key">
           <template v-for="(zn, i) in m.zones" :key="m.key + i">
             <button v-if="zn.f === f" :aria-label="label(m.key)" class="absolute rounded-[50%] transition hover:bg-[#D41514]/25"
-              :style="{ left: zn.x + '%', top: zn.y + '%', width: zn.w + '%', height: zn.h + '%' }" @click="sel = m.key" />
+              :style="{ left: zn.x + '%', top: zn.y + '%', width: zn.w + '%', height: zn.h + '%' }" @click="pickMuscle(m.key)" />
           </template>
         </template>
       </div>
@@ -92,7 +98,7 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
       <NuxtLink to="/favourites" class="btn-dark inline-block text-sm !py-2 !px-4 border-[#CDCBCA]/60 mb-3 max-md:mt-2">{{ $tr('Favourites ›') }}</NuxtLink>
       <div class="flex flex-wrap gap-2 mt-4 md:mt-0">
         <button v-for="m in MUSCLES" :key="m.key" class="chip rounded-full px-4 py-1.5 text-sm border border-[#333]"
-          :class="[['front delts','side delts','rear delts','forearms'].includes(m.key) ? 'max-md:hidden' : '', sel === m.key ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]']" @click="sel = m.key">{{ label(m.key) }}</button>
+          :class="[['front delts','side delts','rear delts','forearms'].includes(m.key) ? 'max-md:hidden' : '', sel === m.key ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]']" @click="pickMuscle(m.key)">{{ label(m.key) }}</button>
       </div>
       <div v-if="!online" class="card mt-4 p-4 bg-[#121212] !border-[#D41514] flex items-center justify-between gap-3">
         <div><b>{{ $tr('You are offline') }}</b><div class="text-xs text-[#CDCBCA]">{{ $tr('Logged sets are saved on this device.') }}</div></div>
@@ -104,7 +110,7 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
         <p class="text-sm text-[#CDCBCA] mt-1">{{ $tr('We could not reach the exercise library. Try again in a moment.') }}</p>
         <button class="btn-dark w-full mt-4 !border-[#CDCBCA]" @click="retry">{{ $tr('Try again') }}</button>
       </div>
-      <div class="card mt-4 p-3 bg-black">
+      <div ref="listCard" class="card mt-4 p-3 bg-black">
         <div class="flex justify-between items-center px-1 pt-1"><b>{{ label(sel) }}</b><span class="text-xs text-[#CDCBCA]">{{ store.total[allKey] ?? '…' }} {{ $tr('exercises') }}</span></div>
         <p v-if="store.loading && !list.length" class="animate-pulse text-[#CDCBCA] mt-3 px-1 pb-1">{{ $tr('Loading exercises…') }}</p>
         <p v-if="!store.loading && !list.length && !store.error" class="text-[#CDCBCA] mt-3 px-1 pb-1">{{ $tr('No exercises found') }}</p>
