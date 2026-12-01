@@ -16,7 +16,7 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
   </div>
   <div class="plan-progress h-1 bg-[#333] rounded mt-4" :class="{ 'all-open': all }"><div class="h-1 bg-[#D41514] rounded w-3/4"/></div>
   <div class="plan-columns md:grid md:grid-cols-2 gap-4 mt-4 md:mt-[29px]" :class="{ 'all-open': all }">
-    <div class="card p-4 bg-black max-h-[420px] max-md:max-h-none plan-scroll overflow-y-auto max-md:!border-0 max-md:!p-0" :class="all ? 'is-all' : 'max-md:h-[20.3rem]'">
+    <div class="p-4 max-h-[420px] max-md:max-h-none plan-scroll overflow-y-auto max-md:!p-0" :class="all ? 'is-all' : 'max-md:h-[20.3rem]'">
       <div class="flex justify-between mb-3 max-md:hidden items-center"><b class="text-[17px]">{{ $tr('Training system') }}</b><span class="text-[13px] text-[#CDCBCA]">{{ $tr('9 options · scroll') }}</span></div>
       <button v-for="p in PRESETS" :key="p.id" class="w-full text-start rounded-xl p-3 mb-2 border flex justify-between items-center transition hover:border-[#D41514]/60" :class="plan.split === p.id ? 'border-[#D41514] bg-[#140505]' : 'border-[#262626] bg-black'" @click="plan.setSplit(p.id)">
         <span><b class="block">{{ $tr(p.name) }}</b><span class="text-xs text-[#CDCBCA]">{{ $tr(p.sub) }}</span></span>
