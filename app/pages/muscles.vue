@@ -41,9 +41,9 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
     <div class="card bg-[#111] p-4">
       <div class="relative"><input v-model="search" autofocus :placeholder="$tr('Search exercises…')" class="w-full bg-[#21242c] rounded-lg px-4 py-3 font-medium"><button class="absolute end-4 top-1/2 -translate-y-1/2 text-[#CDCBCA]" :aria-label="$tr('Clear')" @click="search = ''">×</button></div>
       <div class="text-sm text-[#CDCBCA]/80 mt-4">{{ $tr('Muscle') }}</div>
-      <div class="flex gap-2 mt-2 overflow-x-auto md:flex-wrap"><button v-for="g in ['All', ...Object.keys(GROUPS)]" :key="g" class="rounded-full px-4 py-1.5 text-sm border whitespace-nowrap" :class="grp === g ? 'bg-[#D41514] border-[#D41514] font-bold' : 'border-[#444] bg-[#111]'" @click="grp = g">{{ $tr(g) }}</button></div>
+      <div class="flex gap-2 mt-2 overflow-x-auto md:flex-wrap"><button v-for="g in ['All', ...Object.keys(GROUPS)]" :key="g" class="chip rounded-full px-4 py-1.5 text-sm border whitespace-nowrap" :class="grp === g ? 'bg-[#D41514] border-[#D41514] font-bold' : 'border-[#444] bg-[#111]'" @click="grp = g">{{ $tr(g) }}</button></div>
       <div class="text-sm text-[#CDCBCA]/80 mt-4">{{ $tr('Equipment') }}</div>
-      <div class="flex gap-2 mt-2 overflow-x-auto md:flex-wrap"><button v-for="g in ['All', ...EQS]" :key="g" class="rounded-full px-4 py-1.5 text-sm border whitespace-nowrap" :class="eq === g ? 'bg-[#D41514] border-[#D41514] font-bold' : 'border-[#444] bg-[#111]'" @click="eq = g">{{ $tr(g) }}</button></div>
+      <div class="flex gap-2 mt-2 overflow-x-auto md:flex-wrap"><button v-for="g in ['All', ...EQS]" :key="g" class="chip rounded-full px-4 py-1.5 text-sm border whitespace-nowrap" :class="eq === g ? 'bg-[#D41514] border-[#D41514] font-bold' : 'border-[#444] bg-[#111]'" @click="eq = g">{{ $tr(g) }}</button></div>
     </div>
     <div class="flex justify-between text-sm text-[#CDCBCA]/80 mt-4"><span>{{ store.loading && !sres.length ? $tr('Loading…') : sres.length + ' ' + $tr('results for') + ' "' + q + '"' }}</span><button @click="descending = !descending">{{ $tr(descending ? 'Sort: Z to A' : 'Sort: A to Z') }}</button></div>
     <p v-if="!store.loading && !sres.length" class="text-center text-[#CDCBCA] mt-8">{{ $tr('No exercises found') }}</p>
@@ -86,10 +86,10 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
     <div>
       <NuxtLink to="/favourites" class="btn-dark inline-block text-sm !py-2 !px-4 border-[#CDCBCA]/60 mb-3 max-md:mt-2">{{ $tr('Favourites ›') }}</NuxtLink>
       <div class="flex flex-wrap gap-2 mt-4 md:mt-0">
-        <button v-for="m in MUSCLES" :key="m.key" class="rounded-full px-4 py-1.5 text-sm border border-[#333]"
+        <button v-for="m in MUSCLES" :key="m.key" class="chip rounded-full px-4 py-1.5 text-sm border border-[#333]"
           :class="[['front delts','side delts','rear delts','forearms'].includes(m.key) ? 'max-md:hidden' : '', sel === m.key ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]']" @click="sel = m.key">{{ label(m.key) }}</button>
       </div>
-      <div class="card mt-4 p-4 md:hidden flex justify-between bg-black cursor-pointer" @click="showList = !showList"><b>{{ label(sel) }}</b><span class="text-xs text-[#CDCBCA]">{{ store.total[key] ?? '…' }} {{ $tr('exercises') }} ›</span></div>
+      <div class="card mt-4 p-4 md:hidden flex justify-between bg-black cursor-pointer transition hover:border-[#D41514] active:brightness-90" @click="showList = !showList"><b>{{ label(sel) }}</b><span class="text-xs text-[#CDCBCA]">{{ store.total[key] ?? '…' }} {{ $tr('exercises') }} ›</span></div>
       <div v-if="!online" class="card mt-4 p-4 bg-[#121212] !border-[#D41514] flex items-center justify-between gap-3">
         <div><b>{{ $tr('You are offline') }}</b><div class="text-xs text-[#CDCBCA]">{{ $tr('Logged sets are saved on this device.') }}</div></div>
         <button class="text-[#D41514] font-bold" @click="retry">{{ $tr('Retry') }}</button>

@@ -37,7 +37,7 @@ const pts = (id: string) => ses.history.filter(h => h.exerciseId === id).map(h =
   <template v-if="names.length">
     <div class="md:flex md:items-start md:justify-between">
       <p class="text-sm text-[#CDCBCA]/80 mt-2 md:-mt-1">{{ cur![1] }} · {{ $tr('last 6 weeks') }}</p>
-      <div class="flex gap-2 mt-3 md:-mt-12 overflow-x-auto"><button v-for="[id, name] in names" :key="id" class="rounded-full px-4 py-1.5 text-sm whitespace-nowrap" :class="cur![0] === id ? 'bg-[#D41514] font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]' : 'bg-black border border-[#222]'" @click="selId = id">{{ name }}</button></div>
+      <div class="flex gap-2 mt-3 md:-mt-12 overflow-x-auto"><button v-for="[id, name] in names" :key="id" class="chip rounded-full px-4 py-1.5 text-sm whitespace-nowrap" :class="cur![0] === id ? 'bg-[#D41514] font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]' : 'bg-black border border-[#222]'" @click="selId = id">{{ name }}</button></div>
     </div>
     <div class="progress-grid mt-4 md:grid md:grid-cols-[2fr_1fr] gap-4 items-stretch">
       <div class="card bg-[#121212] p-5">

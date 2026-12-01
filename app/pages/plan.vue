@@ -18,7 +18,7 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
   <div class="plan-columns md:grid md:grid-cols-2 gap-4 mt-4 md:mt-[29px]" :class="{ 'all-open': all }">
     <div class="card p-4 bg-black max-h-[420px] max-md:max-h-none plan-scroll overflow-y-auto max-md:!border-0 max-md:!p-0" :class="all ? 'is-all' : 'max-md:h-[20.3rem]'">
       <div class="flex justify-between mb-3 max-md:hidden items-center"><b class="text-[17px]">{{ $tr('Training system') }}</b><span class="text-[13px] text-[#CDCBCA]">{{ $tr('9 options · scroll') }}</span></div>
-      <button v-for="p in PRESETS" :key="p.id" class="w-full text-start rounded-xl p-3 mb-2 border flex justify-between items-center" :class="plan.split === p.id ? 'border-[#D41514] bg-[#140505]' : 'border-[#262626] bg-black'" @click="plan.setSplit(p.id)">
+      <button v-for="p in PRESETS" :key="p.id" class="w-full text-start rounded-xl p-3 mb-2 border flex justify-between items-center transition hover:border-[#D41514]/60" :class="plan.split === p.id ? 'border-[#D41514] bg-[#140505]' : 'border-[#262626] bg-black'" @click="plan.setSplit(p.id)">
         <span><b class="block">{{ $tr(p.name) }}</b><span class="text-xs text-[#CDCBCA]">{{ $tr(p.sub) }}</span></span>
         <span class="w-4 h-4 rounded-full border border-[#888] grid place-items-center"><span v-if="plan.split === p.id" class="w-2 h-2 rounded-full bg-[#D41514]"/></span>
       </button>
@@ -27,18 +27,18 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
       <div v-for="(d, i) in plan.days" :key="i" class="card p-4 bg-black max-md:!bg-transparent max-md:!border-0 max-md:!p-0 max-md:!shadow-none" :class="i > 0 ? 'max-md:hidden' : ''">
         <b>{{ $tr('Day') }} {{ i + 1 }} · {{ $tr(d.name) }}<span class="md:hidden">&nbsp;{{ $tr('muscles') }}</span></b>
         <div class="muscle-chips flex flex-wrap gap-2 mt-3 md:mt-[10px]">
-          <button v-for="m in d.muscles" :key="m" class="bg-[#D41514] rounded-full px-3 py-1 text-sm font-semibold md:!px-[16px] md:!py-[9px] md:!text-[15px]" :aria-label="$tr('Remove') + ' ' + $tr(m)" @click="plan.removeMuscle(i, m)">{{ $tr(m) }}</button>
-          <button class="max-md:hidden rounded-full px-3 py-1 text-sm border border-[#444] md:!px-[16px] md:!py-[9px] md:!text-[15px]" @click="adding = adding === i ? null : i">{{ $tr('+ Add') }}</button>
+          <button v-for="m in d.muscles" :key="m" class="chip bg-[#D41514] rounded-full px-3 py-1 text-sm font-semibold md:!px-[16px] md:!py-[9px] md:!text-[15px]" :aria-label="$tr('Remove') + ' ' + $tr(m)" @click="plan.removeMuscle(i, m)">{{ $tr(m) }}</button>
+          <button class="chip max-md:hidden rounded-full px-3 py-1 text-sm border border-[#444] md:!px-[16px] md:!py-[9px] md:!text-[15px]" @click="adding = adding === i ? null : i">{{ $tr('+ Add') }}</button>
         </div>
         <div v-if="adding === i" class="flex flex-wrap gap-2 mt-2">
-          <button v-for="m in free(i)" :key="m" class="rounded-full px-3 py-1 text-xs border border-[#444]" @click="plan.addMuscle(i, m)">{{ $tr(m) }}</button>
+          <button v-for="m in free(i)" :key="m" class="chip rounded-full px-3 py-1 text-xs border border-[#444]" @click="plan.addMuscle(i, m)">{{ $tr(m) }}</button>
         </div>
       </div>
       <div class="max-md:hidden flex items-center gap-3 text-sm"><span class="text-[#CDCBCA]">{{ $tr('Days') }}</span>
         <button class="btn-dark !py-1 !px-3" @click="plan.setCount(plan.days.length - 1)">−</button><b>{{ plan.days.length }}</b>
         <button class="btn-dark !py-1 !px-3" @click="plan.setCount(plan.days.length + 1)">+</button></div>
   <div class="flex gap-2 max-md:hidden">
-    <button v-for="p in ['day', 'week', 'month']" :key="p" class="rounded-full px-4 py-1.5 text-sm border border-[#333] capitalize" :class="plan.period === p ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]'" @click="plan.period = p as any">{{ $tr(p.charAt(0).toUpperCase() + p.slice(1)) }}</button>
+    <button v-for="p in ['day', 'week', 'month']" :key="p" class="chip rounded-full px-4 py-1.5 text-sm border border-[#333] capitalize" :class="plan.period === p ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]'" @click="plan.period = p as any">{{ $tr(p.charAt(0).toUpperCase() + p.slice(1)) }}</button>
   </div>
 
     </div>

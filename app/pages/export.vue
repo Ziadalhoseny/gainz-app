@@ -38,7 +38,7 @@ function exportFile() {
     </div>
     <div class="export-format card bg-[#111] p-4 mt-4 md:mt-0">
       <b>{{ $tr('Format') }}</b>
-      <div class="flex gap-2 mt-3"><button class="rounded-full px-4 py-1.5 text-sm" :class="fmt === 'json' ? 'bg-[#D41514] font-bold' : 'border border-[#444]'" @click="fmt = 'json'">JSON</button><button class="rounded-full px-4 py-1.5 text-sm" :class="fmt === 'csv' ? 'bg-[#D41514] font-bold' : 'border border-[#444]'" @click="fmt = 'csv'">CSV</button></div>
+      <div class="flex gap-2 mt-3"><button class="chip rounded-full px-4 py-1.5 text-sm" :class="fmt === 'json' ? 'bg-[#D41514] font-bold' : 'border border-[#444]'" @click="fmt = 'json'">JSON</button><button class="chip rounded-full px-4 py-1.5 text-sm" :class="fmt === 'csv' ? 'bg-[#D41514] font-bold' : 'border border-[#444]'" @click="fmt = 'csv'">CSV</button></div>
       <p v-if="fmt==='csv'" class="text-sm text-[#CDCBCA] mt-3">{{ $tr('CSV includes workout sets only. Choose JSON for a full backup.') }}</p><p class="text-sm text-[#CDCBCA]/80 mt-3">{{ $tr('Your file is saved to this device. Use it as a backup or to move to a new phone.') }}</p>
       <button class="btn-dark w-full mt-4 border border-[#CDCBCA]/60 !py-3" @click="exportFile">{{ $tr('Export file') }}</button>
       <p v-if="last" class="text-xs text-[#CDCBCA]/80 text-center mt-3">{{ $tr('Last export') }}: {{ last }}</p>

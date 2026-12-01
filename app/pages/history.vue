@@ -22,7 +22,7 @@ const d = (iso: string) => new Date(iso).toLocaleDateString(locale.value === 'ar
       <h1 class="text-3xl md:text-4xl font-extrabold">{{ $tr('Workout history') }}</h1>
       <p class="text-sm text-[#CDCBCA] mt-1">{{ $tr('Tap a set to edit or delete it') }}</p>
     </div>
-    <div class="flex gap-2 mt-3 md:mt-0 overflow-x-auto"><button v-for="c in chips" :key="c" class="rounded-full px-4 py-1.5 text-sm border border-[#222]" :class="f === c ? 'bg-[#D41514] border-[#D41514] font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]' : 'bg-[#0b0b0b]'" @click="f = c; shown = 10">{{ $tr(c) }}</button></div>
+    <div class="flex gap-2 mt-3 md:mt-0 overflow-x-auto"><button v-for="c in chips" :key="c" class="chip rounded-full px-4 py-1.5 text-sm border border-[#222]" :class="f === c ? 'bg-[#D41514] border-[#D41514] font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]' : 'bg-[#0b0b0b]'" @click="f = c; shown = 10">{{ $tr(c) }}</button></div>
   </div>
   <p v-if="!rows.length" class="mt-4 text-[#CDCBCA]">{{ $tr(ses.history.length ? 'Nothing logged for this muscle yet.' : 'Nothing logged yet. Finish a set on any exercise and it appears here.') }}</p>
   <div class="mt-4 md:grid md:grid-cols-[1.3fr_1fr] gap-3 items-start">
@@ -30,7 +30,7 @@ const d = (iso: string) => new Date(iso).toLocaleDateString(locale.value === 'ar
     <div v-for="{ h, i } in rows.slice(0, shown)" :key="i" class="md:card md:p-5 md:bg-[#121212] mb-4 md:mb-0">
       <div class="flex justify-between items-center"><div><b class="capitalize md:text-lg">{{ h.name }}</b><div class="text-xs text-[#CDCBCA]">{{ d(h.date) }}<template v-if="h.day || dayOf(h.muscle)"> · {{ h.day ? $tr(h.day) : $tr(dayOf(h.muscle)) }}</template></div></div><span class="rounded-full bg-[#D41514] px-3 py-1 text-xs font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]">{{ h.sets.length }} {{ $tr(h.sets.length === 1 ? 'set' : 'sets') }}</span></div>
       <div v-for="(s, j) in h.sets" :key="j" class="mt-2">
-        <button class="w-full grid grid-cols-[1fr_auto_1fr] items-center rounded-full md:rounded-lg bg-[#080808] md:bg-[#23262d] border px-4 py-2.5 text-sm" :class="open === key(i, j) ? 'border-[#D41514]' : 'border-[#222] md:border-transparent'" @click="open === key(i, j) ? open = '' : edit(i, j)"><span class="text-start">{{ $tr('Set') }} {{ j + 1 }}</span><b>{{ s.reps }} × {{ s.kg }} {{ $tr('kg') }}</b><span class="text-end text-xs text-[#CDCBCA]">{{ $tr('Edit ·') }} <span class="text-[#D41514]"><span class="md:hidden">{{ $tr('Del') }}</span><span class="max-md:hidden">{{ $tr('Delete') }}</span></span></span></button>
+        <button class="w-full grid grid-cols-[1fr_auto_1fr] items-center rounded-full md:rounded-lg bg-[#080808] md:bg-[#23262d] border px-4 py-2.5 text-sm transition hover:border-[#D41514]/60" :class="open === key(i, j) ? 'border-[#D41514]' : 'border-[#222] md:border-transparent'" @click="open === key(i, j) ? open = '' : edit(i, j)"><span class="text-start">{{ $tr('Set') }} {{ j + 1 }}</span><b>{{ s.reps }} × {{ s.kg }} {{ $tr('kg') }}</b><span class="text-end text-xs text-[#CDCBCA]">{{ $tr('Edit ·') }} <span class="text-[#D41514]"><span class="md:hidden">{{ $tr('Del') }}</span><span class="max-md:hidden">{{ $tr('Delete') }}</span></span></span></button>
 
       </div>
         <div v-if="cur && cur.i === i" class="md:hidden card bg-[#121212] p-4 mt-2">
