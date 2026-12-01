@@ -4,7 +4,7 @@ import { accountStorage } from '~/utils/accountStorage'
 const planStore = usePlan(); onMounted(() => { planStore.restore(); try { const k = 'gainz:reminder-day'; const day = new Date().toLocaleDateString('en-CA'); const pr = JSON.parse(accountStorage.getItem('gainz_prefs') || '{}'); if (pr.reminders && 'Notification' in window && Notification.permission === 'granted' && localStorage.getItem(k) !== day) { localStorage.setItem(k, day); new Notification('GainZ', { body: 'Time to train today.' }) } } catch {} })
 const { t } = useI18n()
 const route = useRoute()
-const sec = computed(() => { const p = route.path; if (p === '/') return '/'; const m: [string, string][] = [['/muscles', '/muscles'], ['/exercise', '/muscles'], ['/favourites', '/muscles'], ['/plan', '/plan'], ['/workout', '/workout'], ['/history', '/progress'], ['/progress', '/progress'], ['/settings', '/settings'], ['/export', '/settings'], ['/about', '/settings'], ['/terms', '/settings'], ['/privacy', '/settings']]; return m.find(x => p.startsWith(x[0]))?.[1] ?? '' })
+const sec = computed(() => { const p = route.path; if (p === '/') return '/'; const m: [string, string][] = [['/muscles', '/muscles'], ['/exercise', '/muscles'], ['/favourites', '/muscles'], ['/plan', '/plan'], ['/workout', '/plan'], ['/history', '/progress'], ['/progress', '/progress'], ['/settings', '/settings'], ['/export', '/settings'], ['/about', '/settings'], ['/terms', '/settings'], ['/privacy', '/settings']]; return m.find(x => p.startsWith(x[0]))?.[1] ?? '' })
 const ON = '!text-[#e6e6e6] font-bold !border-[#D41514] bg-[#0d0d0d] shadow-[0_0_12px_rgba(212,21,20,.55),inset_0_0_8px_rgba(212,21,20,.25)]'
 const side = [
   { to: '/', k: 'home' }, { to: '/muscles', k: 'muscles' }, { to: '/plan', k: 'buildPlan' },
@@ -14,7 +14,7 @@ const ico: Record<string,string> = {
   muscles: '<path d="M3 10v4M6 8v8M18 8v8M21 10v4M6 12h12"/>',
   plan: '<rect x="5" y="4.5" width="14" height="16.5" rx="2.5"/><path d="M9.5 3h5v3h-5zM9 11h6M9 15h4"/>',
   progress: '<path d="M4 20h16M8 20v-6M12 20V7M16 20v-9"/>',
-  settings: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>'
+  settings: '<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>'
 }
 const bar = [
   { to: '/muscles', k: 'muscles' }, { to: '/plan', k: 'plan' }, null,

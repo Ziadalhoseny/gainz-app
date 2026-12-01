@@ -67,7 +67,7 @@ function save() { summary.value = ses.finish(id, ex.value.name, ex.value.targetM
  .workout-screen h1{font-size:28px}.exercise-gif{height:200px}.exercise-gif img{max-height:200px}
  .how-to,.last-time{display:none}.mobile-how{display:block}.resting .mobile-how{display:none}
  .log-panel{padding:0;background:transparent;border:0;box-shadow:none;min-height:0!important;border-radius:0}
- .set-row{background:#080808;min-height:64px;border-radius:22px;padding:10px 16px}
+ .set-row{background:#080808;min-height:57px;border-radius:22px;padding:10px 16px}
  .mobile-finish{margin-top:22px}.resting .log-panel>div:nth-child(2){display:none}
  .resting .add-set{display:none}.credit{margin-top:28px}
  .set-row input{appearance:textfield;width:36px}.set-row input::-webkit-inner-spin-button{appearance:none}
