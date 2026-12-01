@@ -30,16 +30,16 @@ const bar = [
       <div class="mt-auto text-[14px] text-[#8a8a8a]">{{ $tr(planStore.period.charAt(0).toUpperCase()+planStore.period.slice(1)) }} · GainZ</div>
     </aside>
     <main class="flex-1 min-w-0 min-h-screen p-4 pt-14 pb-32 md:px-10 md:pt-8 md:pb-7" :class="$route.path !== '/' ? 'hero-grad' : ''"><slot /></main>
-    <nav class="md:hidden fixed bottom-4 inset-x-[18px] h-[69px] z-10" :aria-label="$tr('Main')">
+    <nav class="md:hidden fixed bottom-[22px] inset-x-[18px] h-[69px] z-10" :aria-label="$tr('Main')">
       <div class="absolute inset-0 rounded-full border border-[#2c2c2c] shadow-[0_10px_28px_rgba(0,0,0,.55)]" style="background:linear-gradient(180deg,#1b1b1b,#0b0b0b)"/>
-      <div class="absolute left-1/2 -translate-x-1/2 top-0 w-[66px] h-[40px] rounded-b-full" style="background:linear-gradient(180deg,#4a0b0b,#2a0505)"/>
+      <div class="absolute left-1/2 -translate-x-1/2 top-0 w-[70px] h-[36px] rounded-b-full" style="background:linear-gradient(180deg,#4a0b0b,#2a0505)"/>
       <div class="relative h-full grid grid-cols-[1fr_1fr_70px_1fr_1fr] items-center">
         <template v-for="(b, i) in bar" :key="i">
           <NuxtLink v-if="b" :to="b.to" class="flex flex-col items-center gap-1 text-[11.5px] font-semibold text-[#8d8d8d]" :class="sec === b.to ? '!text-[#D41514]' : ''" active-class="">
             <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" v-html="ico[b.k]"/>
             <span>{{ t('nav.' + b.k) }}</span>
           </NuxtLink>
-          <NuxtLink v-else to="/" :aria-label="t('nav.home')" class="relative -mt-[44px] justify-self-center w-[61px] h-[61px] rounded-full grid place-items-center border border-[#ff5a58]/60 shadow-[0_0_26px_rgba(212,21,20,.65),0_8px_14px_rgba(0,0,0,.5)]" style="background:radial-gradient(circle at 50% 30%,#ef3030,#c01212 70%,#a30d0d)">
+          <NuxtLink v-else to="/" :aria-label="t('nav.home')" class="relative -mt-[44px] -translate-y-[31px] justify-self-center w-[61px] h-[61px] rounded-full grid place-items-center border border-[#ff5a58]/60 shadow-[0_0_26px_rgba(212,21,20,.65),0_8px_14px_rgba(0,0,0,.5)]" style="background:radial-gradient(circle at 50% 30%,#ef3030,#c01212 70%,#a30d0d)">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.5 10v10.2h13V10"/><path d="M10 20.2v-5h4v5"/></svg>
           </NuxtLink>
         </template>
