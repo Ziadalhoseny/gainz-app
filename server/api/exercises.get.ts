@@ -1,25 +1,18 @@
-const clean = (v: unknown, max = 60) => String(v ?? '').slice(0, max).replace(/[^\p{L}\p{N} \-_.,'()]/gu, '')
-export default defineCachedEventHandler(async (event) => {
+import library from '../data/exercises.json'
+// The exercise library is bundled with the app (only exercises whose GIF exists at the source),
+// so lists never depend on the rate-limited upstream API and never show a dead GIF.
+const clean = (v: unknown, max = 60) => String(v ?? '').toLowerCase().slice(0, max).replace(/[^\p{L}\p{N} \-_.,'()]/gu, '').trim()
+export default defineEventHandler((event) => {
   const q = getQuery(event)
-  const params = new URLSearchParams()
   const limit = Math.min(Math.max(parseInt(String(q.limit || '24'), 10) || 24, 1), 100)
-  params.set('limit', String(limit))
-  if (q.cursor) params.set('cursor', clean(q.cursor, 200))
-  if (q.muscle) params.set('targetMuscles', clean(q.muscle))
-  if (q.search) {
-    params.set('search', clean(q.search))
-    // Search returns only id/name/GIF. Load details before muscle/equipment
-    // filters are used; otherwise every non-All filter silently hides results.
-    const result: any = await exdb(`/exercises/search?${params}`)
-    const summaries = Array.isArray(result.data) ? result.data : []
-    const details: any[] = []
-    for (let i = 0; i < summaries.length; i += 4) {
-      details.push(...await Promise.all(summaries.slice(i, i + 4).map(async (item: any) => {
-        const detail: any = await exdbDetail(item.exerciseId)
-        return { ...item, ...detail.data }
-      })))
-    }
-    return localGifs({ ...result, data: details })
-  }
-  return localGifs(await exdb(`/exercises?${params}`))
-}, { maxAge: 3600, getKey: (e) => e.path })
+  const muscle = clean(q.muscle)
+  const words = clean(q.search).split(/\s+/).filter(Boolean)
+  let list = (library as any[])
+  if (muscle) list = list.filter(e => (e.targetMuscles || []).some((m: string) => m.toLowerCase() === muscle))
+  if (words.length) list = list.filter(e => words.every(w => String(e.name).toLowerCase().includes(w)))
+  const start = Math.max(parseInt(String(q.cursor || '0'), 10) || 0, 0)
+  const data = list.slice(start, start + limit).map(e => ({ ...e, gifUrl: `/api/gif/${e.exerciseId}` }))
+  const next = start + limit
+  setHeader(event, 'Cache-Control', 'public, max-age=3600')
+  return { success: true, meta: { total: list.length, hasNextPage: next < list.length, hasPreviousPage: start > 0, nextCursor: next < list.length ? String(next) : undefined }, data }
+})
