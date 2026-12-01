@@ -34,12 +34,12 @@ function addToPlan() {
     <div class="mt-4 md:grid md:grid-cols-[1.15fr_1fr] gap-4 items-start">
       <div>
         <div class="exercise-gif rounded-2xl bg-white overflow-hidden flex items-center justify-center"><img :src="ex.gifUrl" :alt="ex.name" class="w-full max-h-[340px] object-contain"></div>
-        <div class="muscle-info card bg-[#121212] p-4 mt-4">
+        <div class="muscle-info card bg-[#121212] p-4 md:p-5 mt-4">
           <b>{{ $tr('Muscles worked') }}</b>
-          <div class="text-xs text-[#CDCBCA]/80 mt-3">{{ $tr('Primary') }}</div>
-          <div class="flex flex-wrap gap-2 mt-1"><span v-for="m in ex.targetMuscles || []" :key="m" class="rounded-full px-4 py-1.5 text-sm font-bold bg-[#D41514] capitalize">{{ $tr(cap(m)) }}</span></div>
-          <template v-if="ex.secondaryMuscles?.length"><div class="text-xs text-[#CDCBCA]/80 mt-3">{{ $tr('Secondary') }}</div>
-          <div class="flex flex-wrap gap-2 mt-1"><span v-for="m in ex.secondaryMuscles" :key="m" class="rounded-full px-4 py-1.5 text-sm border border-[#444] capitalize">{{ $tr(cap(m)) }}</span></div></template>
+          <div class="text-xs text-[#CDCBCA]/80 mt-3 md:mt-4">{{ $tr('Primary') }}</div>
+          <div class="flex flex-wrap gap-2 mt-1 md:mt-2.5"><span v-for="m in ex.targetMuscles || []" :key="m" class="rounded-full px-4 py-1.5 md:px-[18px] md:py-2 text-sm md:text-[15px] font-bold bg-[#D41514] capitalize">{{ $tr(cap(m)) }}</span></div>
+          <template v-if="ex.secondaryMuscles?.length"><div class="text-xs text-[#CDCBCA]/80 mt-3 md:mt-4">{{ $tr('Secondary') }}</div>
+          <div class="flex flex-wrap gap-2 mt-1 md:mt-2.5"><span v-for="m in ex.secondaryMuscles" :key="m" class="rounded-full px-4 py-1.5 md:px-[18px] md:py-2 text-sm md:text-[15px] border border-[#444] capitalize">{{ $tr(cap(m)) }}</span></div></template>
         </div>
       </div>
       <div class="how-to card bg-[#121212] p-4 mt-4 md:mt-0">
