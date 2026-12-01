@@ -11,9 +11,9 @@ const details=ref<Record<string,string>>({});watch(picked,async ids=>{for(const 
 const exName = (id:string) => (Object.values(cat.byMuscle).flat().find((e:any)=>e.exerciseId===id) as any)?.name || details.value[id] || id
 </script>
 <template>
-  <h1 class="text-3xl font-bold">{{ $tr('Workout') }}</h1>
-  <p class="text-sm text-[#CDCBCA]">{{ $tr('Today') }}: {{ $tr(today?.name || '') }} · {{ today?.muscles.map((m: string)=>$tr(m)).join(' · ') }}</p>
-  <NuxtLink to="/muscles" class="btn-red inline-block mt-4">{{ $tr('Pick an exercise to log') }}</NuxtLink>
+  <div class="page-head"><h1 class="text-3xl font-bold">{{ $tr('Workout') }}</h1>
+  <p class="text-sm text-[#CDCBCA]">{{ $tr('Today') }}: {{ $tr(today?.name || '') }} · {{ today?.muscles.map((m: string)=>$tr(m)).join(' · ') }}</p></div>
+  <NuxtLink to="/muscles" class="btn-red inline-block">{{ $tr('Pick an exercise to log') }}</NuxtLink>
   <div v-if="picked.length" class="mt-5 space-y-3"><NuxtLink v-for="id in picked" :key="id" :to="`/workout/${id}`" class="card p-4 flex justify-between"><b class="capitalize">{{ exName(id) }}</b><span>›</span></NuxtLink></div>
   <h2 class="font-bold mt-8">{{ $tr('History') }}</h2>
   <p v-if="!ses.history.length" class="text-[#CDCBCA] text-sm mt-2">{{ $tr('Nothing logged yet.') }}</p>

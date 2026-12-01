@@ -17,7 +17,7 @@ function save() { plan.save(true); saved.value = true; setTimeout(() => navigate
 </script>
 <template>
   <PlanLeaveGuard/>
-  <div class="flex items-start justify-between">
+  <div class="page-head flex items-start justify-between">
     <div><div class="text-xs text-[#CDCBCA]">{{ $tr('Step 4 of 4') }}</div><h1 class="text-3xl font-bold">{{ $tr('Pick exercises') }}</h1></div>
     <button class="btn-dark hidden md:block" :disabled="!count" @click="save">{{ $tr('Save and activate') }}</button>
   </div>

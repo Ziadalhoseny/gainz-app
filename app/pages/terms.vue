@@ -1,7 +1,7 @@
 <template>
   <NuxtLink to="/about" class="text-sm text-[#CDCBCA]/80">{{ $tr('Settings') }} › {{ $tr('About') }} ›</NuxtLink>
-  <h1 class="text-3xl md:text-4xl font-extrabold">{{ $tr('Terms of use') }}</h1>
-  <p class="text-sm text-[#CDCBCA]/80">{{ $tr('Last updated') }}: {{ $tr('Nov 30, 2026') }}</p>
+  <div class="page-head"><h1 class="text-3xl md:text-4xl font-extrabold">{{ $tr('Terms of use') }}</h1>
+  <p class="text-sm text-[#CDCBCA]/80">{{ $tr('Last updated') }}: {{ $tr('Nov 30, 2026') }}</p></div>
   <div class="card bg-[#121212] p-5 md:p-6 mt-4 space-y-4 md:space-y-6">
       <div><b>1. {{ $tr('Using GainZ') }}</b><p class="text-sm text-[#CDCBCA]/80 mt-1">{{ $tr('GainZ is a training log. You can pick a split, log sets and view your progress. Use it at your own pace.') }}</p></div>
       <div><b>2. {{ $tr('Your account') }}</b><p class="text-sm text-[#CDCBCA]/80 mt-1">{{ $tr('You are responsible for keeping your login details safe. You can delete your account at any time from Settings.') }}</p></div>

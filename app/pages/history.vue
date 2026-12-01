@@ -17,14 +17,14 @@ const { locale } = useI18n()
 const d = (iso: string) => new Date(iso).toLocaleDateString(locale.value === 'ar' ? 'ar-EG' : 'en', { month: 'short', day: 'numeric' })
 </script>
 <template>
-  <div class="md:flex md:items-start md:justify-between max-md:-mt-4">
+  <div class="page-head md:flex md:items-start md:justify-between max-md:-mt-4">
     <div>
       <h1 class="text-3xl md:text-4xl font-extrabold">{{ $tr('Workout history') }}</h1>
       <p class="text-sm text-[#CDCBCA] mt-1">{{ $tr('Tap a set to edit or delete it') }}</p>
     </div>
     <div class="flex gap-2 mt-3 md:mt-0 overflow-x-auto"><button v-for="c in chips" :key="c" class="rounded-full px-4 py-1.5 text-sm border border-[#222]" :class="f === c ? 'bg-[#D41514] border-[#D41514] font-bold shadow-[0_0_12px_rgba(212,21,20,.6)]' : 'bg-[#0b0b0b]'" @click="f = c; shown = 10">{{ $tr(c) }}</button></div>
   </div>
-  <p v-if="!rows.length" class="mt-8 text-[#CDCBCA]">{{ $tr(ses.history.length ? 'Nothing logged for this muscle yet.' : 'Nothing logged yet. Finish a set on any exercise and it appears here.') }}</p>
+  <p v-if="!rows.length" class="mt-4 text-[#CDCBCA]">{{ $tr(ses.history.length ? 'Nothing logged for this muscle yet.' : 'Nothing logged yet. Finish a set on any exercise and it appears here.') }}</p>
   <div class="mt-4 md:grid md:grid-cols-[1.3fr_1fr] gap-3 items-start">
    <div class="space-y-3">
     <div v-for="{ h, i } in rows.slice(0, shown)" :key="i" class="md:card md:p-5 md:bg-[#121212] mb-4 md:mb-0">

@@ -20,8 +20,8 @@ const { locale } = useI18n()
 const pts = (id: string) => ses.history.filter(h => h.exerciseId === id).map(h => Math.max(...h.sets.map(s => s.kg)))
 </script>
 <template>
-  <h1 class="text-3xl md:text-4xl font-extrabold max-md:-mt-4">{{ $t("progress.title") }}</h1>
-  <p v-if="!names.length" class="text-sm text-[#CDCBCA]">{{ $tr('No data yet') }}</p>
+  <div class="page-head"><h1 class="text-3xl md:text-4xl font-extrabold max-md:-mt-4">{{ $t("progress.title") }}</h1>
+  <p v-if="!names.length" class="text-sm text-[#CDCBCA]">{{ $tr('No data yet') }}</p></div>
   <div v-if="!names.length" class="empty-grid mt-4 md:grid md:grid-cols-[1.6fr_1fr] gap-4 items-stretch">
     <div class="card bg-[#121212] p-6 text-center">
       <div class="mx-auto w-[88px] h-[88px] rounded-full border-2 border-dashed border-[#D41514] text-[#D41514] text-4xl grid place-items-center">0</div>

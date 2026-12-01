@@ -10,11 +10,11 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
 </script>
 <template>
   <PlanLeaveGuard/>
-  <div class="plan-header flex items-start justify-between md:mt-1" :class="{ 'all-open': all }">
-    <div><div class="text-xs text-[#CDCBCA]">{{ $tr('Step 3 of 4') }}</div><h1 class="text-3xl md:text-[34px] font-extrabold max-md:hidden">{{ $tr('Build your plan') }}</h1><h1 class="text-3xl font-extrabold md:hidden">{{ $tr('Choose your system') }}</h1><button type="button" class="md:hidden text-sm text-[#CDCBCA]/80 mt-1 text-start" @click="all = !all">{{ all ? $tr('9 presets · all day counts') : $tr('9 options · scroll for more') }}</button></div>
+  <div class="page-head plan-header flex items-start justify-between md:mt-1" :class="{ 'all-open': all }">
+    <div><div class="text-xs text-[#CDCBCA]">{{ $tr('Step 3 of 4') }}</div><h1 class="text-3xl md:text-[34px] font-extrabold max-md:hidden">{{ $tr('Build your plan') }}</h1><h1 class="text-3xl font-extrabold md:hidden">{{ $tr('Choose your system') }}</h1><button type="button" class="md:hidden text-sm text-[#CDCBCA]/80 mt-2 text-start" @click="all = !all">{{ all ? $tr('9 presets · all day counts') : $tr('9 options · scroll for more') }}</button></div>
     <NuxtLink to="/plan-exercises" class="btn-dark hidden md:block">{{ $tr('Next: pick exercises') }}</NuxtLink>
   </div>
-  <div class="plan-progress h-1 bg-[#333] rounded mt-3 md:mt-[23px]" :class="{ 'all-open': all }"><div class="h-1 bg-[#D41514] rounded w-3/4"/></div>
+  <div class="plan-progress h-1 bg-[#333] rounded mt-4" :class="{ 'all-open': all }"><div class="h-1 bg-[#D41514] rounded w-3/4"/></div>
   <div class="plan-columns md:grid md:grid-cols-2 gap-4 mt-4 md:mt-[29px]" :class="{ 'all-open': all }">
     <div class="card p-4 bg-black max-h-[420px] max-md:max-h-none plan-scroll overflow-y-auto max-md:!border-0 max-md:!p-0" :class="all ? 'is-all' : 'max-md:h-[20.3rem]'">
       <div class="flex justify-between mb-3 max-md:hidden items-center"><b class="text-[17px]">{{ $tr('Training system') }}</b><span class="text-[13px] text-[#CDCBCA]">{{ $tr('9 options · scroll') }}</span></div>

@@ -2,8 +2,8 @@
 const items = [{ t: 'Terms of use', to: '/terms' }, { t: 'Privacy policy', to: '/privacy' }, { t: 'Open source licenses', to: '/licenses' }]
 </script>
 <template>
-  <h1 class="text-3xl md:text-4xl font-extrabold">{{ $tr('About') }}</h1>
-  <p class="text-sm text-[#CDCBCA]/80">GainZ · {{ $tr('version') }} 1.0</p>
+  <div class="page-head"><h1 class="text-3xl md:text-4xl font-extrabold">{{ $tr('About') }}</h1>
+  <p class="text-sm text-[#CDCBCA]/80">GainZ · {{ $tr('version') }} 1.0</p></div>
   <div class="mt-4 md:grid md:grid-cols-2 gap-4 items-start">
     <div class="card bg-[#121212] p-5 mb-3 md:mb-0 md:min-h-[210px] md:!p-7">
       <BrandMark class="!text-[30px]"/>
