@@ -14,6 +14,13 @@ npm run dev            # http://localhost:3000
 
 Without Firebase config the app runs in local mode: plans, history and favourites are saved in the browser.
 
+To run the production build locally (Node 20.6 or newer), the Firebase values are read at start-up, not baked into the build:
+
+```bash
+npm run build
+PORT=3000 node --env-file=.env .output/server/index.mjs   # http://localhost:3000
+```
+
 ## Firebase setup (accounts and cloud sync)
 
 1. In the Firebase console create a project, then add a Web app and copy its config values.
