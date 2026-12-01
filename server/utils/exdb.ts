@@ -25,3 +25,7 @@ export async function exdbDetail(id: string): Promise<any> {
   if (detailCache.size > 3000) detailCache.delete(detailCache.keys().next().value as string)
   return value
 }
+
+// Point GIFs at our own same-origin proxy (/api/gif/<id>).
+export const localGif = (e: any) => (e && e.exerciseId ? { ...e, gifUrl: `/api/gif/${e.exerciseId}` } : e)
+export const localGifs = (r: any) => (r && Array.isArray(r.data) ? { ...r, data: r.data.map(localGif) } : (r && r.data ? { ...r, data: localGif(r.data) } : r))

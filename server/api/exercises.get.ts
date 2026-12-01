@@ -19,7 +19,7 @@ export default defineCachedEventHandler(async (event) => {
         return { ...item, ...detail.data }
       })))
     }
-    return { ...result, data: details }
+    return localGifs({ ...result, data: details })
   }
-  return await exdb(`/exercises?${params}`)
+  return localGifs(await exdb(`/exercises?${params}`))
 }, { maxAge: 3600, getKey: (e) => e.path })
