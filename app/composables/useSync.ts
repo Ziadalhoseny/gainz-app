@@ -3,7 +3,7 @@ import { usePlan } from '~/stores/plan'
 import { useSession } from '~/stores/session'
 import { useFavs } from '~/stores/favs'
 import { accountStorage } from '~/utils/accountStorage'
-import { doc, setDoc, getDoc, deleteDoc, collection, getDocs, writeBatch } from 'firebase/firestore'
+import { doc, setDoc, getDoc, deleteDoc, collection, getDocs, writeBatch, query, where, Timestamp, serverTimestamp } from 'firebase/firestore'
 // Saves plan, history and favourites to users/{uid}/data/state when signed in. No-op in local mode.
 // Failures (offline, rules not live yet) are swallowed: local storage stays the source of truth.
 const MAX_HISTORY = 2000, MAX_FAVS = 500
@@ -30,7 +30,11 @@ const readLocal=(key:string,fallback:any={})=>{try{return JSON.parse(accountStor
 // and a deleted entry stays as a tiny tombstone document (del: true) that older devices always lose against.
 const hid = (h: any) => `${h.date}_${h.exerciseId}`.replace(/[^A-Za-z0-9._-]/g, '-')
 const hsig = (h: any) => `${Number(h.rev) || 0}:${h.del ? 'd' : 'l'}`
-const HSYNC = 'gainz_hsync_v1'
+const HSYNC = 'gainz_hsync_v1', HPULL = 'gainz_hpull_v1'
+// Incremental pull: every history write carries sv = server commit time (never a device clock). A device that already did one full
+// read asks only for documents with sv newer than the last one it saw, minus an overlap that covers commit ordering. A full read
+// is repeated on a fresh device, when local state is missing, and at least every 30 days as a safety net.
+const OVERLAP_MS = 60_000, FULL_REFRESH_MS = 30 * 24 * 3600_000
 export function useSync() {
   const nuxt = useNuxtApp(); const auth = useAuth()
   const ref_ = () => (nuxt.$fb && auth.user) ? doc((nuxt.$fb as any).db, 'users', auth.user.uid, 'data', 'state') : null
@@ -50,7 +54,7 @@ export function useSync() {
     const todo = [...live, ...tombs].filter(h => synced[hid(h)] !== hsig(h))
     for (let i = 0; i < todo.length; i += 400) {
       const chunk = todo.slice(i, i + 400); const batch = writeBatch(db)
-      for (const h of chunk) batch.set(doc(db, 'users', uid, 'history', hid(h)), h)
+      for (const h of chunk) batch.set(doc(db, 'users', uid, 'history', hid(h)), { ...h, sv: serverTimestamp() })
       await batch.commit()
       if (auth.user?.uid !== uid) return false
       for (const h of chunk) synced[hid(h)] = hsig(h)
@@ -82,12 +86,15 @@ export function useSync() {
   async function pullHistory(legacy: any) {
     const ses = useSession(); const db = (nuxt.$fb as any).db; const uid = auth.user!.uid
     const k = (h: any) => `${h.date}|${h.exerciseId}`
-    // Always a full read: no clock-based change tracking, so skewed clocks or delayed offline writes can never be missed.
-    const snap = await getDocs(collection(db, 'users', uid, 'history'))
-    if (auth.user?.uid !== uid) return
     const synced = readLocal(HSYNC, {}) as Record<string, string>
+    const mark = readLocal(HPULL, {}) as { lastSv?: number; fullAt?: number }
+    const hasCache = Object.keys(synced).length > 0 && typeof mark.fullAt === 'number' && typeof mark.lastSv === 'number' && Date.now() - mark.fullAt < FULL_REFRESH_MS && mark.fullAt <= Date.now() + 3600_000
+    const col = collection(db, 'users', uid, 'history')
+    const snap = await getDocs(hasCache ? query(col, where('sv', '>', Timestamp.fromMillis(Math.max(0, mark.lastSv! - OVERLAP_MS)))) : col)
+    if (auth.user?.uid !== uid) return
     const cloud: any[] = []
-    snap.forEach((x: any) => { const h = cleanHistory([x.data()])[0]; if (h) { cloud.push(h) } })
+    let maxSv = hasCache ? mark.lastSv! : 0
+    snap.forEach((x: any) => { const d = x.data(); const t = d?.sv?.toMillis?.(); if (typeof t === 'number' && t > maxSv) maxSv = t; const h = cleanHistory([d])[0]; if (h) { cloud.push(h) } })
     // newest change per entry wins: edits carry rev, deletions are tombstones. Older state-doc history is merged once (migration).
     const win = new Map<string, { rev: number; e: any | null }>()
     const put = (key: string, rev: number, e: any | null) => { const c = win.get(key); if (!c || rev > c.rev || (rev === c.rev && e === null)) win.set(key, { rev, e }) }
@@ -100,6 +107,7 @@ export function useSync() {
     ses.tombs = tombs
     for (const h of cloud) { const w = win.get(k(h)); if (w && w.rev === (Number(h.rev) || 0) && !!h.del === !w.e) synced[hid(h)] = hsig(h) }
     accountStorage.setItem(HSYNC, JSON.stringify(synced))
+    accountStorage.setItem(HPULL, JSON.stringify({ lastSv: maxSv, fullAt: hasCache ? mark.fullAt : Date.now() }))
     ses.persist()
   }
   return { push, pull }

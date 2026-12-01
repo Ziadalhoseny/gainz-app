@@ -30,15 +30,17 @@ service cloud.firestore {
           && request.resource.data.prefs.language in ['en','ar']))
         && (!('weights' in request.resource.data) || (request.resource.data.weights is list && request.resource.data.weights.size() <= 1000));
     }
-    // One small document per workout entry. A deleted entry stays as a tombstone (del: true) so stale devices cannot bring it back.
+    // One small document per workout entry. sv must equal the server commit time, so incremental pulls never depend on a device clock.
+    // A deleted entry stays as a tombstone (del: true) so stale devices cannot bring it back.
     match /users/{uid}/history/{entryId} {
       allow read, delete: if isOwner(uid);
       allow create, update: if isOwner(uid)
         && entryId.size() <= 100
-        && request.resource.data.keys().hasOnly(['date','exerciseId','name','muscle','sessionId','day','duration','note','sets','rev','del'])
+        && request.resource.data.keys().hasOnly(['date','exerciseId','name','muscle','sessionId','day','duration','note','sets','rev','del','sv'])
         && request.resource.data.date is string && request.resource.data.date.size() > 0 && request.resource.data.date.size() <= 40
         && request.resource.data.exerciseId is string && request.resource.data.exerciseId.size() > 0 && request.resource.data.exerciseId.size() <= 40
         && request.resource.data.rev is number
+        && request.resource.data.sv == request.time
         && (!('muscle' in request.resource.data) || (request.resource.data.muscle is string && request.resource.data.muscle.size() <= 40))
         && (!('sessionId' in request.resource.data) || (request.resource.data.sessionId is string && request.resource.data.sessionId.size() <= 40))
         && (!('day' in request.resource.data) || (request.resource.data.day is string && request.resource.data.day.size() <= 40))
