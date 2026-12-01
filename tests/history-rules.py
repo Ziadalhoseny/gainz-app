@@ -33,6 +33,6 @@ try:
   ('long exerciseId',hcall('A','e7',{**e,'exerciseId':'x'*41}),403),('long note',hcall('A','e8',{**e,'note':'x'*501}),403),
   ('del not bool',hcall('A','e9',{**e,'del':'yes'}),403),('long doc id',hcall('A','x'*101,e),403),
   ('cross delete',hcall('A','e1',method='DELETE',asuid='B'),403),('owner delete',hcall('A','e1',method='DELETE'),200),
-  ('other path denied',hcall('A','e1/sub/x',e),403)]
+  ('long muscle',hcall('A','m1',{**e,'muscle':'x'*41}),403),('muscle not string',hcall('A','m2',{**e,'muscle':5}),403),('long day',hcall('A','m3',{**e,'day':'x'*41}),403),('duration negative',hcall('A','m4',{**e,'duration':-1}),403),('duration string',hcall('A','m5',{**e,'duration':'1'}),403),('long sessionId',hcall('A','m6',{**e,'sessionId':'x'*41}),403),('tombstone minimal',hcall('A','m7',t),200),('other path denied',hcall('A','e1/sub/x',e),403)]
  print(json.dumps(tests,indent=1));assert all(a==b for _,a,b in tests),[x for x in tests if x[1]!=x[2]]
 finally:proc.terminate();proc.wait()

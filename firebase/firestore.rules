@@ -39,6 +39,10 @@ service cloud.firestore {
         && request.resource.data.date is string && request.resource.data.date.size() > 0 && request.resource.data.date.size() <= 40
         && request.resource.data.exerciseId is string && request.resource.data.exerciseId.size() > 0 && request.resource.data.exerciseId.size() <= 40
         && request.resource.data.rev is number
+        && (!('muscle' in request.resource.data) || (request.resource.data.muscle is string && request.resource.data.muscle.size() <= 40))
+        && (!('sessionId' in request.resource.data) || (request.resource.data.sessionId is string && request.resource.data.sessionId.size() <= 40))
+        && (!('day' in request.resource.data) || (request.resource.data.day is string && request.resource.data.day.size() <= 40))
+        && (!('duration' in request.resource.data) || (request.resource.data.duration is number && request.resource.data.duration >= 0 && request.resource.data.duration <= 86400))
         && request.resource.data.sets is list && request.resource.data.sets.size() <= 50
         && (!('del' in request.resource.data) || request.resource.data.del is bool)
         && (!('note' in request.resource.data) || (request.resource.data.note is string && request.resource.data.note.size() <= 500))
