@@ -17,6 +17,8 @@ const restField = ref<{ begin: () => void } | null>(null)
 const profileError=ref(''); const photoInput=ref<HTMLInputElement|null>(null);
 async function photo(event:Event) { const file=(event.target as HTMLInputElement).files?.[0];if(!file)return;if(!['image/jpeg','image/png'].includes(file.type)||file.size>5*1024*1024){profileError.value='Use a JPEG or PNG up to 5 MB.';return};const image=await createImageBitmap(file);const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const size=Math.min(image.width,image.height);canvas.getContext('2d')!.drawImage(image,(image.width-size)/2,(image.height-size)/2,size,size,0,0,256,256);prof.photo=canvas.toDataURL('image/jpeg',0.8);save() }
 const delOpen = ref(false); const confirm = ref(''); const saved = ref(false); const resetSent = ref(false)
+const outOpen = ref(false)
+async function doOut() { outOpen.value = false; await a.out() }
 const editModal = ref<'' | 'name' | 'email' | 'pw' | 'goal'>('')
 const goalCustom = ref(false); const customTmp = ref('')
 const nameTmp = ref(''); const emailTmp = ref(''); const curPw = ref(''); const newPw = ref('')
@@ -73,7 +75,7 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
           <div class="row" @click="openEdit('pw')"><b>{{ $tr('Password') }}</b><span class="sub">•••••••• ›</span></div>
           <NuxtLink to="/export" class="row max-md:!hidden"><b>{{ $tr('Export my data') }}</b><span class="sub">{{ $tr('Back up your workouts') }} ›</span></NuxtLink>
           <NuxtLink to="/about" class="row max-md:!hidden"><b>{{ $tr('About GainZ') }}</b><span class="sub">{{ $tr('Terms, privacy, credits') }} ›</span></NuxtLink>
-          <button class="row w-full max-md:!hidden" @click="a.out()"><b>{{ $tr('Log out') }}</b><span class="sub">›</span></button>
+          <button class="row w-full max-md:!hidden" @click="outOpen = true"><b>{{ $tr('Log out') }}</b><span class="sub">›</span></button>
           <button class="row w-full max-md:!hidden !border-0" @click="delOpen = true"><b class="text-[#D41514]">{{ $tr('Delete account') }}</b><span class="sub">{{ $tr('Permanently remove your data') }} ›</span></button>
         </div>
       </div>
@@ -92,7 +94,7 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
       <div class="pill md:pill-flat" @click="prefs.gifs = !prefs.gifs"><div><b>{{ $tr('Show exercise GIFs') }}</b><div class="max-md:!hidden md:block text-sm text-[#CDCBCA]/80">{{ $tr('Turn off to save data') }}</div></div><span class="tog" :class="prefs.gifs && 'on'"><i/></span></div>
       <NuxtLink to="/export" class="pill md:!hidden"><b>{{ $tr('Export my data') }}</b><span class="sub">›</span></NuxtLink>
       <NuxtLink to="/about" class="pill md:!hidden"><b>{{ $tr('About GainZ') }}</b><span class="sub">›</span></NuxtLink>
-      <button class="pill w-full md:!hidden" @click="a.out()"><b class="text-[#D41514]">{{ $tr('Log out') }}</b></button>
+      <button class="pill w-full md:!hidden" @click="outOpen = true"><b class="text-[#D41514]">{{ $tr('Log out') }}</b></button>
       <button class="pill w-full md:!hidden" @click="delOpen = true"><b class="text-[#D41514]">{{ $tr('Delete account') }}</b><span class="sub">›</span></button>
       <button class="btn-red w-full mt-4 md:!hidden" @click="save">{{ saved ? $tr('Saved') : $tr('Save changes') }}</button>
     </div>
@@ -106,6 +108,13 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
       <input v-model="confirm" class="w-full bg-[#21242c] rounded-lg px-4 py-2.5 md:py-3.5 mt-2 font-bold border border-[#D41514]/40" aria-label="confirm">
       <p v-if="a.error && a.error.startsWith('auth/requires') || a.error === 'delete/cloud-failed'" class="text-xs text-[#D41514] mt-2">{{ a.error === 'delete/cloud-failed' ? $tr('Could not delete your cloud data. Check your connection and try again.') : $tr('For safety, sign in again, then delete your account.') }}</p>
       <div class="grid grid-cols-2 gap-3 mt-4 md:mt-6"><button class="btn-dark border border-[#CDCBCA]/60" @click="closeDel">{{ $tr('Cancel') }}</button><button class="btn-red" :disabled="confirm !== 'DELETE'" :class="confirm !== 'DELETE' && 'opacity-40'" @click="a.remove()"><span class="md:hidden">{{ $tr('Delete') }}</span><span class="max-md:hidden">{{ $tr('Delete account') }}</span></button></div>
+    </div>
+  </div>
+  <div v-if="outOpen" class="fixed inset-0 z-[70] bg-black/70 grid place-items-center p-5" @click.self="outOpen = false">
+    <div class="w-full max-w-sm bg-[#131111] border border-[#2a2222] rounded-2xl p-5" role="dialog">
+      <h3 class="font-bold text-lg">{{ $tr('Log out?') }}</h3>
+      <p class="text-sm text-[#CDCBCA]/80 mt-2">{{ $tr('Are you sure you want to log out?') }}</p>
+      <div class="flex gap-3 mt-5"><button type="button" class="btn-dark flex-1" @click="outOpen = false">{{ $tr('Cancel') }}</button><button type="button" class="btn-red flex-1" @click="doOut">{{ $tr('Log out') }}</button></div>
     </div>
   </div>
   <!-- tap-to-edit modals: Name / Email / Password / Goal -->

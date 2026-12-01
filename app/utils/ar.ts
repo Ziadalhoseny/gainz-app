@@ -254,6 +254,8 @@ export const AR: Record<string,string> = {
   "Back to sign in": "الرجوع لتسجيل الدخول",
   "Something went wrong. Try again.": "حصلت مشكلة. جرّب تاني.",
   "Password": "كلمة السر",
+  "Log out?": "تسجيل الخروج؟",
+  "Are you sure you want to log out?": "متأكد إنك عايز تسجل خروج؟",
   "Show password": "إظهار كلمة السر",
   "Hide password": "إخفاء كلمة السر",
   "Current password": "كلمة السر الحالية",

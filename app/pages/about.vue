@@ -1,4 +1,5 @@
 <script setup lang="ts">
+const NL = resolveComponent('NuxtLink')
 const items = [{ t: 'Terms of use', to: '/terms' }, { t: 'Privacy policy', to: '/privacy' }, { t: 'Open source licenses', to: '/licenses' }]
 </script>
 <template>
@@ -16,6 +17,6 @@ const items = [{ t: 'Terms of use', to: '/terms' }, { t: 'Privacy policy', to: '
     </div>
   </div>
   <div class="mt-3 max-md:space-y-3 md:card md:bg-[#121212] md:px-7 md:py-4">
-    <component :is="i.to ? 'NuxtLink' : 'div'" v-for="i in items" :key="i.t" :to="i.to || undefined" class="flex justify-between items-center max-md:card max-md:bg-[#121212] max-md:px-4 py-3.5 md:border-b md:border-[#2a2a2a] md:last:border-0 font-bold text-sm transition hover:border-[#D41514] hover:bg-[#D41514]/10"><span>{{ $tr(i.t) }}</span><span class="text-[#CDCBCA]/80">›</span></component>
+    <component :is="i.to ? NL : 'div'" v-for="i in items" :key="i.t" :to="i.to || undefined" class="flex justify-between items-center max-md:card max-md:bg-[#121212] max-md:px-4 py-3.5 md:border-b md:border-[#2a2a2a] md:last:border-0 font-bold text-sm transition hover:border-[#D41514] hover:bg-[#D41514]/10"><span>{{ $tr(i.t) }}</span><span class="text-[#CDCBCA]/80">›</span></component>
   </div>
 </template>
