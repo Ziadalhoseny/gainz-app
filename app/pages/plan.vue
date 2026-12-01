@@ -11,7 +11,7 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
 <template>
   <PlanLeaveGuard/>
   <div class="page-head plan-header flex items-start justify-between md:mt-1" :class="{ 'all-open': all }">
-    <div><div class="text-xs text-[#CDCBCA]">{{ $tr('Step 3 of 4') }}</div><h1 class="text-3xl md:text-[34px] font-extrabold max-md:hidden">{{ $tr('Build your plan') }}</h1><h1 class="text-3xl font-extrabold md:hidden">{{ $tr('Choose your system') }}</h1><button type="button" class="md:hidden text-sm text-[#CDCBCA]/80 mt-2 text-start" @click="all = !all">{{ all ? $tr('9 presets · all day counts') : $tr('9 options · scroll for more') }}</button></div>
+    <div><div class="text-xs text-[#CDCBCA]">{{ $tr('Step 2 of 3') }}</div><h1 class="text-3xl md:text-[34px] font-extrabold max-md:hidden">{{ $tr('Build your plan') }}</h1><h1 class="text-3xl font-extrabold md:hidden">{{ $tr('Choose your system') }}</h1><button type="button" class="md:hidden text-sm text-[#CDCBCA]/80 mt-2 text-start" @click="all = !all">{{ all ? $tr('9 presets · all day counts') : $tr('9 options · scroll for more') }}</button></div>
     <NuxtLink to="/plan-exercises" class="btn-dark hidden md:block">{{ $tr('Next: pick exercises') }}</NuxtLink>
   </div>
   <div class="plan-progress h-1 bg-[#333] rounded mt-4" :class="{ 'all-open': all }"><div class="h-1 bg-[#D41514] rounded w-3/4"/></div>

@@ -4,7 +4,7 @@ const props = withDefaults(defineProps<{ modelValue: number | null; min?: number
 const emit = defineEmits<{ 'update:modelValue': [number | null] }>()
 const open = ref(false); const entry = ref('')
 const { $tr } = useNuxtApp() as any
-function begin() { entry.value = props.modelValue == null ? '' : String(props.modelValue); open.value = true }
+function begin() { entry.value = ''; open.value = true }
 function press(k: string) {
   if (k === 'back') { entry.value = entry.value.slice(0, -1); return }
   if (k === '.') { if (!props.decimals || entry.value.includes('.')) return; entry.value = entry.value === '' ? '0.' : entry.value + '.'; return }
@@ -13,7 +13,8 @@ function press(k: string) {
 }
 function done() {
   open.value = false
-  if (entry.value === '' || entry.value === '.') { emit('update:modelValue', null); return }
+  if (entry.value === '') return // no input: keep the current value
+  if (entry.value === '.') { emit('update:modelValue', null); return }
   let v = Number(entry.value)
   if (!Number.isFinite(v)) return
   if (!props.decimals) v = Math.round(v)
@@ -28,7 +29,7 @@ const keys = ['1','2','3','4','5','6','7','8','9','.','0','back']
     <div v-if="open" class="numpad-overlay" @click.self="done">
       <div class="numpad-card" role="dialog" :aria-label="label">
         <div class="text-xs text-[#CDCBCA]/80">{{ label }}</div>
-        <div class="numpad-display">{{ entry || placeholder }}</div>
+        <div class="numpad-display">{{ entry || (modelValue != null ? String(modelValue) : placeholder) }}</div>
         <div class="grid grid-cols-3 gap-2 mt-4" dir="ltr">
           <button v-for="k in keys" :key="k" type="button" class="numpad-key" :class="k === '.' && !decimals ? 'invisible' : ''" @click="press(k)">
             <svg v-if="k === 'back'" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h11a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H9l-6.5-8L9 4z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg>
