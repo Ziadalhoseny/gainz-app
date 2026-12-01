@@ -32,7 +32,7 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
     <div><h1 class="text-3xl md:text-4xl font-extrabold">{{ $t('settings.title') }}</h1><p class="max-md:!hidden md:block text-sm text-[#CDCBCA]/80 mt-1">{{ $tr('Manage your account and preferences') }}</p></div>
     <button class="max-md:!hidden md:block btn-dark border border-[#CDCBCA]/60 !px-6" @click="save">{{ saved ? $tr('Saved') : $tr('Save changes') }}</button>
   </div>
-  <p v-if="profileError" class="text-[#ff6b6a] mt-3">{{ $tr(profileError) }}</p><div class="md:grid md:grid-cols-2 md:gap-4 max-md:-mt-[2.6px] md:mt-4 md:items-start">
+  <p v-if="profileError" class="text-[#ff6b6a] mt-3">{{ $tr(profileError) }}</p><div class="md:grid md:grid-cols-2 md:gap-4 max-md:mt-4 md:mt-4 md:items-start">
     <div class="settings-profile md:card md:bg-[#111] md:p-4">
       <div class="card bg-[#111] p-4 md:border-0 md:bg-transparent md:p-0">
         <div class="flex items-center gap-4"><button type="button" class="w-[60px] h-[60px] md:w-[54px] md:h-[54px] rounded-full bg-[#D41514] overflow-hidden shrink-0" :aria-label="$tr('Upload photo')" @click="photoInput?.click()"><img v-if="prof.photo" :src="prof.photo" alt="" class="w-full h-full object-cover"></button><input ref="photoInput" type="file" accept="image/jpeg,image/png" class="hidden" @change="photo"><div><div class="font-bold text-lg">{{ prof.name || a.user?.name || $tr('Name') }}</div><div class="text-sm text-[#CDCBCA]/80">{{ email }}</div></div></div>
