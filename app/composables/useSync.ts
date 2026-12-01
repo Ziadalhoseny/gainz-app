@@ -3,15 +3,13 @@ import { usePlan } from '~/stores/plan'
 import { useSession } from '~/stores/session'
 import { useFavs } from '~/stores/favs'
 import { accountStorage } from '~/utils/accountStorage'
-import { doc, setDoc, getDoc, deleteDoc } from 'firebase/firestore'
+import { doc, setDoc, getDoc, deleteDoc, collection, getDocs, query, where, writeBatch } from 'firebase/firestore'
 // Saves plan, history and favourites to users/{uid}/data/state when signed in. No-op in local mode.
 // Failures (offline, rules not live yet) are swallowed: local storage stays the source of truth.
 const MAX_HISTORY = 2000, MAX_FAVS = 500
 const str = (v: unknown, n = 120) => typeof v === 'string' ? v.slice(0, n) : ''
 const num = (v: unknown, lo: number, hi: number) => { const x = Number(v); return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : 0 }
 // Keep only known fields with sane types and sizes, for data we write to and read from the cloud.
-// Deleted entries are kept as tombstones (never expired by age) so an old offline device cannot bring them back; only the newest MAX_TOMBS are kept.
-export const MAX_TOMBS = 400
 export const cleanHistory = (l: any): any[] => (Array.isArray(l) ? l : []).slice(-MAX_HISTORY).filter(h => h && typeof h === 'object').map(h => ({
   rev:num(h.rev,0,1e14),del:h.del===true,sessionId:str(h.sessionId,40),day:str(h.day,40),duration:num(h.duration,0,86400),note:str(h.note,500),date: str(h.date, 40), exerciseId: str(h.exerciseId, 40), name: str(h.name), muscle: str(h.muscle, 40),
   sets: (Array.isArray(h.sets) ? h.sets : []).slice(0, 50).map((x: any) => ({ kg: num(x?.kg, 0, 1000), reps: num(x?.reps, 0, 1000), done: !!x?.done, warmup:!!x?.warmup }))
@@ -28,6 +26,12 @@ export const cleanProfile=(p:any)=>({onboarded:!!p?.onboarded,name:str(p?.name,1
 export const cleanPrefs=(p:any)=>({rest:num(p?.rest||90,15,600),reminders:!!p?.reminders,gifs:p?.gifs!==false,language:p?.language==='ar'?'ar':'en'})
 export const cleanWeights=(p:any)=>(Array.isArray(p)?p:[]).slice(-1000).map((x:any)=>({date:str(x?.date,40),weight:num(x?.weight,30,300)}))
 const readLocal=(key:string,fallback:any={})=>{try{return JSON.parse(accountStorage.getItem(key)||JSON.stringify(fallback))}catch{return fallback}}
+// Workout history lives in users/{uid}/history/{entry}: one small document per entry, so capacity is unbounded
+// and a deleted entry stays as a tiny tombstone document (del: true) that older devices always lose against.
+const hid = (h: any) => `${h.date}_${h.exerciseId}`.replace(/[^A-Za-z0-9._-]/g, '-')
+const hsig = (h: any) => `${Number(h.rev) || 0}:${h.del ? 'd' : 'l'}`
+const HSYNC = 'gainz_hsync_v1', HPULL = 'gainz_hpull_v1'
+const BUFFER = 7 * 864e5 // pull overlap, so devices with a slightly different clock are not missed
 export function useSync() {
   const nuxt = useNuxtApp(); const auth = useAuth()
   const ref_ = () => (nuxt.$fb && auth.user) ? doc((nuxt.$fb as any).db, 'users', auth.user.uid, 'data', 'state') : null
@@ -35,9 +39,25 @@ export function useSync() {
   async function push() {
     const r = ref_(); if (!r) return false
     try {
-      await setDoc(r, { plan: cleanPlan(plain(usePlan().$state)), history: (()=>{const tb=Object.entries(plain(useSession().tombs)).sort((x,y)=>Number(y[1])-Number(x[1])).slice(0,MAX_TOMBS).map(([k,v])=>{const i=k.indexOf('|');return {date:k.slice(0,i),exerciseId:k.slice(i+1),sets:[],del:true,rev:v}});return cleanHistory([...plain(useSession().history).slice(-(MAX_HISTORY-tb.length)),...tb])})(), favs: cleanFavs(plain(useFavs().list)), profile:cleanProfile(readLocal('gainz_profile')),prefs:cleanPrefs(readLocal('gainz_prefs')),weights:cleanWeights(readLocal('gainz_weight_history',[])),updatedAt: Date.now() })
-      return true
+      await setDoc(r, { plan: cleanPlan(plain(usePlan().$state)), history: [], favs: cleanFavs(plain(useFavs().list)), profile:cleanProfile(readLocal('gainz_profile')),prefs:cleanPrefs(readLocal('gainz_prefs')),weights:cleanWeights(readLocal('gainz_weight_history',[])),updatedAt: Date.now() })
+      return await pushHistory()
     } catch { return false }
+  }
+  async function pushHistory() {
+    const db = (nuxt.$fb as any)?.db; const uid = auth.user?.uid; if (!db || !uid) return false
+    const ses = useSession(); const synced = readLocal(HSYNC, {}) as Record<string, string>
+    const live = cleanHistory(plain(ses.history)).map((h: any) => ({ ...h, rev: Number(h.rev) || 0, del: false }))
+    const tombs = Object.entries(plain(ses.tombs)).map(([k, v]) => { const i = k.indexOf('|'); return { date: k.slice(0, i), exerciseId: k.slice(i + 1), name: '', muscle: '', sessionId: '', day: '', duration: 0, note: '', sets: [], rev: Number(v) || 0, del: true } }).filter(h => h.date && h.exerciseId)
+    const todo = [...live, ...tombs].filter(h => synced[hid(h)] !== hsig(h))
+    for (let i = 0; i < todo.length; i += 400) {
+      const chunk = todo.slice(i, i + 400); const batch = writeBatch(db)
+      for (const h of chunk) batch.set(doc(db, 'users', uid, 'history', hid(h)), h)
+      await batch.commit()
+      if (auth.user?.uid !== uid) return false
+      for (const h of chunk) synced[hid(h)] = hsig(h)
+      accountStorage.setItem(HSYNC, JSON.stringify(synced))
+    }
+    return true
   }
   async function pull() {
     const r = ref_(); if (!r) return false
@@ -51,20 +71,7 @@ export function useSync() {
       if(Array.isArray(d.weights))accountStorage.setItem('gainz_weight_history',JSON.stringify(cleanWeights(d.weights)))
       const cp = cleanPlan(d.plan); if (cp) { usePlan().$patch(state=>Object.assign(state,cp)); usePlan().save() }
       const ses = useSession()
-      if (Array.isArray(d.history)) { const rh = cleanHistory(d.history)
-        const k = (h: any) => `${h.date}|${h.exerciseId}`
-        // per entry, the newest change wins: edits carry rev, deletions are tombstones
-        const win = new Map<string, { rev: number; e: any | null }>()
-        const put = (key: string, rev: number, e: any | null) => { const c = win.get(key); if (!c || rev > c.rev || (rev === c.rev && e === null)) win.set(key, { rev, e }) }
-        for (const h of ses.history) put(k(h), Number(h.rev) || 0, h)
-        for (const [key, rev] of Object.entries(ses.tombs)) put(key, Number(rev) || 0, null)
-        for (const h of rh) { if ((h as any).del) put(k(h), Number(h.rev) || 0, null); else if (!win.has(k(h)) || (Number(h.rev) || 0) > win.get(k(h))!.rev) put(k(h), Number(h.rev) || 0, h) }
-        ses.history = [...win.values()].filter(w => w.e).map(w => { const e = { ...w.e }; if (!e.rev) delete e.rev; delete e.del; return e }).sort((a: any, b: any) => a.date.localeCompare(b.date))
-        const tombs: Record<string, number> = {}
-        for (const [key, w] of [...win].filter(([, w]) => !w.e).sort((x, y) => y[1].rev - x[1].rev).slice(0, MAX_TOMBS)) tombs[key] = w.rev
-        ses.tombs = tombs
-        ses.persist()
-      }
+      await pullHistory(d.history)
       if (Array.isArray(d.favs)) {
         const fv = useFavs(); const ids = new Set(fv.list.map(f => f.id))
         fv.list = [...fv.list, ...cleanFavs(d.favs).filter((f: any) => !ids.has(f.id))]
@@ -73,6 +80,29 @@ export function useSync() {
       return true
     } catch { return false }
   }
+  async function pullHistory(legacy: any) {
+    const ses = useSession(); const db = (nuxt.$fb as any).db; const uid = auth.user!.uid
+    const k = (h: any) => `${h.date}|${h.exerciseId}`
+    const last = Number(accountStorage.getItem(HPULL)) || 0
+    const snap = await getDocs(query(collection(db, 'users', uid, 'history'), where('rev', '>', last > 0 ? last - BUFFER : -1)))
+    if (auth.user?.uid !== uid) return
+    const synced = readLocal(HSYNC, {}) as Record<string, string>
+    const cloud: any[] = []; let maxRev = last
+    snap.forEach((x: any) => { const h = cleanHistory([x.data()])[0]; if (h) { cloud.push(h); maxRev = Math.max(maxRev, Number(h.rev) || 0) } })
+    // newest change per entry wins: edits carry rev, deletions are tombstones. Older state-doc history is merged once (migration).
+    const win = new Map<string, { rev: number; e: any | null }>()
+    const put = (key: string, rev: number, e: any | null) => { const c = win.get(key); if (!c || rev > c.rev || (rev === c.rev && e === null)) win.set(key, { rev, e }) }
+    for (const h of ses.history) put(k(h), Number(h.rev) || 0, h)
+    for (const [key, rev] of Object.entries(ses.tombs)) put(key, Number(rev) || 0, null)
+    for (const h of [...cleanHistory(legacy), ...cloud]) { const r = Number(h.rev) || 0; if ((h as any).del) put(k(h), r, null); else if (!win.has(k(h)) || r > win.get(k(h))!.rev) put(k(h), r, h) }
+    ses.history = [...win.values()].filter(w => w.e).map(w => { const e = { ...w.e }; if (!e.rev) delete e.rev; delete e.del; return e }).sort((a: any, b: any) => a.date.localeCompare(b.date))
+    const tombs: Record<string, number> = {}
+    for (const [key, w] of win) if (!w.e) tombs[key] = w.rev
+    ses.tombs = tombs
+    for (const h of cloud) { const w = win.get(k(h)); if (w && w.rev === (Number(h.rev) || 0) && !!h.del === !w.e) synced[hid(h)] = hsig(h) }
+    accountStorage.setItem(HSYNC, JSON.stringify(synced)); accountStorage.setItem(HPULL, String(maxRev))
+    ses.persist()
+  }
   return { push, pull }
 }
 
@@ -80,5 +110,10 @@ export function useSync() {
 export async function deleteCloudData() {
   const nuxt = useNuxtApp(); const auth = useAuth()
   if (!nuxt.$fb || !auth.user) return true
-  try { await deleteDoc(doc((nuxt.$fb as any).db, 'users', auth.user.uid, 'data', 'state')); return true } catch { return false }
+  try {
+    const db = (nuxt.$fb as any).db; const uid = auth.user.uid
+    const snap = await getDocs(collection(db, 'users', uid, 'history')); const ds = snap.docs
+    for (let i = 0; i < ds.length; i += 400) { const batch = writeBatch(db); ds.slice(i, i + 400).forEach((x: any) => batch.delete(x.ref)); await batch.commit() }
+    await deleteDoc(doc(db, 'users', uid, 'data', 'state')); return true
+  } catch { return false }
 }

@@ -30,6 +30,20 @@ service cloud.firestore {
           && request.resource.data.prefs.language in ['en','ar']))
         && (!('weights' in request.resource.data) || (request.resource.data.weights is list && request.resource.data.weights.size() <= 1000));
     }
+    // One small document per workout entry. A deleted entry stays as a tombstone (del: true) so stale devices cannot bring it back.
+    match /users/{uid}/history/{entryId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && entryId.size() <= 100
+        && request.resource.data.keys().hasOnly(['date','exerciseId','name','muscle','sessionId','day','duration','note','sets','rev','del'])
+        && request.resource.data.date is string && request.resource.data.date.size() > 0 && request.resource.data.date.size() <= 40
+        && request.resource.data.exerciseId is string && request.resource.data.exerciseId.size() > 0 && request.resource.data.exerciseId.size() <= 40
+        && request.resource.data.rev is number
+        && request.resource.data.sets is list && request.resource.data.sets.size() <= 50
+        && (!('del' in request.resource.data) || request.resource.data.del is bool)
+        && (!('note' in request.resource.data) || (request.resource.data.note is string && request.resource.data.note.size() <= 500))
+        && (!('name' in request.resource.data) || (request.resource.data.name is string && request.resource.data.name.size() <= 200));
+    }
     match /{document=**} { allow read, write: if false; }
   }
 }
