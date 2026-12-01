@@ -43,7 +43,7 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
 
     </div>
   </div>
-  <NuxtLink to="/plan-exercises" class="btn-dark md:hidden block text-center mt-5 !py-4">{{ $tr('Next: pick exercises') }}</NuxtLink>
+  <NuxtLink to="/plan-exercises" class="btn-dark md:hidden block text-center mt-[23px] !py-[13px]">{{ $tr('Next: pick exercises') }}</NuxtLink>
 </template>
 
 <style scoped>
@@ -56,11 +56,11 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
   .plan-scroll button { padding: 12px 12px; margin-bottom: 8px; border-radius: 11px; line-height: 1.2 }
   .plan-scroll button b { font-size: 14.5px }
   .plan-scroll button .text-xs { font-size: 11px }
-  .plan-header.all-open { padding-top: 43px } .plan-progress.all-open { top: 83px } .plan-columns.all-open { margin-top: 11px !important }
+  .plan-header.all-open { padding-top: 43px } .plan-progress.all-open { top: 83px } .plan-columns.all-open { margin-top: 8px !important }
   .plan-scroll.is-all button .text-xs { line-height: 1.15 }
-  .plan-scroll.is-all button { padding: 4.6px 12px; margin-bottom: 12px; border-radius: 9px; font-size: 10px; line-height: 1.15 }
-  .plan-scroll.is-all button b { font-size: 13.5px; line-height: 1.15 }
-  .plan-scroll.is-all button .text-xs { font-size: 10px }
-  .plan-scroll.is-all button > span:last-child { transform: scale(.85) }
+  .plan-scroll.is-all button { padding: 4px 17px; min-height: 46.5px; margin-bottom: 3.9px; border-radius: 11px; font-size: 10px; line-height: 1.15 }
+  .plan-scroll.is-all button b { font-size: 15.3px; line-height: 1.2 }
+  .plan-scroll.is-all button .text-xs { font-size: 11.5px }
+  .plan-scroll.is-all button > span:last-child { transform: scale(1) }
 }
 </style>

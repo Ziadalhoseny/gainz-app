@@ -265,6 +265,7 @@ export const AR: Record<string,string> = {
   "5×5": "5×5",
   "Mix (custom)": "مخصص",
   "3 days a week": "3 أيام في الأسبوع",
+  "3 days, five sets of five, heavy compounds": "3 أيام، خمس مجموعات من خمس عدّات، تمارين مركّبة ثقيلة",
   "2 days a week": "يومين في الأسبوع",
   "5 days, one muscle group per day": "5 أيام، عضلة لكل يوم",
   "6 days: chest + back, shoulders + arms, legs": "6 أيام: صدر + ظهر، أكتاف + دراعات، أرجل",
