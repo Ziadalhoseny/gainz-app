@@ -62,6 +62,7 @@ function save() { summary.value = ses.finish(id, ex.value.name, ex.value.targetM
 .workout-media{min-width:0}.exercise-gif{height:300px}.exercise-gif img{height:100%;max-height:300px}
 .log-panel{min-width:0;min-height:510px}.set-row{background:#23262d;min-height:66px}.mobile-how{display:none}
 .resting .workout-grid{min-height:574px}.resting .log-panel{min-height:574px}
+@media(min-width:768px){.workout-screen{margin-top:-5px}.log-panel .grid{grid-template-columns:44px 172px 172px 1fr}.log-panel>.grid{padding:0 16px}.log-panel .set-row{padding-left:16px;padding-right:16px}.last-time{margin-top:21px!important;padding:19px 20px!important}.log-panel .set-row{margin-top:12px}}
 @media(max-width:767px){
  .workout-grid{display:flex;flex-direction:column;align-items:stretch;gap:22px;margin-top:16px;min-height:0!important}
  .workout-screen h1{font-size:28px}.exercise-gif{height:200px}.exercise-gif img{max-height:200px}

@@ -31,7 +31,7 @@ const mmss = computed(() => String(Math.floor(left.value / 60)).padStart(2, '0')
 </template>
 
 <style scoped>
-.rest-panel{min-height:464px;padding-bottom:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;border-radius:20px}
+.rest-panel{min-height:450px;padding-bottom:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;border-radius:20px}
 .timer-ring{width:240px;height:240px}.timer-time{font-size:48px;line-height:1.1}
 .skip-rest{align-self:center}
 @media(max-width:767px){.rest-panel{min-height:0;padding:16px}.timer-ring{width:130px;height:130px;margin-top:8px}.timer-time{font-size:30px}.rest-panel button.rounded-full{padding-top:3px;padding-bottom:3px}.skip-rest{width:100%;margin-top:12px;height:52px}.rest-panel>div:nth-last-child(2){margin-top:6px}}
