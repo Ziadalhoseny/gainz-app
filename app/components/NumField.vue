@@ -22,6 +22,7 @@ function done() {
   emit('update:modelValue', v)
 }
 const keys = ['1','2','3','4','5','6','7','8','9','.','0','back']
+defineExpose({ begin })
 </script>
 <template>
   <button type="button" :class="inputClass" :aria-label="label" @click="begin">{{ modelValue ?? placeholder }}</button>

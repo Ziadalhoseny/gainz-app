@@ -1,7 +1,7 @@
 import { deleteCloudData } from '~/composables/useSync'
 import { switchAccountCache, removeAccountCache } from '~/utils/accountStorage'
 import { defineStore } from 'pinia'
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged, sendPasswordResetEmail, sendEmailVerification, updateProfile, deleteUser, type User } from 'firebase/auth'
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, signOut, onAuthStateChanged, sendPasswordResetEmail, sendEmailVerification, updateProfile, updateEmail, updatePassword, reauthenticateWithCredential, EmailAuthProvider, deleteUser, type User } from 'firebase/auth'
 export const useAuth = defineStore('auth', {
   state: () => ({ user: null as { uid: string; email: string | null; name: string | null } | null, ready: false, error: '' }),
   actions: {
@@ -19,6 +19,23 @@ export const useAuth = defineStore('auth', {
     signUp(email: string, pw: string, name = '') { if(pw.length<8){this.error='auth/weak-password';return Promise.resolve(false)}; return this.run(async () => { const c = await createUserWithEmailAndPassword(this.fb().auth, email, pw); if (name) await updateProfile(c.user, { displayName: name }); if (name && this.user) this.user.name = name; await sendEmailVerification(c.user) }) },
     google() { return this.run(() => signInWithPopup(this.fb().auth, new GoogleAuthProvider())) },
     reset(email: string) { return this.run(async () => { try {await sendPasswordResetEmail(this.fb().auth,email)}catch(e:any){if(e?.code!=='auth/user-not-found')throw e} }) },
+    isPasswordUser() { try { const u = this.fb()?.auth?.currentUser; return !!u?.providerData?.some((p: any) => p.providerId === 'password') } catch { return false } },
+    async changeEmail(newEmail: string, curPw: string) {
+      return this.run(async () => {
+        const u = this.fb().auth.currentUser; if (!u || !u.email) throw Object.assign(new Error('no-user'), { code: 'auth/invalid-credential' })
+        await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, curPw))
+        await updateEmail(u, newEmail)
+        if (this.user) this.user.email = newEmail
+      })
+    },
+    async changePassword(curPw: string, newPw: string) {
+      if (newPw.length < 8) { this.error = 'auth/weak-password'; return false }
+      return this.run(async () => {
+        const u = this.fb().auth.currentUser; if (!u || !u.email) throw Object.assign(new Error('no-user'), { code: 'auth/invalid-credential' })
+        await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, curPw))
+        await updatePassword(u, newPw)
+      })
+    },
     async out() { sessionStorage.removeItem('gainz_return'); if(!this.fb()) {switchAccountCache(null);this.user=null;await navigateTo('/sign-in');return}; await signOut(this.fb().auth); await navigateTo('/sign-in') },
     async remove() {
       this.error = ''
