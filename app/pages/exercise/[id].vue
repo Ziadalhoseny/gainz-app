@@ -25,7 +25,7 @@ function addToPlan() {
       </div>
       <div class="flex items-center gap-3"><FavHeart class="md:hidden" :fav="{ id, name: ex.name, gifUrl: ex.gifUrl, muscle: prim, equipment: cap(ex.equipments?.[0]) }"/>
         <div class="max-md:hidden flex items-center gap-2">
-          <FavHeart :fav="{ id, name: ex.name, gifUrl: ex.gifUrl, muscle: prim, equipment: cap(ex.equipments?.[0]) }"/>
+          <FavHeart pill :fav="{ id, name: ex.name, gifUrl: ex.gifUrl, muscle: prim, equipment: cap(ex.equipments?.[0]) }"/>
           <button class="btn-dark border border-[#CDCBCA]/50" @click="chooseDay=true">{{ added ? $tr('Added') : $tr('Add to plan') }}</button>
           <NuxtLink :to="`/workout/${id}`" class="btn-dark border border-[#CDCBCA]/50">{{ $tr('Log sets') }}</NuxtLink>
         </div>

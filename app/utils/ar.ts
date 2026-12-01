@@ -60,6 +60,7 @@ export const AR: Record<string,string> = {
   "Back": "الظهر",
   "Legs": "أرجل",
   "Remove favourite": "شيل من المفضلة",
+  "Favourite": "المفضلة",
   "Add favourite": "ضيف للمفضلة",
   "Remove": "شيل",
   "Done set": "خلصت المجموعة",

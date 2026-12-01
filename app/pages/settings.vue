@@ -55,9 +55,9 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
       </div>
     </div>
     <div class="grid grid-cols-3 gap-3 mt-3 md:!hidden">
-      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-[3px] text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}</div><label><input v-model.number="prof.height" :aria-label="$tr('Height')" type="number" min="100" max="250" class="w-14 bg-transparent text-center font-bold"> {{ $tr('cm') }}</label></div>
-      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-[3px] text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}</div><label><input v-model.number="prof.weight" :aria-label="$tr('Weight')" type="number" min="30" max="300" class="w-14 bg-transparent text-center font-bold"> {{ $tr('kg') }}</label></div>
-      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-[3px] text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Age') }}</div><input v-model.number="prof.age" :aria-label="$tr('Age')" type="number" min="13" max="120" class="w-14 bg-transparent text-center font-bold"></div>
+      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-[3px] text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}</div><label class="flex justify-center items-baseline gap-[3px]"><input v-model.number="prof.height" :aria-label="$tr('Height')" type="number" min="100" max="250" class="w-[3ch] min-w-0 bg-transparent text-right font-bold" placeholder="—"> <span v-if="prof.height" class="font-bold">{{ $tr('cm') }}</span></label></div>
+      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-[3px] text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}</div><label class="flex justify-center items-baseline gap-[3px]"><input v-model.number="prof.weight" :aria-label="$tr('Weight')" type="number" min="30" max="300" class="w-[3ch] min-w-0 bg-transparent text-right font-bold" placeholder="—"> <span v-if="prof.weight" class="font-bold">{{ $tr('kg') }}</span></label></div>
+      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-[3px] text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Age') }}</div><input v-model.number="prof.age" :aria-label="$tr('Age')" type="number" min="13" max="120" class="w-14 bg-transparent text-center font-bold" placeholder="—"></div>
     </div>
     <div class="settings-prefs md:card md:bg-[#111] md:p-4 mt-4 md:mt-0">
       <h2 class="font-bold text-lg mb-2">{{ $tr('Preferences') }}</h2>
