@@ -10,6 +10,8 @@ const MAX_HISTORY = 2000, MAX_FAVS = 500
 const str = (v: unknown, n = 120) => typeof v === 'string' ? v.slice(0, n) : ''
 const num = (v: unknown, lo: number, hi: number) => { const x = Number(v); return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : 0 }
 // Keep only known fields with sane types and sizes, for data we write to and read from the cloud.
+// Deleted entries are kept as tombstones (never expired by age) so an old offline device cannot bring them back; only the newest MAX_TOMBS are kept.
+export const MAX_TOMBS = 400
 export const cleanHistory = (l: any): any[] => (Array.isArray(l) ? l : []).slice(-MAX_HISTORY).filter(h => h && typeof h === 'object').map(h => ({
   rev:num(h.rev,0,1e14),del:h.del===true,sessionId:str(h.sessionId,40),day:str(h.day,40),duration:num(h.duration,0,86400),note:str(h.note,500),date: str(h.date, 40), exerciseId: str(h.exerciseId, 40), name: str(h.name), muscle: str(h.muscle, 40),
   sets: (Array.isArray(h.sets) ? h.sets : []).slice(0, 50).map((x: any) => ({ kg: num(x?.kg, 0, 1000), reps: num(x?.reps, 0, 1000), done: !!x?.done, warmup:!!x?.warmup }))
@@ -33,7 +35,7 @@ export function useSync() {
   async function push() {
     const r = ref_(); if (!r) return false
     try {
-      await setDoc(r, { plan: cleanPlan(plain(usePlan().$state)), history: cleanHistory([...plain(useSession().history), ...Object.entries(plain(useSession().tombs)).filter(([,v])=>Date.now()-Number(v)<90*864e5).map(([k,v])=>{const i=k.indexOf('|');return {date:k.slice(0,i),exerciseId:k.slice(i+1),sets:[],del:true,rev:v}})]), favs: cleanFavs(plain(useFavs().list)), profile:cleanProfile(readLocal('gainz_profile')),prefs:cleanPrefs(readLocal('gainz_prefs')),weights:cleanWeights(readLocal('gainz_weight_history',[])),updatedAt: Date.now() })
+      await setDoc(r, { plan: cleanPlan(plain(usePlan().$state)), history: (()=>{const tb=Object.entries(plain(useSession().tombs)).sort((x,y)=>Number(y[1])-Number(x[1])).slice(0,MAX_TOMBS).map(([k,v])=>{const i=k.indexOf('|');return {date:k.slice(0,i),exerciseId:k.slice(i+1),sets:[],del:true,rev:v}});return cleanHistory([...plain(useSession().history).slice(-(MAX_HISTORY-tb.length)),...tb])})(), favs: cleanFavs(plain(useFavs().list)), profile:cleanProfile(readLocal('gainz_profile')),prefs:cleanPrefs(readLocal('gainz_prefs')),weights:cleanWeights(readLocal('gainz_weight_history',[])),updatedAt: Date.now() })
       return true
     } catch { return false }
   }
@@ -59,7 +61,7 @@ export function useSync() {
         for (const h of rh) { if ((h as any).del) put(k(h), Number(h.rev) || 0, null); else if (!win.has(k(h)) || (Number(h.rev) || 0) > win.get(k(h))!.rev) put(k(h), Number(h.rev) || 0, h) }
         ses.history = [...win.values()].filter(w => w.e).map(w => { const e = { ...w.e }; if (!e.rev) delete e.rev; delete e.del; return e }).sort((a: any, b: any) => a.date.localeCompare(b.date))
         const tombs: Record<string, number> = {}
-        for (const [key, w] of win) if (!w.e && Date.now() - w.rev < 90 * 864e5) tombs[key] = w.rev
+        for (const [key, w] of [...win].filter(([, w]) => !w.e).sort((x, y) => y[1].rev - x[1].rev).slice(0, MAX_TOMBS)) tombs[key] = w.rev
         ses.tombs = tombs
         ses.persist()
       }
