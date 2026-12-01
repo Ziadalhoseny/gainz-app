@@ -24,8 +24,8 @@ const startUrl = computed(() => !plan.active ? '/plan' : picked.value[0] ? '/wor
     <div v-if="locale !== 'ar'" class="hidden md:block absolute end-12 top-[68px] text-end text-[118px] font-extrabold leading-[.95]">{{ $tr('your') }}<br><span class="text-[#D41514]">{{ $tr('own') }}</span><br><span class="text-[#D41514]">{{ $tr('way.') }}</span></div>
     <div class="hidden md:block absolute w-[594px] h-[594px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ff3a38]/85 pointer-events-none" style="left:58.6%;top:307px"/>
     <div class="hidden md:block absolute w-[738px] h-[738px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ff3a38]/55 pointer-events-none" style="left:58.6%;top:307px"/>
-    <div class="md:hidden absolute w-[300px] h-[300px] left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ff4a48]/85 pointer-events-none"/>
-    <div class="md:hidden absolute w-[364px] h-[364px] left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ff4a48]/60 pointer-events-none"/>
+    <div class="md:hidden absolute w-[360px] h-[360px] left-[59%] top-[55.6%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ff4a48]/85 pointer-events-none"/>
+    <div class="md:hidden absolute w-[478px] h-[478px] left-[59%] top-[55.6%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#ff4a48]/60 pointer-events-none"/>
     <div class="absolute left-1/2 -translate-x-1/2 bottom-[200px] md:bottom-4 w-[360px] h-[400px] md:w-[420px] md:h-[520px] pointer-events-none" style="background:radial-gradient(closest-side,rgba(255,40,40,.6),transparent)"/>
     <img src="/img/char_home.png" alt="" class="absolute bottom-[233px] md:bottom-[40px] left-1/2 -translate-x-1/2 h-[min(38svh,333px)] md:h-[540px] pointer-events-none">
     <div :dir="locale==='ar'?'rtl':'ltr'" class="absolute left-5 md:left-10 bottom-[104px] md:bottom-6 right-5 md:right-auto md:max-w-sm">
