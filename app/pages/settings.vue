@@ -4,7 +4,7 @@ import { saveProfile } from '~/composables/useProfile'
 import { accountStorage } from '~/utils/accountStorage'
 
 const a = useAuth(); const { locale, setLocale } = useI18n()
-const prof = reactive({ name: '', goal: '', height: null as number | null, weight: null as number | null, age: null as number | null, photo:'' })
+const prof = reactive({ name: '', goal: '', customGoal: '', height: null as number | null, weight: null as number | null, age: null as number | null, photo:'' })
 const prefs = reactive({ rest: 90, reminders: false, gifs: true })
 const remNote = ref('')
 async function toggleRem() { remNote.value = ''; if (prefs.reminders) { prefs.reminders = false; return }
@@ -18,11 +18,14 @@ const profileError=ref(''); const photoInput=ref<HTMLInputElement|null>(null);
 async function photo(event:Event) { const file=(event.target as HTMLInputElement).files?.[0];if(!file)return;if(!['image/jpeg','image/png'].includes(file.type)||file.size>5*1024*1024){profileError.value='Use a JPEG or PNG up to 5 MB.';return};const image=await createImageBitmap(file);const canvas=document.createElement('canvas');canvas.width=canvas.height=256;const size=Math.min(image.width,image.height);canvas.getContext('2d')!.drawImage(image,(image.width-size)/2,(image.height-size)/2,size,size,0,0,256,256);prof.photo=canvas.toDataURL('image/jpeg',0.8);save() }
 const delOpen = ref(false); const confirm = ref(''); const saved = ref(false); const resetSent = ref(false)
 const editModal = ref<'' | 'name' | 'email' | 'pw' | 'goal'>('')
+const goalCustom = ref(false); const customTmp = ref('')
 const nameTmp = ref(''); const emailTmp = ref(''); const curPw = ref(''); const newPw = ref('')
 const modalErr = ref(''); const modalNote = ref(''); const modalBusy = ref(false)
 const pwUser = computed(() => a.isPasswordUser())
 const emsg: Record<string, string> = { 'auth/invalid-credential': 'Wrong current password.', 'auth/wrong-password': 'Wrong current password.', 'auth/email-already-in-use': 'That email already has an account.', 'auth/weak-password': 'Use at least 8 characters.', 'auth/invalid-email': 'Check the email address.', 'auth/too-many-requests': 'Too many attempts. Try again in a few minutes.', 'auth/network-request-failed': 'Network error. Check your connection and try again.' }
-function openEdit(k: 'name' | 'email' | 'pw' | 'goal') { modalErr.value = ''; modalNote.value = ''; curPw.value = ''; newPw.value = ''; if (k === 'name') nameTmp.value = prof.name; if (k === 'email') emailTmp.value = email.value; editModal.value = k }
+function openEdit(k: 'name' | 'email' | 'pw' | 'goal') { modalErr.value = ''; modalNote.value = ''; curPw.value = ''; newPw.value = ''; goalCustom.value = false; if (k === 'name') nameTmp.value = prof.name; if (k === 'email') emailTmp.value = email.value; editModal.value = k }
+function pickGoal(g: string) { prof.goal = g; save(); editModal.value = '' }
+function saveCustomGoal() { const v = customTmp.value.trim(); if (!v) return; prof.customGoal = v; prof.goal = v; goalCustom.value = false; save(); editModal.value = '' }
 async function saveEdit() {
   modalErr.value = ''; modalNote.value = ''
   if (editModal.value === 'name') { const v = nameTmp.value.trim(); if (v) { prof.name = v; save() } editModal.value = ''; return }
@@ -111,15 +114,25 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
       <h3 class="font-bold text-lg">{{ $tr(editModal === 'name' ? 'Edit name' : editModal === 'email' ? 'Edit email' : editModal === 'pw' ? 'Change password' : 'Choose your goal') }}</h3>
       <p v-if="(editModal === 'email' || editModal === 'pw') && !pwUser" class="text-sm text-[#CDCBCA]/80 mt-3">{{ $tr('Your account signs in with Google. Manage your email and password there.') }}</p>
       <input v-else-if="editModal === 'name'" v-model="nameTmp" maxlength="60" class="w-full bg-[#21242c] rounded-lg px-4 py-3 mt-4 text-sm text-white" @keyup.enter="saveEdit">
-      <div v-else-if="editModal === 'goal'" class="flex flex-wrap gap-2 mt-4"><button v-for="g in goals" :key="g" type="button" class="chip rounded-full px-4 py-2 text-sm border" :class="prof.goal === g ? 'bg-[#D41514] border-[#D41514]' : 'border-[#444]'" @click="prof.goal = g; editModal = ''">{{ $tr(g) }}</button></div>
+      <div v-else-if="editModal === 'goal'" class="mt-4">
+        <div class="flex flex-wrap gap-2">
+          <button v-for="g in goals" :key="g" type="button" class="chip rounded-full px-4 py-2 text-sm border" :class="prof.goal === g ? 'bg-[#D41514] border-[#D41514]' : 'border-[#444]'" @click="pickGoal(g)">{{ $tr(g) }}</button>
+          <button v-if="prof.customGoal" type="button" class="chip rounded-full px-4 py-2 text-sm border" :class="prof.goal === prof.customGoal ? 'bg-[#D41514] border-[#D41514]' : 'border-[#444]'" @click="pickGoal(prof.customGoal)">{{ prof.customGoal }}</button>
+          <button type="button" class="chip rounded-full px-4 py-2 text-sm border border-[#444] font-bold" @click="goalCustom = !goalCustom; customTmp = ''">+ {{ $tr('Add your own') }}</button>
+        </div>
+        <div v-if="goalCustom" class="mt-3">
+          <input v-model="customTmp" maxlength="40" :placeholder="$tr('Type your goal')" class="w-full bg-[#21242c] rounded-lg px-4 py-3 text-sm text-white" @keyup.enter="saveCustomGoal">
+          <button type="button" class="btn-red w-full mt-3 !py-3" :disabled="!customTmp.trim()" @click="saveCustomGoal">{{ $tr('Save') }}</button>
+        </div>
+      </div>
       <template v-else-if="editModal === 'email'">
         <input v-model="emailTmp" type="email" dir="ltr" class="w-full bg-[#21242c] rounded-lg px-4 py-3 mt-4 text-sm text-white text-start">
         <p class="text-xs text-[#CDCBCA]/80 mt-3">{{ $tr('Enter your current password to save this change.') }}</p>
-        <input v-model="curPw" type="password" :placeholder="$tr('Current password')" class="w-full bg-[#21242c] rounded-lg px-4 py-3 mt-2 text-sm text-white" @keyup.enter="saveEdit">
+        <PasswordInput v-model="curPw" :placeholder="$tr('Current password')" autocomplete="current-password" input-class="w-full bg-[#21242c] rounded-lg px-4 py-3 mt-2 text-sm text-white" />
       </template>
       <template v-else>
-        <input v-model="curPw" type="password" :placeholder="$tr('Current password')" class="w-full bg-[#21242c] rounded-lg px-4 py-3 mt-4 text-sm text-white">
-        <input v-model="newPw" type="password" :placeholder="$tr('New password')" class="w-full bg-[#21242c] rounded-lg px-4 py-3 mt-2 text-sm text-white" @keyup.enter="saveEdit">
+        <PasswordInput v-model="curPw" :placeholder="$tr('Current password')" autocomplete="current-password" input-class="w-full bg-[#21242c] rounded-lg px-4 py-3 mt-4 text-sm text-white" />
+        <PasswordInput v-model="newPw" :placeholder="$tr('New password')" autocomplete="new-password" input-class="w-full bg-[#21242c] rounded-lg px-4 py-3 mt-2 text-sm text-white" />
       </template>
       <p v-if="modalErr" class="text-sm text-[#ff6b6a] mt-3">{{ $tr(modalErr) }}</p>
       <p v-if="modalNote" class="text-sm text-[#7ee2a0] mt-3">{{ $tr(modalNote) }}</p>

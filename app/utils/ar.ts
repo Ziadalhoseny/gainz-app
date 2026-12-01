@@ -262,6 +262,8 @@ export const AR: Record<string,string> = {
   "Edit email": "تعديل البريد الإلكتروني",
   "Change password": "تغيير كلمة السر",
   "Choose your goal": "اختار هدفك",
+  "Add your own": "ضيف هدفك",
+  "Type your goal": "اكتب هدفك",
   "Wrong current password.": "كلمة السر الحالية غلط.",
   "That email already has an account.": "البريد ده عليه حساب بالفعل.",
   "Check the email address.": "راجع البريد الإلكتروني.",
