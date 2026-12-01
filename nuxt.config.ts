@@ -21,5 +21,8 @@ export default defineNuxtConfig({
       useEmulators: ''
     }
   },
-  app: { head: { title: 'GainZ', meta: [{ name: 'theme-color', content: '#080808' }] } }
+  app: {
+    head: { title: 'GainZ', meta: [{ name: 'theme-color', content: '#080808' }] },
+    pageTransition: { name: 'page', mode: 'out-in' }
+  }
 })
