@@ -3,7 +3,7 @@ import { usePlan } from '~/stores/plan'
 import { useSession } from '~/stores/session'
 import { useFavs } from '~/stores/favs'
 import { accountStorage } from '~/utils/accountStorage'
-import { doc, setDoc, getDoc, deleteDoc, collection, getDocs, query, where, writeBatch } from 'firebase/firestore'
+import { doc, setDoc, getDoc, deleteDoc, collection, getDocs, writeBatch } from 'firebase/firestore'
 // Saves plan, history and favourites to users/{uid}/data/state when signed in. No-op in local mode.
 // Failures (offline, rules not live yet) are swallowed: local storage stays the source of truth.
 const MAX_HISTORY = 2000, MAX_FAVS = 500
@@ -30,8 +30,7 @@ const readLocal=(key:string,fallback:any={})=>{try{return JSON.parse(accountStor
 // and a deleted entry stays as a tiny tombstone document (del: true) that older devices always lose against.
 const hid = (h: any) => `${h.date}_${h.exerciseId}`.replace(/[^A-Za-z0-9._-]/g, '-')
 const hsig = (h: any) => `${Number(h.rev) || 0}:${h.del ? 'd' : 'l'}`
-const HSYNC = 'gainz_hsync_v1', HPULL = 'gainz_hpull_v1'
-const BUFFER = 7 * 864e5 // pull overlap, so devices with a slightly different clock are not missed
+const HSYNC = 'gainz_hsync_v1'
 export function useSync() {
   const nuxt = useNuxtApp(); const auth = useAuth()
   const ref_ = () => (nuxt.$fb && auth.user) ? doc((nuxt.$fb as any).db, 'users', auth.user.uid, 'data', 'state') : null
@@ -83,12 +82,12 @@ export function useSync() {
   async function pullHistory(legacy: any) {
     const ses = useSession(); const db = (nuxt.$fb as any).db; const uid = auth.user!.uid
     const k = (h: any) => `${h.date}|${h.exerciseId}`
-    const last = Number(accountStorage.getItem(HPULL)) || 0
-    const snap = await getDocs(query(collection(db, 'users', uid, 'history'), where('rev', '>', last > 0 ? last - BUFFER : -1)))
+    // Always a full read: no clock-based change tracking, so skewed clocks or delayed offline writes can never be missed.
+    const snap = await getDocs(collection(db, 'users', uid, 'history'))
     if (auth.user?.uid !== uid) return
     const synced = readLocal(HSYNC, {}) as Record<string, string>
-    const cloud: any[] = []; let maxRev = last
-    snap.forEach((x: any) => { const h = cleanHistory([x.data()])[0]; if (h) { cloud.push(h); maxRev = Math.max(maxRev, Number(h.rev) || 0) } })
+    const cloud: any[] = []
+    snap.forEach((x: any) => { const h = cleanHistory([x.data()])[0]; if (h) { cloud.push(h) } })
     // newest change per entry wins: edits carry rev, deletions are tombstones. Older state-doc history is merged once (migration).
     const win = new Map<string, { rev: number; e: any | null }>()
     const put = (key: string, rev: number, e: any | null) => { const c = win.get(key); if (!c || rev > c.rev || (rev === c.rev && e === null)) win.set(key, { rev, e }) }
@@ -100,7 +99,7 @@ export function useSync() {
     for (const [key, w] of win) if (!w.e) tombs[key] = w.rev
     ses.tombs = tombs
     for (const h of cloud) { const w = win.get(k(h)); if (w && w.rev === (Number(h.rev) || 0) && !!h.del === !w.e) synced[hid(h)] = hsig(h) }
-    accountStorage.setItem(HSYNC, JSON.stringify(synced)); accountStorage.setItem(HPULL, String(maxRev))
+    accountStorage.setItem(HSYNC, JSON.stringify(synced))
     ses.persist()
   }
   return { push, pull }

@@ -21,7 +21,7 @@ Without Firebase config the app runs in local mode: plans, history and favourite
 3. Firestore: create a database in production mode.
 4. Copy `.env.example` to `.env` and fill in the six `NUXT_PUBLIC_FIREBASE_*` values from the web app config. Leave `NUXT_PUBLIC_USE_EMULATORS` empty. The `.env` file is git-ignored, so never commit it.
 5. Publish the security rules in `firebase/firestore.rules` (`npx firebase-tools deploy --only firestore:rules --project <your-project-id>`, or paste the file into Firestore, Rules). Until they are published, sign-in works but cloud sync is denied and the app keeps working from local storage.
-6. `npm run dev`, then sign up, build a plan and log a set. In the Firestore console you will see `users/<uid>/data/state` (plan, favourites, profile, preferences) and `users/<uid>/history/*` (one small document per logged exercise; a deleted entry stays as a tiny tombstone so an older offline device cannot bring it back).
+6. `npm run dev`, then sign up, build a plan and log a set. In the Firestore console you will see `users/<uid>/data/state` (plan, favourites, profile, preferences) and `users/<uid>/history/*` (one small document per logged exercise, all read on sign-in; a deleted entry stays as a tiny tombstone so an older offline device cannot bring it back).
 
 Deleting the account in Settings removes the signed-in user's cloud data and the Auth user. Rules tests run on the Firestore emulator: `python tests/firestore-rules.py` and `python tests/history-rules.py` (they need Java and the emulator jar, see the top of each file).
 
