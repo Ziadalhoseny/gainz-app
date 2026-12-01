@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { saveProfile } from '~/composables/useProfile'
 import { accountStorage } from '~/utils/accountStorage'
+import { useAuth } from '~/stores/auth'
 
 definePageMeta({ layout: false })
 const goals = ['Build muscle', 'Lose fat', 'Stay fit', 'Get stronger']
 onMounted(()=>{try{if(JSON.parse(accountStorage.getItem('gainz_profile')||'{}').onboarded)navigateTo('/')}catch{}})
-const goal = ref('Build muscle'); const h = ref<number | null>(null); const w = ref<number | null>(null)
+const a = useAuth()
+const name = ref(''); const goal = ref('Build muscle'); const h = ref<number | null>(null); const w = ref<number | null>(null); const age = ref<number | null>(null)
+onMounted(()=>{ try { name.value = JSON.parse(accountStorage.getItem('gainz_profile')||'{}').name || a.user?.name || '' } catch { name.value = a.user?.name || '' } })
 const err = ref('')
-function done() { err.value=''; if (!saveProfile({goal:goal.value,height:h.value,weight:w.value,onboarded:true})) { err.value = 'Check height (100–250 cm) and weight (30–300 kg).'; return };accountStorage.setItem('gainz_onboarded','1'); navigateTo('/plan') }
+function done() { err.value=''; if (!saveProfile({name:name.value.trim(),goal:goal.value,height:h.value,weight:w.value,age:age.value,onboarded:true})) { err.value = 'Check height (100–250 cm), weight (30–300 kg) and age (13–120).'; return };accountStorage.setItem('gainz_onboarded','1'); navigateTo('/plan') }
 function skip() {saveProfile({name:'',goal:'',height:null,weight:null,age:null,onboarded:true}); accountStorage.setItem('gainz_onboarded','1'); navigateTo('/') }
 </script>
 <template>
@@ -22,9 +25,11 @@ function skip() {saveProfile({name:'',goal:'',height:null,weight:null,age:null,o
       <form @submit.prevent="done">
         <div class="font-bold mt-5 md:mt-[22px]">{{ $tr('Your goal') }}</div>
         <div class="flex flex-wrap gap-2 mt-3"><button v-for="g in goals" :key="g" type="button" class="chip rounded-full px-4 py-2 text-sm" :class="goal === g ? 'bg-[#D41514] font-bold shadow-[0_0_14px_rgba(212,21,20,.6)]' : 'bg-[#0d0d0d] border border-[#333]'" @click="goal = g">{{ $tr(g) }}</button></div>
-        <div class="grid grid-cols-2 gap-3 mt-6 md:mt-8">
-          <label class="text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}<span class="relative block mt-1.5"><input v-model.number="h" type="number" min="100" max="250" class="w-full bg-[#21242c] rounded-lg px-4 py-2.5 font-bold text-white"><span class="absolute end-4 top-1/2 -translate-y-1/2 text-sm text-[#CDCBCA]/70">{{ $tr('cm') }}</span></span></label>
-          <label class="text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}<span class="relative block mt-1.5"><input v-model.number="w" type="number" min="30" max="300" class="w-full bg-[#21242c] rounded-lg px-4 py-2.5 font-bold text-white"><span class="absolute end-4 top-1/2 -translate-y-1/2 text-sm text-[#CDCBCA]/70">{{ $tr('kg') }}</span></span></label>
+        <label class="block text-sm text-[#CDCBCA]/80 mt-6 md:mt-8">{{ $tr('Name') }}<input v-model="name" type="text" maxlength="60" :placeholder="$tr('Name')" class="w-full bg-[#21242c] rounded-lg px-4 py-2.5 mt-1.5 font-bold text-white"></label>
+        <div class="grid grid-cols-3 gap-3 mt-4">
+          <div class="text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}<NumField v-model="h" :min="100" :max="250" :label="$tr('Height')" input-class="w-full bg-[#21242c] rounded-lg px-2 py-2.5 mt-1.5 font-bold text-white text-center" /></div>
+          <div class="text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}<NumField v-model="w" :min="30" :max="300" :label="$tr('Weight')" input-class="w-full bg-[#21242c] rounded-lg px-2 py-2.5 mt-1.5 font-bold text-white text-center" /></div>
+          <div class="text-sm text-[#CDCBCA]/80">{{ $tr('Age') }}<NumField v-model="age" :min="13" :max="120" :label="$tr('Age')" input-class="w-full bg-[#21242c] rounded-lg px-2 py-2.5 mt-1.5 font-bold text-white text-center" /></div>
         </div>
         <p v-if="err" class="text-sm text-[#ff6b6a] mt-3">{{ $tr(err) }}</p>
         <button class="btn-dark w-full mt-6 border border-[#CDCBCA]/60 !py-3.5">{{ $tr('Continue') }}</button>

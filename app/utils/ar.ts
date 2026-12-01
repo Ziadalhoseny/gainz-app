@@ -1,4 +1,9 @@
 export const AR: Record<string,string> = {
+  "Pause": "إيقاف مؤقت",
+  "Done": "تم",
+  "Other": "أخرى",
+  "Smith machine": "سميث ماشين",
+
   "Opens with 3 empty days": "بتفتح بـ 3 أيام فاضية",
   "9 presets · all day counts": "9 أنظمة جاهزة · كل عدد أيام",
   "Muscles worked": "العضلات المشتغلة",

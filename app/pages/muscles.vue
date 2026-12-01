@@ -2,6 +2,7 @@
 import { useCatalog } from '~/stores/catalog'
 import { useFavs } from '~/stores/favs'
 import { MUSCLES } from '~/utils/muscles'
+import { groupByEquipment } from '~/utils/equipment'
 const { t } = useI18n()
 const store = useCatalog()
 const favs = useFavs(); onMounted(() => { if (!favs.list.length) favs.load() })
@@ -10,15 +11,20 @@ const sel = ref(MUSCLES.some(m=>m.key===useRoute().query.m)?String(useRoute().qu
 const cur = computed(() => MUSCLES.find(m => m.key === sel.value)!)
 const effSearch = computed(() => search.value || cur.value.search || '')
 const key = computed(() => cur.value.api + '|' + effSearch.value)
-const list = computed(() => [...(store.byMuscle[key.value] || [])].sort(favFirst))
+const allKey = computed(() => key.value + '|all')
+const list = computed(() => [...(store.byMuscle[allKey.value] || [])].sort(favFirst))
+// Equipment-grouped sections, collapsed by default, tap to expand.
+const groups = computed(() => groupByEquipment(list.value))
+const openEq = ref<string | null>(null)
+const toggleEq = (g: string) => { openEq.value = openEq.value === g ? null : g }
+watch(sel, () => { openEq.value = null })
 let tm: any
-watch([sel, search], () => { if (search.value) return; clearTimeout(tm); tm = setTimeout(() => store.load(cur.value.api, effSearch.value), 0) }, { immediate: true })
+watch([sel, search], () => { if (search.value) return; clearTimeout(tm); tm = setTimeout(() => store.loadAll(cur.value.api, effSearch.value), 0) }, { immediate: true })
 const online = ref(true)
 const setOnline=()=>online.value=navigator.onLine;onMounted(()=>{setOnline();addEventListener('online',setOnline);addEventListener('offline',setOnline)});onBeforeUnmount(()=>{removeEventListener('online',setOnline);removeEventListener('offline',setOnline)})
 const bad = ref<Record<string, boolean>>({})
-const retry = () => { store.error = ''; store.load(cur.value.api, effSearch.value) }
+const retry = () => { store.error = ''; store.loadAll(cur.value.api, effSearch.value) }
 const { $tr } = useNuxtApp() as any
-const showList = ref(false)
 const errView = computed(() => !q.value && (!online.value || !!store.error))
 const grp = ref('All'); const eq = ref('All'); const descending = ref(false)
 const GROUPS: Record<string, string[]> = { Chest: ['pectorals'], Back: ['latissimus', 'lats', 'upper back', 'spine', 'traps', 'levator scapulae'], Shoulders: ['delt'], Arms: ['biceps', 'triceps', 'forearms'], Legs: ['quadriceps', 'quads', 'hamstrings', 'glutes', 'calves', 'abductors', 'adductors'], Core: ['abs','abdominals','obliques','core'] }
@@ -89,7 +95,6 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
         <button v-for="m in MUSCLES" :key="m.key" class="chip rounded-full px-4 py-1.5 text-sm border border-[#333]"
           :class="[['front delts','side delts','rear delts','forearms'].includes(m.key) ? 'max-md:hidden' : '', sel === m.key ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]']" @click="sel = m.key">{{ label(m.key) }}</button>
       </div>
-      <div class="card mt-4 p-4 md:hidden flex justify-between bg-black cursor-pointer transition hover:border-[#D41514] active:brightness-90" @click="showList = !showList"><b>{{ label(sel) }}</b><span class="text-xs text-[#CDCBCA]">{{ store.total[key] ?? '…' }} {{ $tr('exercises') }} ›</span></div>
       <div v-if="!online" class="card mt-4 p-4 bg-[#121212] !border-[#D41514] flex items-center justify-between gap-3">
         <div><b>{{ $tr('You are offline') }}</b><div class="text-xs text-[#CDCBCA]">{{ $tr('Logged sets are saved on this device.') }}</div></div>
         <button class="text-[#D41514] font-bold" @click="retry">{{ $tr('Retry') }}</button>
@@ -100,19 +105,28 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
         <p class="text-sm text-[#CDCBCA] mt-1">{{ $tr('We could not reach the exercise library. Try again in a moment.') }}</p>
         <button class="btn-dark w-full mt-4 !border-[#CDCBCA]" @click="retry">{{ $tr('Try again') }}</button>
       </div>
-      <p v-if="store.loading" class="animate-pulse text-[#CDCBCA] mt-4">{{ $tr('Loading exercises…') }}</p><p v-if="!store.loading&&!list.length" class="text-[#CDCBCA] mt-4">{{ $tr('No exercises found') }}</p><div class="grid grid-cols-2 xl:grid-cols-3 gap-3 mt-4" :class="showList ? '' : 'max-md:hidden'">
-        <NuxtLink v-for="e in list" :key="e.exerciseId" :to="`/exercise/${e.exerciseId}`" class="card p-3 bg-black">
-          <div class="aspect-[4/3] rounded-lg bg-[#1d2027] overflow-hidden relative"><FavHeart class="absolute top-0 end-0 z-10" :fav="{ id: e.exerciseId, name: e.name, gifUrl: e.gifUrl, muscle: sel }"/><img v-if="!bad[e.exerciseId]" :src="e.gifUrl" loading="lazy" :alt="e.name" class="w-full h-full object-contain bg-white" @error="bad[e.exerciseId] = true">
-            <button v-else type="button" class="w-full h-full grid place-items-center text-xs text-[#CDCBCA]" @click.prevent="bad[e.exerciseId] = false">{{ $tr('GIF unavailable · Reload GIF') }}</button></div>
-          <div class="font-bold mt-2 text-sm capitalize">{{ e.name }}</div>
-          <div class="text-xs text-[#CDCBCA]">{{ label(sel) }} · {{ $tr(e.equipments?.[0] ?? '') }}</div>
-        </NuxtLink>
+      <div class="card mt-4 p-3 bg-black">
+        <div class="flex justify-between items-center px-1 pt-1"><b>{{ label(sel) }}</b><span class="text-xs text-[#CDCBCA]">{{ store.total[allKey] ?? '…' }} {{ $tr('exercises') }}</span></div>
+        <p v-if="store.loading && !list.length" class="animate-pulse text-[#CDCBCA] mt-3 px-1 pb-1">{{ $tr('Loading exercises…') }}</p>
+        <p v-if="!store.loading && !list.length && !store.error" class="text-[#CDCBCA] mt-3 px-1 pb-1">{{ $tr('No exercises found') }}</p>
+        <div v-for="g in groups" :key="g.name">
+          <button type="button" class="eq-row" @click="toggleEq(g.name)"><b>{{ $tr(g.name) }}</b><span class="font-extrabold" :style="openEq===g.name?'color:#D41514':'color:#CDCBCA'">{{ openEq===g.name ? '⌃' : '›' }}</span></button>
+          <div v-if="openEq===g.name" class="grid grid-cols-2 xl:grid-cols-3 gap-3 mt-2 mb-2">
+            <NuxtLink v-for="e in g.items" :key="e.exerciseId" :to="`/exercise/${e.exerciseId}`" class="card p-3 bg-black">
+              <div class="aspect-[4/3] rounded-lg bg-[#1d2027] overflow-hidden relative"><FavHeart class="absolute top-0 end-0 z-10" :fav="{ id: e.exerciseId, name: e.name, gifUrl: e.gifUrl, muscle: sel }"/><img v-if="!bad[e.exerciseId]" :src="e.gifUrl" loading="lazy" :alt="e.name" class="w-full h-full object-contain bg-white" @error="bad[e.exerciseId] = true">
+                <button v-else type="button" class="w-full h-full grid place-items-center text-xs text-[#CDCBCA]" @click.prevent="bad[e.exerciseId] = false">{{ $tr('GIF unavailable · Reload GIF') }}</button></div>
+              <div class="font-bold mt-2 text-sm capitalize">{{ e.name }}</div>
+              <div class="text-xs text-[#CDCBCA]">{{ label(sel) }} · {{ $tr(e.equipments?.[0] ?? '') }}</div>
+            </NuxtLink>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </template>
 
 <style scoped>
+.eq-row{display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 4px;border-bottom:1px solid #232323;font-size:14px;cursor:pointer;text-align:start}
 @media(min-width:768px){.error-view>div:first-child{min-height:88px}.error-view>div:last-child>.card{min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center}.error-view>div:last-child>.card p{max-width:330px}.error-view>div:last-child>.card>div:first-child{margin-inline:auto}}
 @media(max-width:767px){.search-view>div.card{background:none;border:0;padding:0}.search-view>div.grid>a{min-height:72px}}
 </style>

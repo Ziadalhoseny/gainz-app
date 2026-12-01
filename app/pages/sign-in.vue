@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { useAuth } from '~/stores/auth'
 definePageMeta({ layout: false })
-const a = useAuth(); const email = ref(''); const pw = ref(''); const mode = ref<'in' | 'up' | 'reset' | 'sent'>('in'); const note = ref('')
+const a = useAuth(); const name = ref(''); const email = ref(''); const pw = ref(''); const mode = ref<'in' | 'up' | 'reset' | 'sent'>('in'); const note = ref('')
 const cooldown=ref(0);let resetTick:any;onBeforeUnmount(()=>clearInterval(resetTick));function beginCooldown(){cooldown.value=60;clearInterval(resetTick);resetTick=setInterval(()=>{if(cooldown.value>0)cooldown.value--;else clearInterval(resetTick)},1000)}
 const { locale, setLocale } = useI18n()
 const msg: Record<string, string> = { 'auth/invalid-credential': 'Wrong email or password.', 'auth/email-already-in-use': 'That email already has an account.', 'auth/weak-password': 'Use at least 8 characters.', 'auth/invalid-email': 'Check the email address.' }
 async function go() {
   note.value = ''
-  const ok = mode.value === 'in' ? await a.signIn(email.value, pw.value) : mode.value === 'up' ? await a.signUp(email.value, pw.value) : await a.reset(email.value)
+  const ok = mode.value === 'in' ? await a.signIn(email.value, pw.value) : mode.value === 'up' ? await a.signUp(email.value, pw.value, name.value.trim()) : await a.reset(email.value)
   if (ok && (mode.value === 'reset'||mode.value === 'sent')) { mode.value = 'sent';beginCooldown() }
   else if (ok) { const destination=mode.value === 'up' ? '/onboarding' : (sessionStorage.getItem('gainz_return') || '/');sessionStorage.removeItem('gainz_return');await navigateTo(destination) }
 }
@@ -24,6 +24,7 @@ async function google() { if (await a.google()) await navigateTo(sessionStorage.
     </div>
     <form v-if="mode === 'in' || mode === 'up'" class="mt-6 md:mt-0 md:rounded-2xl md:border md:border-[#2a2222] md:bg-[#131111] md:p-7 md:w-[420px]" @submit.prevent="go">
       <h2 class="hidden md:block text-xl font-bold">{{ $tr(mode === 'in' ? 'Sign in' : 'Create account') }}</h2>
+      <label v-if="mode === 'up'" class="block text-xs text-[#CDCBCA]/80 mt-3">{{ $tr('Name') }}<input v-model="name" type="text" required maxlength="60" autocomplete="name" class="w-full bg-[#21242c] rounded-lg px-4 py-3 mt-1.5 text-sm text-white"></label>
       <label class="block text-xs text-[#CDCBCA]/80 mt-3">{{ $tr('Email') }}<input v-model="email" type="email" required class="w-full bg-[#21242c] rounded-lg px-4 py-3 mt-1.5 text-sm text-white"></label>
       <label class="block text-xs text-[#CDCBCA]/80 mt-3">{{ $tr('Password') }}<input v-model="pw" type="password" required :minlength="mode === 'up' ? 8 : 6" class="w-full bg-[#21242c] rounded-lg px-4 py-3 mt-1.5 text-sm text-white"></label>
       <div class="text-end mt-2"><button type="button" class="text-xs font-semibold" @click="mode = 'reset'">{{ $tr('Forgot password?') }}</button></div>

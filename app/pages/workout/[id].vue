@@ -39,8 +39,8 @@ function save() { summary.value = ses.finish(id, ex.value.name, ex.value.targetM
           <div class="grid grid-cols-[28px_1fr_1fr_28px] gap-2 text-xs text-[#CDCBCA] mt-3 px-3 text-center"><span class="text-start">{{ $tr('Set') }}</span><span>{{ $tr('Reps') }}</span><span>{{ $tr('Kg') }}</span><span/></div>
           <div v-for="(r, i) in rows" :key="i" class="set-row grid grid-cols-[28px_1fr_1fr_28px] items-center gap-2 mt-2 rounded-xl px-3 py-2.5">
             <span class="font-bold">{{ i + 1 }}</span>
-            <input v-model.number="r.reps" type="number" min="0" inputmode="numeric" class="mx-auto w-14 text-center bg-[#2a2d36] rounded-lg py-1.5 font-bold" :aria-label="$tr('reps')">
-            <input v-model.number="r.kg" type="number" min="0" step="0.5" inputmode="decimal" class="mx-auto w-16 text-center bg-[#2a2d36] rounded-lg py-1.5 font-bold" :aria-label="$tr('kg')">
+            <NumField v-model="r.reps" :min="0" :max="1000" :label="$tr('Reps') + ' · ' + $tr('Set') + ' ' + (i + 1)" input-class="mx-auto w-14 text-center bg-[#2a2d36] rounded-lg py-1.5 font-bold" />
+            <NumField v-model="r.kg" :min="0" :max="1000" decimals :label="$tr('Kg') + ' · ' + $tr('Set') + ' ' + (i + 1)" input-class="mx-auto w-16 text-center bg-[#2a2d36] rounded-lg py-1.5 font-bold" />
             <button class="justify-self-end w-6 h-6 rounded-full text-sm leading-none" :class="r.done ? 'text-[#D41514]' : 'border border-[#D41514]'" :aria-label="$tr('Done set') + ' ' + (i + 1)" @click="toggle(r, i)">{{ r.done ? '✓' : '' }}</button>
           </div>
           <button v-if="!saved" class="text-sm underline mt-3" @click="showOptions=!showOptions">{{ $tr('Set options') }}</button>

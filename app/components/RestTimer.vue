@@ -2,13 +2,14 @@
 import { accountStorage } from '~/utils/accountStorage'
 
 const props = defineProps<{ setNo?: number }>()
-const active = ref(false); const left = ref(0); const total = ref(90); let t: any; let until=0
+const active = ref(false); const paused = ref(false); const left = ref(0); const total = ref(90); let t: any; let until=0
 const { $tr } = useNuxtApp() as any
 function tick() { left.value=Math.max(0,Math.ceil((until-Date.now())/1000)); if (left.value <= 0) { left.value = 0; stop() } }
 function defRest() { try { return JSON.parse(accountStorage.getItem('gainz_prefs') || '{}').rest || 90 } catch { return 90 } }
-function start(s = defRest()) { clearInterval(t); total.value = s; left.value = s; active.value = true; until=Date.now()+s*1000; t = setInterval(tick, 1000) }
-function stop() { clearInterval(t); active.value = false }
-function adj(d: number) { left.value = Math.max(1, left.value + d); total.value = Math.max(total.value, left.value); until=Date.now()+left.value*1000 }
+function start(s = defRest()) { clearInterval(t); total.value = s; left.value = s; active.value = true; paused.value = false; until=Date.now()+s*1000; t = setInterval(tick, 1000) }
+function stop() { clearInterval(t); active.value = false; paused.value = false }
+function pause() { if (paused.value) { until=Date.now()+left.value*1000; t = setInterval(tick, 1000); paused.value = false } else { clearInterval(t); paused.value = true } }
+function adj(d: number) { left.value = Math.max(1, left.value + d); total.value = Math.max(total.value, left.value); if (!paused.value) until=Date.now()+left.value*1000 }
 onBeforeUnmount(() => clearInterval(t)); defineExpose({ start, stop, active })
 const R = 67; const C = 2 * Math.PI * R
 const mmss = computed(() => String(Math.floor(left.value / 60)).padStart(2, '0') + ':' + String(left.value % 60).padStart(2, '0'))
@@ -26,7 +27,7 @@ const mmss = computed(() => String(Math.floor(left.value / 60)).padStart(2, '0')
       <button class="rounded-full border border-[#444] bg-[#111] px-4 py-1.5" @click="adj(15)">+ 15{{ $tr('s') }}</button>
       <button class="rounded-full border border-[#444] bg-[#111] px-4 py-1.5" @click="start(90)">90 {{ $tr('sec') }}</button>
     </div>
-    <button class="skip-rest btn-dark mt-4 border border-[#CDCBCA]/60" @click="stop">{{ $tr('Skip rest') }}</button>
+    <div class="flex gap-3 mt-4 max-md:w-full"><button class="pause-rest btn-dark border border-[#CDCBCA]/60 max-md:flex-1" @click="pause">{{ $tr(paused ? 'Resume' : 'Pause') }}</button><button class="skip-rest btn-dark !mt-0 border border-[#CDCBCA]/60 max-md:flex-1" @click="stop">{{ $tr('Skip rest') }}</button></div>
   </div>
 </template>
 
@@ -34,5 +35,5 @@ const mmss = computed(() => String(Math.floor(left.value / 60)).padStart(2, '0')
 .rest-panel{min-height:450px;padding-bottom:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;border-radius:20px}
 .timer-ring{width:240px;height:240px}.timer-time{font-size:48px;line-height:1.1}
 .skip-rest{align-self:center}
-@media(max-width:767px){.rest-panel{min-height:0;padding:16px}.timer-ring{width:130px;height:130px;margin-top:8px}.timer-time{font-size:30px}.rest-panel button.rounded-full{padding-top:3px;padding-bottom:3px}.skip-rest{width:100%;margin-top:12px;height:52px}.rest-panel>div:nth-last-child(2){margin-top:6px}}
+@media(max-width:767px){.rest-panel{min-height:0;padding:16px}.timer-ring{width:130px;height:130px;margin-top:8px}.timer-time{font-size:30px}.rest-panel button.rounded-full{padding-top:3px;padding-bottom:3px}.skip-rest,.pause-rest{height:52px}.rest-panel>div:nth-last-child(2){margin-top:6px}}
 </style>

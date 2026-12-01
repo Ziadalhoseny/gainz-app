@@ -4,7 +4,7 @@ import { accountStorage } from '~/utils/accountStorage'
 const planStore = usePlan(); onMounted(() => { planStore.restore(); try { const k = 'gainz:reminder-day'; const day = new Date().toLocaleDateString('en-CA'); const pr = JSON.parse(accountStorage.getItem('gainz_prefs') || '{}'); if (pr.reminders && 'Notification' in window && Notification.permission === 'granted' && localStorage.getItem(k) !== day) { localStorage.setItem(k, day); new Notification('GainZ', { body: 'Time to train today.' }) } } catch {} })
 const { t } = useI18n()
 const route = useRoute()
-const sec = computed(() => { const p = route.path; if (p === '/') return '/'; const m: [string, string][] = [['/muscles', '/muscles'], ['/exercise', '/muscles'], ['/favourites', '/muscles'], ['/plan', '/plan'], ['/workout', '/plan'], ['/history', '/progress'], ['/progress', '/progress'], ['/settings', '/settings'], ['/export', '/settings'], ['/about', '/settings'], ['/terms', '/settings'], ['/privacy', '/settings']]; return m.find(x => p.startsWith(x[0]))?.[1] ?? '' })
+const sec = computed(() => { const p = route.path; if (p === '/') return '/'; const m: [string, string][] = [['/muscles', '/muscles'], ['/exercise', '/muscles'], ['/favourites', '/muscles'], ['/plan', '/plan'], ['/workout', '/workout'], ['/history', '/progress'], ['/progress', '/progress'], ['/settings', '/settings'], ['/export', '/settings'], ['/about', '/settings'], ['/terms', '/settings'], ['/privacy', '/settings']]; return m.find(x => p.startsWith(x[0]))?.[1] ?? '' })
 const ON = '!text-[#e6e6e6] font-bold !border-[#D41514] bg-[#0d0d0d] shadow-[0_0_12px_rgba(212,21,20,.55),inset_0_0_8px_rgba(212,21,20,.25)]'
 const side = [
   { to: '/', k: 'home' }, { to: '/muscles', k: 'muscles' }, { to: '/plan', k: 'buildPlan' },
@@ -23,6 +23,7 @@ const bar = [
 </script>
 <template>
   <div class="min-h-screen md:flex">
+    <LoadingBar/>
     <aside class="hidden md:flex flex-col w-[230px] shrink-0 min-h-screen sticky top-0 h-screen px-5 pt-6 pb-8 bg-[#080808] border-e border-[#4c0c0c]">
       <div dir="ltr" class="mb-8"><BrandMark/></div>
       <NuxtLink v-for="s in side" :key="s.k" :to="s.to" class="h-[46px] mb-1 px-3.5 flex items-center rounded-[10px] text-[15px] text-[#cfcfcf] border border-transparent"
