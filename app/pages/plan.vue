@@ -17,7 +17,7 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
   <div class="plan-progress h-1 bg-[#333] rounded mt-3 md:mt-[23px]" :class="{ 'all-open': all }"><div class="h-1 bg-[#D41514] rounded w-3/4"/></div>
   <div class="plan-columns md:grid md:grid-cols-2 gap-4 mt-4 md:mt-[29px]" :class="{ 'all-open': all }">
     <div class="card p-4 bg-black max-h-[420px] max-md:max-h-none plan-scroll overflow-y-auto max-md:!border-0 max-md:!p-0" :class="all ? 'is-all' : 'max-md:h-[20.3rem]'">
-      <div class="flex justify-between mb-3 max-md:hidden"><b>{{ $tr('Training system') }}</b><span class="text-xs text-[#CDCBCA]">{{ $tr('9 options · scroll') }}</span></div>
+      <div class="flex justify-between mb-3 max-md:hidden items-center"><b class="text-[17px]">{{ $tr('Training system') }}</b><span class="text-[13px] text-[#CDCBCA]">{{ $tr('9 options · scroll') }}</span></div>
       <button v-for="p in PRESETS" :key="p.id" class="w-full text-start rounded-xl p-3 mb-2 border flex justify-between items-center" :class="plan.split === p.id ? 'border-[#D41514] bg-[#140505]' : 'border-[#262626] bg-black'" @click="plan.setSplit(p.id)">
         <span><b class="block">{{ $tr(p.name) }}</b><span class="text-xs text-[#CDCBCA]">{{ $tr(p.sub) }}</span></span>
         <span class="w-4 h-4 rounded-full border border-[#888] grid place-items-center"><span v-if="plan.split === p.id" class="w-2 h-2 rounded-full bg-[#D41514]"/></span>
@@ -47,7 +47,7 @@ const free = (i: number) => MUSCLES.map(m => m.key.charAt(0).toUpperCase() + m.k
 </template>
 
 <style scoped>
-@media(min-width:768px){.plan-columns{grid-template-columns:0.82fr 1fr}.plan-columns>div:last-child>.card{min-height:127px}.plan-columns>div:last-child>.card>b{font-size:17px}.plan-scroll{max-height:455px;padding:20px;scrollbar-width:thin;scrollbar-color:#D41514 #23262d}}
+@media(min-width:768px){.plan-columns{grid-template-columns:0.82fr 1fr}.plan-columns>div:last-child>.card{min-height:127px}.plan-columns>div:last-child>.card>b{font-size:17px}.plan-scroll{margin-top:-3px;max-height:516px;padding:20px 9px 20px 20px}.plan-scroll::-webkit-scrollbar{width:28px}.plan-scroll::-webkit-scrollbar-track{background:#1c1c1c;background-clip:padding-box;border-right:23px solid transparent;margin:20px 0}.plan-scroll::-webkit-scrollbar-thumb{background:#D41514;background-clip:padding-box;border-right:23px solid transparent;border-radius:0}.plan-scroll>button{background:#111;border-color:#262626;border-radius:14px;padding:0 20px;min-height:72px;margin-bottom:10px}.plan-scroll>button.border-\[\#D41514\]{background:#0b0b0b;border:2px solid #D41514;box-shadow:0 0 10px rgba(212,21,20,.35)}.plan-scroll>button b{font-size:16.5px}.plan-scroll>button .text-xs{font-size:14px;color:#8d8d8d;display:block;margin-top:-4px;line-height:1.2}.plan-scroll>div:first-child span{font-size:14px!important}}
 @media (max-width: 767px) {
 .plan-header{padding-top:52px;position:relative}.plan-progress{position:absolute;top:90px;inset-inline:16px;margin:0}.plan-header>div>div:first-child{position:absolute;top:0;font-size:12px}.muscle-chips{max-width:310px}.muscle-chips>button{padding:8px 18px;font-size:16px}
   .plan-scroll { overflow-y: auto; padding-inline-end: 10px !important; scrollbar-width: thin; scrollbar-color: #D41514 transparent;
