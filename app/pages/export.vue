@@ -10,9 +10,9 @@ onMounted(() => { ses.load(); favs.load() })
 const fmt = ref<'json' | 'csv'>('json'); const last = ref('');onMounted(()=>{last.value=accountStorage.getItem('gainz_export')||''})
 const prof = computed(() => { if (!import.meta.client) return {} as any; try { return JSON.parse(accountStorage.getItem('gainz_profile') || '{}') } catch { return {} } })
 const rows = computed(() => [
-  { k: 'Workout history', v: ses.history.length + ' ' + $tr('workouts') },
-  { k: 'Plans', v: (plan.active ? 1 : 0) + plan.archives.length + ' ' + $tr('plans') },
-  { k: 'Favourites', v: favs.list.length + ' ' + $tr('exercises') },
+  { k: 'Workout history', v: ses.history.length + ' ' + $tr(ses.history.length === 1 ? 'workout' : 'workouts') },
+  { k: 'Plans', v: (plan.active ? 1 : 0) + plan.archives.length + ' ' + $tr((plan.active ? 1 : 0) + plan.archives.length === 1 ? 'plan' : 'plans') },
+  { k: 'Favourites', v: favs.list.length + ' ' + $tr(favs.list.length === 1 ? 'exercise' : 'exercises') },
   { k: 'Profile', v: $tr('Name, goal, body stats') }
 ])
 function build() {

@@ -7,9 +7,9 @@ const lab = (m?: string) => m ? m.charAt(0).toUpperCase() + m.slice(1) : ''
   <div class="md:flex md:items-end md:justify-between">
     <div>
       <NuxtLink to="/muscles" class="text-sm text-[#CDCBCA]">{{ $tr('Muscles') }} ›</NuxtLink>
-      <h1 class="text-3xl md:text-4xl font-extrabold">{{ $tr('Favourites') }}</h1><p v-if="favs.list.length" class="md:hidden text-sm text-[#CDCBCA]/80">{{ favs.list.length }} {{ $tr('exercises') }}</p>
+      <h1 class="text-3xl md:text-4xl font-extrabold">{{ $tr('Favourites') }}</h1><p v-if="favs.list.length" class="md:hidden text-sm text-[#CDCBCA]/80">{{ favs.list.length }} {{ $tr(favs.list.length === 1 ? 'exercise' : 'exercises') }}</p>
     </div>
-    <p v-if="favs.list.length" class="max-md:hidden text-sm text-[#CDCBCA]/80 mt-1">{{ favs.list.length }} {{ $tr('exercises') }}</p>
+    <p v-if="favs.list.length" class="max-md:hidden text-sm text-[#CDCBCA]/80 mt-1">{{ favs.list.length }} {{ $tr(favs.list.length === 1 ? 'exercise' : 'exercises') }}</p>
   </div>
   <p v-if="!favs.list.length" class="mt-8 text-[#CDCBCA]">{{ $tr('No favourites yet. Tap the heart on any exercise and it shows up here.') }}</p>
   <div class="mt-4 space-y-3 md:space-y-0 md:grid md:grid-cols-4 gap-3">
