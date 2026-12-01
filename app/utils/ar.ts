@@ -315,6 +315,8 @@ export const AR: Record<string,string> = {
   "Preferences": "التفضيلات",
   "Default rest timer": "مؤقت الراحة الافتراضي",
   "sec": "ثانية",
+  "s": "ث",
+  "Next set starts after the rest.": "المجموعة التالية تبدأ بعد الراحة.",
   "Dark theme": "الثيم الداكن",
   "Always on": "شغال دايماً",
   "Workout reminders": "تذكير بالتمرين",

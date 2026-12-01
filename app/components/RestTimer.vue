@@ -10,20 +10,20 @@ function start(s = defRest()) { clearInterval(t); total.value = s; left.value = 
 function stop() { clearInterval(t); active.value = false }
 function adj(d: number) { left.value = Math.max(1, left.value + d); total.value = Math.max(total.value, left.value); until=Date.now()+left.value*1000 }
 onBeforeUnmount(() => clearInterval(t)); defineExpose({ start, stop, active })
-const R = 62; const C = 2 * Math.PI * R
+const R = 67; const C = 2 * Math.PI * R
 const mmss = computed(() => String(Math.floor(left.value / 60)).padStart(2, '0') + ':' + String(left.value % 60).padStart(2, '0'))
 </script>
 <template>
   <div v-if="active" dir="ltr" class="rest-panel card bg-[#111] p-5 text-center">
     <div class="font-bold text-lg">{{ $tr('Rest timer') }}</div>
-    <div class="text-sm text-[#CDCBCA]">{{ $tr('Set') }} {{ props.setNo ?? '' }} {{ $tr('done') }}</div>
+    <div class="text-sm text-[#CDCBCA]">{{ $tr('Set') }} {{ props.setNo ?? '' }} {{ $tr('done') }}<span class="max-md:hidden">. {{ $tr('Next set starts after the rest.') }}</span></div>
     <div class="timer-ring relative mx-auto mt-4">
-      <svg viewBox="0 0 150 150" class="absolute inset-0 -rotate-90"><circle cx="75" cy="75" :r="R" fill="none" stroke="#2a2a2a" stroke-width="8"/><circle cx="75" cy="75" :r="R" fill="none" stroke="#D41514" stroke-width="8" stroke-linecap="butt" :stroke-dasharray="C" :stroke-dashoffset="C * (1 - left / total)" style="transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 3px #D41514)"/></svg>
+      <svg viewBox="0 0 150 150" class="absolute inset-0 -rotate-90"><circle cx="75" cy="75" :r="R" fill="none" stroke="#2a2a2a" stroke-width="5"/><circle cx="75" cy="75" :r="R" fill="none" stroke="#D41514" stroke-width="5" stroke-linecap="butt" :stroke-dasharray="C" :stroke-dashoffset="C * (1 - left / total)" style="transition:stroke-dashoffset 1s linear;filter:drop-shadow(0 0 3px #D41514)"/></svg>
       <div class="absolute inset-0 flex flex-col items-center justify-center"><div class="timer-time font-extrabold">{{ mmss }}</div><div class="text-xs text-[#CDCBCA]">{{ $tr('remaining') }}</div></div>
     </div>
     <div class="flex justify-center gap-2 mt-4 text-sm">
-      <button class="rounded-full border border-[#444] bg-[#111] px-4 py-1.5" @click="adj(-15)">- 15 {{ $tr('sec') }}</button>
-      <button class="rounded-full border border-[#444] bg-[#111] px-4 py-1.5" @click="adj(15)">+ 15 {{ $tr('sec') }}</button>
+      <button class="rounded-full border border-[#444] bg-[#111] px-4 py-1.5" @click="adj(-15)">- 15{{ $tr('s') }}</button>
+      <button class="rounded-full border border-[#444] bg-[#111] px-4 py-1.5" @click="adj(15)">+ 15{{ $tr('s') }}</button>
       <button class="rounded-full border border-[#444] bg-[#111] px-4 py-1.5" @click="start(90)">90 {{ $tr('sec') }}</button>
     </div>
     <button class="skip-rest btn-dark mt-4 border border-[#CDCBCA]/60" @click="stop">{{ $tr('Skip rest') }}</button>
@@ -31,7 +31,7 @@ const mmss = computed(() => String(Math.floor(left.value / 60)).padStart(2, '0')
 </template>
 
 <style scoped>
-.rest-panel{min-height:464px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;border-radius:20px}
+.rest-panel{min-height:464px;padding-bottom:40px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;border-radius:20px}
 .timer-ring{width:240px;height:240px}.timer-time{font-size:48px;line-height:1.1}
 .skip-rest{align-self:center}
 @media(max-width:767px){.rest-panel{min-height:350px;padding:16px}.timer-ring{width:170px;height:170px;margin-top:8px}.timer-time{font-size:38px}.skip-rest{width:100%;margin-top:12px}.rest-panel>div:nth-last-child(2){margin-top:6px}}
