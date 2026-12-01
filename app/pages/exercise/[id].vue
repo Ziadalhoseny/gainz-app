@@ -20,7 +20,7 @@ function addToPlan() {
   <div v-else-if="ex">
     <div class="flex items-start justify-between gap-3">
       <div>
-        <NuxtLink to="/muscles" class="btn-dark inline-block text-sm !py-2 !px-4 border-[#CDCBCA]/60"><span class="max-md:hidden">{{ $tr('Muscles') }} › </span><span class="md:hidden">‹ </span>{{ $tr(cap(prim)) }} · {{ $tr(cap(ex.equipments?.[0])) }}</NuxtLink>
+        <NuxtLink to="/muscles" class="back-link capitalize">‹ {{ $tr(cap(prim)) }} · {{ $tr(cap(ex.equipments?.[0])) }}</NuxtLink>
         <h1 class="text-3xl md:text-4xl font-extrabold capitalize leading-tight">{{ ex.name }}</h1>
       </div>
       <div class="flex items-center gap-3"><FavHeart class="md:hidden" :fav="{ id, name: ex.name, gifUrl: ex.gifUrl, muscle: prim, equipment: cap(ex.equipments?.[0]) }"/>

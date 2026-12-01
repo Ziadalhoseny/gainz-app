@@ -17,6 +17,9 @@ nav a:active{filter:brightness(.7)}
 @media(hover:hover){.row:hover b,.pill:hover b{color:var(--red)}}
 .row:active,.pill:active{filter:brightness(.85)}
 .tog{transition:background-color .15s ease}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--grey);font-size:15px;font-weight:600;transition:color .15s ease,filter .15s ease}
+@media(hover:hover){.back-link:hover{color:var(--red)}}
+.back-link:active{filter:brightness(.7)}
 .page-enter-active,.page-leave-active{transition:opacity .32s ease,transform .32s ease}
 .page-enter-from{opacity:0;transform:translateY(6px)}
 .page-leave-to{opacity:0}
