@@ -9,6 +9,6 @@ export default defineNuxtPlugin<{fb: {app:ReturnType<typeof initializeApp>;auth:
     storageBucket: c.firebaseStorageBucket, messagingSenderId: c.firebaseMessagingSenderId, appId: c.firebaseAppId
   })
   const auth = getAuth(app); const db = getFirestore(app)
-  if (c.useEmulators) { connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true }); connectFirestoreEmulator(db, '127.0.0.1', 8080) }
+  if (c.useEmulators) { connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true }); connectFirestoreEmulator(db, '127.0.0.1', Number(c.useEmulators) > 1 ? Number(c.useEmulators) : 8080) }
   return { provide: { fb: { app, auth, db } } }
 })
