@@ -84,7 +84,7 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
       </div>
     </div>
     <div>
-      <NuxtLink to="/favourites" class="btn-dark inline-block text-sm !py-2 !px-4 border-[#CDCBCA]/60 mb-3">{{ $tr('Favourites ›') }}</NuxtLink>
+      <NuxtLink to="/favourites" class="btn-dark inline-block text-sm !py-2 !px-4 border-[#CDCBCA]/60 mb-3 max-md:mt-2">{{ $tr('Favourites ›') }}</NuxtLink>
       <div class="flex flex-wrap gap-2 mt-4 md:mt-0">
         <button v-for="m in MUSCLES" :key="m.key" class="rounded-full px-4 py-1.5 text-sm border border-[#333]"
           :class="[['front delts','side delts','rear delts','forearms'].includes(m.key) ? 'max-md:hidden' : '', sel === m.key ? 'bg-[#D41514] border-[#D41514] font-bold' : 'bg-[#111]']" @click="sel = m.key">{{ label(m.key) }}</button>
