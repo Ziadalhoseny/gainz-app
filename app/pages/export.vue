@@ -29,7 +29,7 @@ function exportFile() {
 }
 </script>
 <template>
-  <NuxtLink to="/settings" class="text-sm text-[#CDCBCA]">{{ $tr('‹ Settings') }}</NuxtLink>
+  <NuxtLink to="/settings" class="btn-dark inline-block text-sm !py-2 !px-4 border-[#CDCBCA]/60">{{ $tr('‹ Settings') }}</NuxtLink>
   <h1 class="text-3xl md:text-4xl font-extrabold">{{ $tr('Export your data') }}</h1>
   <div class="md:grid md:grid-cols-2 gap-4 mt-4 md:items-start">
     <div class="card bg-[#111] p-4">

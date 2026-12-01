@@ -6,7 +6,7 @@ const lab = (m?: string) => m ? m.charAt(0).toUpperCase() + m.slice(1) : ''
 <template>
   <div class="page-head md:flex md:items-end md:justify-between max-md:-mt-4">
     <div>
-      <NuxtLink to="/muscles" class="text-sm text-[#CDCBCA]">{{ $tr('Muscles') }} ›</NuxtLink>
+      <NuxtLink to="/muscles" class="btn-dark inline-block text-sm !py-2 !px-4 border-[#CDCBCA]/60">{{ $tr('Muscles') }} ›</NuxtLink>
       <h1 class="text-3xl md:text-4xl font-extrabold mt-2 md:mt-0">{{ $tr('Favourites') }}</h1><p v-if="favs.list.length" class="md:hidden text-sm text-[#CDCBCA]/80 mt-2">{{ favs.list.length }} {{ $tr(favs.list.length === 1 ? 'exercise' : 'exercises') }}</p>
     </div>
     <p v-if="favs.list.length" class="max-md:hidden text-sm text-[#CDCBCA]/80 mt-1">{{ favs.list.length }} {{ $tr(favs.list.length === 1 ? 'exercise' : 'exercises') }}</p>

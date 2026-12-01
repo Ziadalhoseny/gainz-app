@@ -18,7 +18,7 @@ function save() { summary.value = ses.finish(id, ex.value.name, ex.value.targetM
   <p v-if="error" class="mt-4 text-[#D41514]">{{ $tr('Couldn\'t load this exercise.') }}</p>
   <div v-else-if="ex" class="workout-screen" :class="{ resting: rt?.active }">
     <div class="flex items-start justify-between gap-3">
-      <div><NuxtLink :to="`/exercise/${id}`" class="text-sm text-[#CDCBCA]/80 capitalize">{{ $tr(ex.targetMuscles?.[0] ?? '') }} · {{ $tr(ex.equipments?.[0] ?? '') }}</NuxtLink>
+      <div><NuxtLink :to="`/exercise/${id}`" class="btn-dark inline-block text-sm !py-2 !px-4 border-[#CDCBCA]/60 capitalize">{{ $tr(ex.targetMuscles?.[0] ?? '') }} · {{ $tr(ex.equipments?.[0] ?? '') }}</NuxtLink>
         <h1 class="text-3xl md:text-4xl font-extrabold capitalize leading-tight">{{ ex.name }}</h1></div>
       <div class="flex items-center gap-3"><FavHeart :fav="{ id, name: ex.name, gifUrl: ex.gifUrl, muscle: ex.targetMuscles?.[0] }"/>
         <button v-if="!saved" class="hidden md:block btn-dark border border-[#CDCBCA]/50" @click="save">{{ $tr('Finish exercise') }}</button></div>

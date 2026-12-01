@@ -1,5 +1,5 @@
 <template>
-  <NuxtLink to="/about" class="text-sm text-[#CDCBCA]/80">{{ $tr('Settings') }} › {{ $tr('About') }} ›</NuxtLink>
+  <NuxtLink to="/about" class="btn-dark inline-block text-sm !py-2 !px-4 border-[#CDCBCA]/60">{{ $tr('Settings') }} › {{ $tr('About') }} ›</NuxtLink>
   <div class="page-head"><h1 class="text-3xl md:text-4xl font-extrabold">{{ $tr('Privacy policy') }}</h1>
   <p class="text-sm text-[#CDCBCA]/80">{{ $tr('Last updated') }}: {{ $tr('Nov 30, 2026') }}</p></div>
   <div class="card bg-[#121212] p-5 md:p-6 mt-4 space-y-4 md:space-y-6">

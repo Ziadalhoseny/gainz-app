@@ -39,8 +39,8 @@ const bar = [
             <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" v-html="ico[b.k]"/>
             <span>{{ t('nav.' + b.k) }}</span>
           </NuxtLink>
-          <NuxtLink v-else to="/" :aria-label="t('nav.home')" class="relative -mt-[16px] justify-self-center w-[61px] h-[61px] rounded-full grid place-items-center border" :class="sec === '/' ? 'border-[#ff5a58]/60 shadow-[0_0_26px_rgba(212,21,20,.65),0_8px_14px_rgba(0,0,0,.5)]' : 'border-[#2c2c2c] shadow-[0_8px_14px_rgba(0,0,0,.5)]'" :style="sec === '/' ? 'background:radial-gradient(circle at 50% 30%,#ef3030,#c01212 70%,#a30d0d)' : 'background:linear-gradient(180deg,#1b1b1b,#0b0b0b)'">
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" :stroke="sec === '/' ? '#fff' : '#8d8d8d'" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.5 10v10.2h13V10"/><path d="M10 20.2v-5h4v5"/></svg>
+          <NuxtLink v-else to="/" :aria-label="t('nav.home')" class="relative -mt-[16px] justify-self-center w-[61px] h-[61px] rounded-full grid place-items-center border" :class="sec === '/' ? 'border-[#ff5a58]/60 shadow-[0_0_26px_rgba(212,21,20,.65),0_8px_14px_rgba(0,0,0,.5)]' : 'border-[#ff5a58]/40 shadow-[0_8px_14px_rgba(0,0,0,.5)]'" :style="sec === '/' ? 'background:radial-gradient(circle at 50% 30%,#ef3030,#c01212 70%,#a30d0d)' : 'background:radial-gradient(circle at 50% 30%,#c01212,#a30d0d 70%,#7a0b0b)'">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M3.5 11 12 3.8l8.5 7.2"/><path d="M5.5 10v10.2h13V10"/><path d="M10 20.2v-5h4v5"/></svg>
           </NuxtLink>
         </template>
       </div>
