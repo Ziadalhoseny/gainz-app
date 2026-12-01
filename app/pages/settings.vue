@@ -32,7 +32,7 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
     <div><h1 class="text-3xl md:text-4xl font-extrabold">{{ $t('settings.title') }}</h1><p class="max-md:!hidden md:block text-sm text-[#CDCBCA]/80 mt-1">{{ $tr('Manage your account and preferences') }}</p></div>
     <button class="max-md:!hidden md:block btn-dark border border-[#CDCBCA]/60 !px-6" @click="save">{{ saved ? $tr('Saved') : $tr('Save changes') }}</button>
   </div>
-  <p v-if="profileError" class="text-[#ff6b6a] mt-3">{{ $tr(profileError) }}</p><div class="md:grid md:grid-cols-2 md:gap-4 mt-4 md:items-start">
+  <p v-if="profileError" class="text-[#ff6b6a] mt-3">{{ $tr(profileError) }}</p><div class="md:grid md:grid-cols-2 md:gap-4 max-md:-mt-[2.6px] md:mt-4 md:items-start">
     <div class="settings-profile md:card md:bg-[#111] md:p-4">
       <div class="card bg-[#111] p-4 md:border-0 md:bg-transparent md:p-0">
         <div class="flex items-center gap-4"><button type="button" class="w-[60px] h-[60px] md:w-[54px] md:h-[54px] rounded-full bg-[#D41514] overflow-hidden shrink-0" :aria-label="$tr('Upload photo')" @click="photoInput?.click()"><img v-if="prof.photo" :src="prof.photo" alt="" class="w-full h-full object-cover"></button><input ref="photoInput" type="file" accept="image/jpeg,image/png" class="hidden" @change="photo"><div><div class="font-bold text-lg">{{ prof.name || a.user?.name || $tr('Name') }}</div><div class="text-sm text-[#CDCBCA]/80">{{ email }}</div></div></div>
@@ -55,9 +55,9 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
       </div>
     </div>
     <div class="grid grid-cols-3 gap-3 mt-3 md:!hidden">
-      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-2 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}</div><label><input v-model.number="prof.height" :aria-label="$tr('Height')" type="number" min="100" max="250" class="w-14 bg-transparent text-center font-bold"> {{ $tr('cm') }}</label></div>
-      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-2 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}</div><label><input v-model.number="prof.weight" :aria-label="$tr('Weight')" type="number" min="30" max="300" class="w-14 bg-transparent text-center font-bold"> {{ $tr('kg') }}</label></div>
-      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-2 text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Age') }}</div><input v-model.number="prof.age" :aria-label="$tr('Age')" type="number" min="13" max="120" class="w-14 bg-transparent text-center font-bold"></div>
+      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-[3px] text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Height') }}</div><label><input v-model.number="prof.height" :aria-label="$tr('Height')" type="number" min="100" max="250" class="w-14 bg-transparent text-center font-bold"> {{ $tr('cm') }}</label></div>
+      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-[3px] text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Weight') }}</div><label><input v-model.number="prof.weight" :aria-label="$tr('Weight')" type="number" min="30" max="300" class="w-14 bg-transparent text-center font-bold"> {{ $tr('kg') }}</label></div>
+      <div class="rounded-2xl bg-[#111] border border-[#2a2a2a] py-[3px] text-center"><div class="text-sm text-[#CDCBCA]/80">{{ $tr('Age') }}</div><input v-model.number="prof.age" :aria-label="$tr('Age')" type="number" min="13" max="120" class="w-14 bg-transparent text-center font-bold"></div>
     </div>
     <div class="settings-prefs md:card md:bg-[#111] md:p-4 mt-4 md:mt-0">
       <h2 class="font-bold text-lg mb-2">{{ $tr('Preferences') }}</h2>
@@ -94,5 +94,5 @@ function closeDel() { delOpen.value = false; confirm.value = '' }
 .tog{width:52px;height:28px;border-radius:999px;background:#333;position:relative;display:inline-block;flex:none}
 .tog i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.15s}
 .tog.on{background:#D41514}.tog.on i{left:27px}
-@media(max-width:767px){.delete-dialog{padding:24px}.delete-dialog>div:first-child{width:44px;height:44px}.delete-dialog h2{font-size:24px}.delete-dialog>p{line-height:1.6}.delete-dialog input{padding-block:16px}.delete-dialog .btn-red,.delete-dialog .btn-dark{padding-block:16px}}
+@media(max-width:767px){.row{padding:5.5px 0}.pill{height:32.4px;padding:0 16px;margin-top:5px}.settings-profile .card{padding-block:12px}.settings-profile .card .w-\[60px\]{width:52px;height:52px}.settings-profile+*{}.delete-dialog{padding:24px}.delete-dialog>div:first-child{width:44px;height:44px}.delete-dialog h2{font-size:24px}.delete-dialog>p{line-height:1.6}.delete-dialog input{padding-block:16px}.delete-dialog .btn-red,.delete-dialog .btn-dark{padding-block:16px}}
 </style>
