@@ -11,10 +11,13 @@ export default defineNuxtPlugin<{fb: {app:ReturnType<typeof initializeApp>;auth:
   const auth = getAuth(app)
   let db: ReturnType<typeof getFirestore>
   if (c.useEmulators) {
-    connectAuthEmulator(auth, (c.authEmulatorUrl as string) || 'http://127.0.0.1:9099', { disableWarnings: true })
-    const fsHost = (c.firestoreEmulatorHost as string) || '127.0.0.1'
-    const fsPort = Number(c.firestoreEmulatorPort) || (Number(c.useEmulators) > 1 ? Number(c.useEmulators) : 8080)
-    if (c.firestoreEmulatorSsl) {
+    // 'same-origin': a front proxy serves auth/firestore emulators on the page's own origin,
+    // so the build never depends on separate tunnel URLs that change when the sandbox restarts.
+    const same = c.authEmulatorUrl === 'same-origin'
+    connectAuthEmulator(auth, same ? location.origin : ((c.authEmulatorUrl as string) || 'http://127.0.0.1:9099'), { disableWarnings: true })
+    const fsHost = same ? location.hostname : ((c.firestoreEmulatorHost as string) || '127.0.0.1')
+    const fsPort = same ? (Number(location.port) || (location.protocol === 'https:' ? 443 : 80)) : (Number(c.firestoreEmulatorPort) || (Number(c.useEmulators) > 1 ? Number(c.useEmulators) : 8080))
+    if (same ? location.protocol === 'https:' : c.firestoreEmulatorSsl) {
       // Remote emulator behind an https tunnel: connectFirestoreEmulator forces ssl=false,
       // so configure the instance directly with ssl + long polling.
       db = initializeFirestore(app, { host: `${fsHost}:${fsPort}`, ssl: true, experimentalForceLongPolling: true })
