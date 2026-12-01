@@ -44,7 +44,7 @@ export function useSync() {
       if (r.path !== ref_()?.path) return false // account changed during request
       const d = s.data()
       if(d.profile && typeof d.profile==='object' && !accountStorage.getItem('gainz_profile'))accountStorage.setItem('gainz_profile',JSON.stringify(cleanProfile(d.profile)))
-      if(d.prefs && typeof d.prefs==='object' && !accountStorage.getItem('gainz_prefs'))accountStorage.setItem('gainz_prefs',JSON.stringify(cleanPrefs(d.prefs)))
+      if(d.prefs && typeof d.prefs==='object' && !accountStorage.getItem('gainz_prefs')){const cp=cleanPrefs(d.prefs);accountStorage.setItem('gainz_prefs',JSON.stringify(cp));try{const i18n=useNuxtApp().$i18n as any;if(i18n.locale.value!==cp.language)i18n.setLocale(cp.language)}catch{}}
       if(Array.isArray(d.weights))accountStorage.setItem('gainz_weight_history',JSON.stringify(cleanWeights(d.weights)))
       const cp = cleanPlan(d.plan); if (cp) { usePlan().$patch(state=>Object.assign(state,cp)); usePlan().save() }
       const ses = useSession()
