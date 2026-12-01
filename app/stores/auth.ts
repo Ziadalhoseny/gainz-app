@@ -10,9 +10,9 @@ export const useAuth = defineStore('auth', {
       const f = this.fb()
       if (!f) { this.ready = true; return }
       onAuthStateChanged(f.auth, (u: User | null) => { switchAccountCache(u?.uid || null); this.user = u ? { uid: u.uid, email: u.email, name: u.displayName } : null; this.ready = true;
-        if (import.meta.client) { const pub = ['/sign-in','/terms','/privacy','/licenses']; if (!u && !pub.includes(window.location.pathname)) navigateTo('/sign-in') } if (u && import.meta.client && window.location.pathname==='/onboarding') {try{const p=JSON.parse(localStorage.getItem('gainz:'+u.uid+':gainz_profile')||'{}');if(p.onboarded)navigateTo('/')}catch{}} })
+        if (import.meta.client) { const pub = ['/sign-in','/terms','/privacy']; if (!u && !pub.includes(window.location.pathname)) navigateTo('/sign-in') } if (u && import.meta.client && window.location.pathname==='/onboarding') {try{const p=JSON.parse(localStorage.getItem('gainz:'+u.uid+':gainz_profile')||'{}');if(p.onboarded)navigateTo('/')}catch{}} })
       // Back-arrow / bfcache restore: a restored cached page must not show inner pages signed out.
-      if (import.meta.client) window.addEventListener('pageshow', () => { const pub = ['/sign-in','/terms','/privacy','/licenses']; if (!this.user && !pub.includes(window.location.pathname)) navigateTo('/sign-in') })
+      if (import.meta.client) window.addEventListener('pageshow', () => { const pub = ['/sign-in','/terms','/privacy']; if (!this.user && !pub.includes(window.location.pathname)) navigateTo('/sign-in') })
     },
     async run(fn: () => Promise<unknown>) { this.error = ''; try { await fn(); return true } catch (e: any) { this.error = e?.code || 'error'; return false } },
     signIn(email: string, pw: string) { return this.run(() => signInWithEmailAndPassword(this.fb().auth, email, pw)) },

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const NL = resolveComponent('NuxtLink')
-const items = [{ t: 'Terms of use', to: '/terms' }, { t: 'Privacy policy', to: '/privacy' }, { t: 'Open source licenses', to: '/licenses' }]
+const items = [{ t: 'Terms of use', to: '/terms' }, { t: 'Privacy policy', to: '/privacy' }]
 </script>
 <template>
   <div class="page-head"><h1 class="text-3xl md:text-4xl font-extrabold">{{ $tr('About') }}</h1>
