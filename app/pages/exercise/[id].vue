@@ -33,7 +33,8 @@ function addToPlan() {
     </div>
     <div class="mt-4 md:grid md:grid-cols-[1.15fr_1fr] gap-4 items-start">
       <div>
-        <div class="exercise-gif rounded-2xl bg-white overflow-hidden flex items-center justify-center"><img :src="ex.gifUrl" :alt="ex.name" class="w-full max-h-[340px] object-contain"></div>
+        <div class="exercise-gif rounded-2xl bg-white overflow-hidden flex items-center justify-center"><GifImg :src="ex.gifUrl" :alt="ex.name" class="w-full max-h-[340px] object-contain"/></div>
+        <a href="https://oss.exercisedb.dev" target="_blank" rel="noopener" class="block mt-2 text-xs text-[#CDCBCA]/70">{{ $tr('GIFs by ExerciseDB / AscendAPI') }}</a>
         <div class="muscle-info card bg-[#121212] p-4 md:p-5 mt-4">
           <b>{{ $tr('Muscles worked') }}</b>
           <div class="text-xs text-[#CDCBCA]/80 mt-3 md:mt-4">{{ $tr('Primary') }}</div>

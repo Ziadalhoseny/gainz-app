@@ -47,7 +47,7 @@ export const AR: Record<string,string> = {
   "Why we store it": "ليه بنخزّنه",
   "To show your plans and progress and to keep them when you change device.": "عشان نعرض خططك وتطورك ونحافظ عليهم لما تغيّر الجهاز.",
   "Sharing": "المشاركة",
-  "We do not sell your data. We do not show ads. Exercise GIFs load from an external provider, which does not receive your personal data.": "منبيعش بياناتك ومبنعرضش إعلانات. الصور المتحركة بتتحمّل من مصدر خارجي واللي مبتستلمش بياناتك الشخصية.",
+  "We do not sell your data. We do not show ads. Exercise GIFs load directly from an external provider (ExerciseDB / AscendAPI), which can see your IP address and browser details like any website, but not your account data.": "منبيعش بياناتك ومبنعرضش إعلانات. الصور المتحركة بتتحمّل مباشرة من مصدر خارجي (ExerciseDB / AscendAPI) واللي بيشوف عنوان الـIP وبيانات المتصفح زي أي موقع، لكن مش بيانات حسابك.",
   "Your control": "تحكمك",
   "You can export your data or delete your account from Settings. Deleting removes your data.": "تقدر تصدّر بياناتك أو تمسح حسابك من الإعدادات. المسح بيشيل بياناتك.",
   "Contact": "التواصل",
@@ -456,6 +456,8 @@ export const AR: Record<string,string> = {
   "Save a draft before leaving?": "تحفظ مسودة قبل ما تخرج؟",
   "Stay": "خليك هنا",
   "Use at least 8 characters.": "استخدم ٨ حروف على الأقل.",
+  "Exercise data and GIFs are provided by ExerciseDB, an open-source project by AscendAPI.": "بيانات التمارين والصور المتحركة من ExerciseDB، مشروع مفتوح المصدر من AscendAPI.",
+  "GIFs by ExerciseDB / AscendAPI": "الصور المتحركة من ExerciseDB / AscendAPI",
   "Exercise media": "صور التمرين",
   "GIFs can't load offline. Reconnect to load exercise media.": "الصور المتحركة مش بتتحمّل من غير نت. اتصل بالإنترنت عشان تحمّلها."
 }

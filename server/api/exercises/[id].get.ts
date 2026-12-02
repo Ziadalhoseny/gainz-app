@@ -5,5 +5,5 @@ export default defineEventHandler((event) => {
   const e = (library as any[]).find(x => x.exerciseId === id)
   if (!e) throw createError({ statusCode: 404, statusMessage: 'Exercise not found' })
   setHeader(event, 'Cache-Control', 'public, max-age=86400')
-  return { success: true, data: { ...e, gifUrl: `/api/gif/${e.exerciseId}` } }
+  return { success: true, data: { ...e, gifUrl: `https://static.exercisedb.dev/media/${e.exerciseId}.gif` } }
 })

@@ -13,6 +13,7 @@ const items = [{ t: 'Terms of use', to: '/terms' }, { t: 'Privacy policy', to: '
     </div>
     <div class="md:card md:bg-[#121212] md:p-7 space-y-3">
       <b class="max-md:hidden">{{ $tr('Credits') }}</b>
+      <div class="card md:!bg-[#23262d] md:!border-0 bg-[#121212] p-4"><b>{{ $tr('Exercise data and GIFs') }}</b><p class="text-sm text-[#CDCBCA]/80 mt-1">{{ $tr('Exercise data and GIFs are provided by ExerciseDB, an open-source project by AscendAPI.') }}</p><a href="https://oss.exercisedb.dev" target="_blank" rel="noopener" class="inline-block mt-2 text-sm font-bold text-[#D41514]">ExerciseDB / AscendAPI ›</a></div>
       <div class="card md:!bg-[#23262d] md:!border-0 bg-[#121212] p-4"><b>{{ $tr('Non-commercial project') }}</b><p class="text-sm text-[#CDCBCA]/80 mt-1">{{ $tr('GainZ is a non-commercial project. It is free to use and has no ads or paid plans.') }}</p></div>
     </div>
   </div>

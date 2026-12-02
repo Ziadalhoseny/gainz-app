@@ -11,7 +11,7 @@ export default defineEventHandler((event) => {
   if (muscle) list = list.filter(e => (e.targetMuscles || []).some((m: string) => m.toLowerCase() === muscle))
   if (words.length) list = list.filter(e => words.every(w => String(e.name).toLowerCase().includes(w)))
   const start = Math.max(parseInt(String(q.cursor || '0'), 10) || 0, 0)
-  const data = list.slice(start, start + limit).map(e => ({ ...e, gifUrl: `/api/gif/${e.exerciseId}` }))
+  const data = list.slice(start, start + limit).map(e => ({ ...e, gifUrl: `https://static.exercisedb.dev/media/${e.exerciseId}.gif` }))
   const next = start + limit
   setHeader(event, 'Cache-Control', 'public, max-age=3600')
   return { success: true, meta: { total: list.length, hasNextPage: next < list.length, hasPreviousPage: start > 0, nextCursor: next < list.length ? String(next) : undefined }, data }

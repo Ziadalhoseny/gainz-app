@@ -61,7 +61,7 @@ const label = (k: string) => $tr(k.charAt(0).toUpperCase() + k.slice(1))
     <p v-if="!store.loading && !sres.length" class="text-center text-[#CDCBCA] mt-8">{{ $tr('No exercises found') }}</p>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
       <NuxtLink v-for="e in sres" :key="e.exerciseId" :to="`/exercise/${e.exerciseId}`" class="card bg-black p-3 flex md:block items-center gap-3">
-        <div class="w-16 h-12 md:w-full md:h-auto md:aspect-[3/1] shrink-0 rounded-lg bg-white overflow-hidden relative"><img :src="e.gifUrl" loading="lazy" :alt="e.name" class="w-full h-full object-contain"></div>
+        <div class="w-16 h-12 md:w-full md:h-auto md:aspect-[3/1] shrink-0 rounded-lg bg-white overflow-hidden relative"><GifImg :src="e.gifUrl" :alt="e.name" lazy class="w-full h-full object-contain"/></div>
         <div class="flex-1 md:mt-2 flex items-center md:items-end justify-between gap-2"><div><div class="font-bold capitalize">{{ e.name }}</div><div class="text-xs text-[#CDCBCA] capitalize">{{ $tr(e.equipments?.[0] ?? e.equipment ?? '') }}</div></div><FavHeart :fav="{ id: e.exerciseId, name: e.name, gifUrl: e.gifUrl, muscle: e.targetMuscles?.[0] }"/></div>
       </NuxtLink>
     </div>

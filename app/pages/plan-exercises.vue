@@ -50,7 +50,7 @@ function save() { plan.save(true); saved.value = true; setTimeout(() => navigate
         <div v-if="openEq[m]===g.name" class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-2 mb-1">
           <button v-for="e in g.items" :key="e.exerciseId" type="button" class="pick-card card p-2 text-start border" :class="isPicked(m,e.exerciseId) ? 'pick-card-sel' : 'border-transparent'" @click="plan.toggleEx(day, m, e.exerciseId)">
             <span v-if="isPicked(m,e.exerciseId)" class="card-check" aria-hidden="true">✓</span>
-            <img :src="e.gifUrl" :alt="e.name" loading="lazy" class="rounded w-full aspect-square object-cover bg-white"><div class="text-sm mt-1 capitalize">{{ e.name }}</div>
+            <GifImg :src="e.gifUrl" :alt="e.name" lazy class="rounded w-full aspect-square object-cover bg-white"/><div class="text-sm mt-1 capitalize">{{ e.name }}</div>
           </button>
         </div>
       </div>

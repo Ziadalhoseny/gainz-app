@@ -26,6 +26,6 @@ export async function exdbDetail(id: string): Promise<any> {
   return value
 }
 
-// Point GIFs at our own same-origin proxy (/api/gif/<id>).
-export const localGif = (e: any) => (e && e.exerciseId ? { ...e, gifUrl: `/api/gif/${e.exerciseId}` } : e)
+// GIFs load directly from the provider (static.exercisedb.dev); we never store or re-serve them.
+export const localGif = (e: any) => (e && e.exerciseId ? { ...e, gifUrl: `https://static.exercisedb.dev/media/${e.exerciseId}.gif` } : e)
 export const localGifs = (r: any) => (r && Array.isArray(r.data) ? { ...r, data: r.data.map(localGif) } : (r && r.data ? { ...r, data: localGif(r.data) } : r))
